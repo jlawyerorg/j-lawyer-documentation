@@ -25,6 +25,20 @@ Im Chat lässt sich der Connector anschließend über das **+**-Menü je Unterha
 !!! note "Claude Team und Enterprise"
     In Team- und Enterprise-Organisationen muss der Connector zunächst von einer Person mit Owner-Rolle für die Organisation hinzugefügt werden. Die Mitglieder finden ihn danach in ihrer Connector-Liste und verbinden sich über **Connect** jeweils mit dem eigenen j-lawyer.org-Konto.
 
+### Dokumente hochladen {#claude-uploads}
+
+!!! warning "Netzwerkfreigabe für Uploads erforderlich"
+    Um Dateien wie PDF- oder Word-Dokumente aus Claude in eine Akte hochzuladen, muss Claude den j-lawyer.org-Server direkt erreichen dürfen. Das Werkzeug `prepare_document_upload` liefert dafür eine Upload-Adresse auf dem Server der Kanzlei. Ohne Freigabe lehnt Claude den Zugriff mit „403 Forbidden“ (CONNECT tunnel failed) ab. Ursache ist die Netzwerk-Zulassungsliste von Claude, nicht der j-lawyer.org-Server. Alle anderen Werkzeuge (Akten, E-Mails, Kalender usw.) sind davon nicht betroffen.
+
+    Freigabe einrichten (erfordert Owner- oder Admin-Rechte in der Claude-Organisation):
+
+    1. In Claude auf den eigenen Namen klicken und die **Organisationseinstellungen** öffnen.
+    2. Im Bereich **Funktionen** (Capabilities) den Abschnitt **Ausgehenden Netzwerkverkehr erlauben** aufrufen.
+    3. Unter **Domain-Zulassungsliste** ist „Nur Paketmanager“ voreingestellt. Diese Einstellung lässt zusätzliche Domains zu.
+    4. Im Feld **Zusätzliche erlaubte Domains** den Hostnamen des j-lawyer.org-Servers eintragen und speichern. Einzutragen ist nur der Hostname aus der Adresse des MCP-Servers, ohne `https://` und ohne Pfad, bspw. `kanzlei.example.de`.
+
+    Danach einen neuen Upload anfordern. Die Datei wird an die Upload-Adresse übertragen und anschließend mit `upload_document` in der Akte abgelegt.
+
 ## Einrichtung in Mistral Le Chat {#mistral}
 
 1. In Le Chat im Seitenmenü **Intelligence** → **Connectors** öffnen und **Add Connector** wählen.
@@ -77,3 +91,4 @@ In der KI-Anwendung den Connector entfernen. Zusätzlich kann die Verbindung auf
 | „Der Benutzer … besitzt die Rolle 'aiAgentRole' nicht“ | Das Recht **KI-Agentenfunktionen** muss in der Nutzerverwaltung erteilt werden. |
 | Die KI-Anwendung findet keine Werkzeuge | Die Verbindung wurde widerrufen oder ist abgelaufen. Connector entfernen und neu einrichten. |
 | Die KI-Anwendung meldet eine fehlende Berechtigung | Bei der Anmeldung wurde die nötige [Berechtigung](#berechtigungen) nicht erteilt. Connector entfernen und mit weiteren Berechtigungen neu einrichten. |
+| Upload eines Dokuments aus Claude scheitert mit „403 Forbidden“ bzw. „CONNECT tunnel failed“ | Die Domain des j-lawyer.org-Servers ist in Claude nicht freigegeben, siehe [Dokumente hochladen](#claude-uploads). |
