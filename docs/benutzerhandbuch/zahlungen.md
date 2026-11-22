@@ -94,6 +94,10 @@ Vor dem Export können Sie die Zahlungen prüfen lassen. Die Validierung überpr
 - Vollständigkeit der Pflichtfelder
 - Korrekte Formatierung des Verwendungszwecks
 
+Beim Export werden IBAN und BIC automatisch normalisiert, Leerzeichen und Kleinbuchstaben aus den Kontaktdaten führen also nicht zu einer ungültigen Datei. Namen mit mehr als 70 und Verwendungszwecke mit mehr als 140 Zeichen werden nur in der Exportdatei gekürzt; vorher erscheint ein Hinweis.
+
+Jede erzeugte Datei wird vor dem Speichern gegen das aktuelle Prüfschema der Deutschen Kreditwirtschaft (`pain.001.001.09_GBIC_5`) geprüft. Bei Abweichungen erscheint ein Hinweis, bevor die Datei gespeichert wird.
+
 ### Export durchführen
 
 1. Öffnen Sie die zentrale Zahlungsübersicht
@@ -114,7 +118,9 @@ Alternativ kann der Status automatisch auf **ausgeführt** gesetzt werden, wenn 
 
 ## Import im Onlinebanking {#onlinebanking-import}
 
-Die exportierte SEPA-XML-Datei entspricht dem Format **SEPA Credit Transfer (pain.001)** und kann in den meisten Onlinebanking-Portalen importiert werden:
+Die exportierte SEPA-XML-Datei entspricht dem Format **SEPA Credit Transfer pain.001.001.09**, das die Banken ab November 2026 verlangen (DFÜ-Abkommen Anlage 3 ab Version 3.7). Bis Version 3.5 wurde das Format pain.001.001.03 erzeugt. Die Zahlungsnummer wird als Ende-zu-Ende-Referenz übertragen und erscheint damit auf dem Kontoauszug, was die spätere Zuordnung beim [Kontoauszugimport](kontoauszugimport.md) erleichtert.
+
+Die Datei kann in den meisten Onlinebanking-Portalen importiert werden:
 
 1. Melden Sie sich im Onlinebanking an
 2. Navigieren Sie zum Bereich für SEPA-Überweisungen oder Datei-Import

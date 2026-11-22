@@ -304,7 +304,7 @@ Weitere Arten von Formularfeldern (bspw. anklickbare ja/nein – Felder) werden 
 
 Die Nutzung von Skriptfunktionen in PDF-Vorlagen wird nicht unterstützt.
 
-## Aussehen generierter Tabellen konfigurieren
+## Aussehen generierter Tabellen konfigurieren {#tabellen-aussehen}
 
 Über das Menü „Plugins", „Tabelleneinstellungen" kann das Aussehen der über das Vorlagensystem generierten Tabellen beeinflusst werden, bspw.
 
@@ -312,6 +312,8 @@ Die Nutzung von Skriptfunktionen in PDF-Vorlagen wird nicht unterstützt.
 - Tabellenlinien
 - fett / kursiv / unterstrichen
 - weitere
+
+Die Einstellungen gelten auch für Tabellen, die aus den Rechner-Plugins in die Zwischenablage kopiert und in ein Dokument eingefügt werden. Solche Tabellen werden in voller Breite und mit der eingestellten Schriftgröße (in Punkt) eingefügt.
 
 Ebenso kann das Format von in der Tabelle enthaltenen Geldbeträgen konfiguriert werden. Dazu kann das gewünschte Format in einer bestimmten Syntax definiert werden:
 

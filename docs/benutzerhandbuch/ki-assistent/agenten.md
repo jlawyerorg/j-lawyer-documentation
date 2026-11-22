@@ -189,7 +189,7 @@ Grundlagen zu Etiketten und ihrer Konfiguration finden Sie im Kapitel [Etiketten
 | `search_emails` | Durchsucht E-Mail-Postfächer nach Betreff, Absender, Empfänger und Nachrichtentext (optional eingeschränkt auf Ordner, Zeitraum oder ungelesene Nachrichten) oder listet die neuesten E-Mails auf | Niedrig |
 | `get_email` | Lädt eine E-Mail mit Nachrichtentext und Liste der Anhänge | Niedrig |
 | `save_email_to_case` | Speichert eine E-Mail als .eml-Datei in einer Akte, optional in einen Ordner, mit Etiketten, Schlagworten und mit den Anhängen als zugeordnete Anlagen | Mittel |
-| `send_email` | Sendet eine neue E-Mail aus einem Postfach des Benutzers, optional mit Cc/Bcc, Signatur und Dokumenten aus Akten als Anhang, und legt sie auf Wunsch in einer Akte ab | Mittel |
+| `send_email` | Sendet eine neue E-Mail aus einem Postfach des Benutzers, optional mit Cc/Bcc, Signatur und Dokumenten aus Akten als Anhang, und legt sie auf Wunsch in einer Akte ab. Alternativ wird die E-Mail nur als Entwurf in der Akte gespeichert. | Mittel |
 
 Ingo greift nur auf Postfächer zu, für die der angemeldete Benutzer in der [Nutzerverwaltung](../nutzerverwaltung.md) freigeschaltet ist.
 
@@ -218,8 +218,20 @@ Da eine versandte E-Mail nicht zurückgeholt werden kann, prüft Ingo vor dem Ve
 
 Scheitert nach einem erfolgreichen Versand die Ablage in der Akte, meldet Ingo dies, ohne die E-Mail ein zweites Mal zu senden. Die E-Mail muss dann ggf. manuell abgelegt werden.
 
+##### Nur als Entwurf speichern {#tools-email-entwurf}
+
+Soll eine E-Mail vor dem Versand noch geprüft oder überarbeitet werden, kann Ingo sie nur als Entwurf in der Akte speichern, bspw. mit einer Anweisung wie „Bereite eine E-Mail an den Mandanten vor, aber sende sie noch nicht“. Technisch geschieht das über den Parameter `saveDraftOnly`.
+
+- Die E-Mail wird **nicht** versendet. Sie wird genauso aufgebaut wie beim Versand (Absender, Empfänger, Signatur, Anhänge) und als .eml-Datei in der Akte abgelegt.
+- Die Angabe einer Akte ist dann Pflicht. Ohne Akte lehnt Ingo den Aufruf ab und speichert nichts.
+- Der Dateiname folgt dem Schema der automatisch gespeicherten Entwürfe des Sendedialogs: `ENTWURF - <Datum Uhrzeit> - <Betreff>.eml`.
+- Das Dokument erhält das Etikett **Entwurf**, zusätzlich die gewünschten Etiketten, Ordner und Schlagworte. In der Aktenhistorie wird „E-Mail-Entwurf gespeichert an …“ vermerkt.
+- Angehängte Dokumente werden nicht als versendet markiert.
+
+Um den Entwurf zu versenden, wird er in der Akte geöffnet und über **Bearbeiten** im Sendedialog fortgesetzt. Der Sendedialog arbeitet dabei auf demselben Dokument weiter und entfernt den Entwurf nach dem Versand aus der Akte, wie bei Entwürfen, die er selbst automatisch speichert.
+
 !!! warning "Genehmigung"
-    `send_email` hat die Risikostufe **Mittel**. Der Versand muss daher im Genehmigungsdialog bestätigt werden, der Empfänger und Betreff anzeigt. Es wird empfohlen, für dieses Werkzeug keine Genehmigung für die Sitzung oder dauerhaft zu erteilen, damit jede E-Mail vor dem Versand geprüft wird. Über den [MCP-Server](mcp-server.md) steht das Werkzeug nur mit der Berechtigung **Anlegen und ändern** zur Verfügung.
+    `send_email` hat die Risikostufe **Mittel**. Der Versand muss daher im Genehmigungsdialog bestätigt werden, der Empfänger und Betreff anzeigt. Auch das Speichern als Entwurf erfordert eine Genehmigung; der Dialog zeigt dann „E-Mail-Entwurf in Akte speichern“ mit dem Betreff. Es wird empfohlen, für dieses Werkzeug keine Genehmigung für die Sitzung oder dauerhaft zu erteilen, damit jede E-Mail vor dem Versand geprüft wird. Über den [MCP-Server](mcp-server.md) steht das Werkzeug nur mit der Berechtigung **Anlegen und ändern** zur Verfügung.
 
 !!! tip "Chat aus einer geöffneten E-Mail"
     Wird der Chat aus einer geöffneten E-Mail gestartet, kennt Ingo neben dem Nachrichtentext auch Absender, Empfänger, Datum, Betreff und die Namen der Anhänge. Bei Postfächern, die in j-lawyer.org eingerichtet sind, kann Ingo die Nachricht zudem direkt adressieren – etwa mit „Speichere diese E-Mail in die Akte 25/0042 in den Ordner Korrespondenz".

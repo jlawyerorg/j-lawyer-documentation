@@ -32,7 +32,7 @@ Jeder Eintrag zeigt in der Kopfzeile:
 - Buchungsart und Verwendungszweck
 - die zugeordnete Akte und in Klammern den Grund der Zuordnung, bspw. „(Rechnungsnummer RE-2026-0042 im Verwendungszweck)“. Der Tooltip der Akte zeigt weitere Angaben zur Akte, u.a. den Anwalt.
 - eine Zusammenfassung der vorgesehenen Aktionen, bspw. „Rechnung RE-2026-0042 bezahlt · Aktenkonto: Einnahme 595,00 (RE-2026-0042)“
-- ggf. einen Status, bspw. „keine Rechnung, Zahlung oder Akte gefunden“, „Wurde bereits gebucht“, „erledigt“ oder „Fehler: …“
+- ggf. einen Status, bspw. „keine Rechnung, Zahlung oder Akte gefunden“, „Wurde bereits gebucht“, „erledigt“ oder „Fehler: …“. Wurde zwar eine Akte, aber keine passende Rechnung bzw. Zahlung gefunden, erscheint „keine Rechnung zugeordnet“ bzw. „keine Zahlung zugeordnet“, ohne dass der Eintrag aufgeklappt werden muss.
 
 Über das Kontrollkästchen am Anfang des Eintrags wird festgelegt, ob die Aktionen dieser Transaktion beim Buchen ausgeführt werden. Transaktionen mit Zuordnung und vorgeschlagenen Aktionen sind automatisch markiert. Transaktionen ohne Akte lassen sich erst markieren, nachdem eine Akte zugeordnet wurde.
 
@@ -123,11 +123,14 @@ Je nach Zuordnung und Transaktionsrichtung werden folgende Aktionen vorgeschlage
 
 #### Rechnung als bezahlt markieren
 
-Bei Zahlungseingängen (positive Beträge) kann die zugeordnete Rechnung direkt als bezahlt markiert werden.
+Bei Zahlungseingängen (positive Beträge) kann die zugeordnete Rechnung direkt als bezahlt markiert werden. Die Auswahlliste enthält nur offene Rechnungen der Akte.
 
 #### Zahlung als ausgeführt markieren
 
-Bei Zahlungsausgängen (negative Beträge) kann eine zugehörige ausgehende Zahlung als ausgeführt markiert werden.
+Bei Zahlungsausgängen (negative Beträge) kann eine zugehörige ausgehende Zahlung als ausgeführt markiert werden. Die Auswahlliste enthält nur offene Zahlungen der Akte. Wurde die Zahlung erkannt (über die Zahlungsnummer oder eindeutig über den Betrag, siehe unten), ist die Aktion bereits ausgewählt.
+
+!!! info "Vorbelegung nur bei eindeutiger Zuordnung"
+    Wurde über den Verwendungszweck eine Rechnung bzw. Zahlung erkannt, ist sie vorausgewählt. Ist dagegen nur die Akte bekannt (bspw. über Aktenzeichen oder IBAN), wird eine Rechnung bzw. Zahlung nur vorbelegt, wenn sie eindeutig ist: Sie muss die einzige offene Rechnung bzw. Zahlung der Akte mit genau dem Betrag der Transaktion sein (das Vorzeichen spielt keine Rolle). Andernfalls bleibt die Auswahl leer und ist manuell zu treffen.
 
 #### Buchung im Aktenkonto erstellen
 
@@ -148,7 +151,7 @@ Die Buchung enthält automatisch:
 - Betrag
 - Beschreibung (zusammengesetzt aus Name, IBAN und Verwendungszweck)
 - Optional: Verknüpfung mit einem Beleg
-- Optional: Buchungskontakt (aus den Beteiligten der Akte wählbar)
+- Optional: Buchungskontakt (aus den Beteiligten der Akte wählbar, mit Rolle und Rollenfarbe). Wird eine Zahlung als ausgeführt markiert, wird ihr Empfänger automatisch als Buchungskontakt übernommen, auch wenn die Zahlung manuell ausgewählt wurde.
 
 #### Aktenetiketten setzen
 
@@ -161,6 +164,15 @@ Falls die automatische Zuordnung nicht erfolgreich war oder eine andere Akte gew
 ### Duplikaterkennung {#duplikaterkennung}
 
 Das System führt eine Duplikatprüfung durch. Wurde eine Transaktion bereits verarbeitet, erscheint sie ausgegraut mit dem Status „Wurde bereits gebucht“ sowie dem Namen des Nutzers und dem Datum der Verarbeitung, bspw. „Wurde bereits gebucht (mustermann am 03.11.2026 14:12)“.
+
+Ein Klick auf den Status öffnet die **Buchungsdetails** der ursprünglichen Buchung; dieselben Angaben zeigt auch der Tooltip des Status:
+
+- die Akte, auf die gebucht wurde
+- die als bezahlt markierte Rechnung bzw. die als ausgeführt markierte Zahlung, jeweils mit Betrag
+- die Buchung im Aktenkonto mit Buchungsart, Betrag, Buchungskontakt und ggf. Beleg
+- gesetzte bzw. entfernte Aktenetiketten
+
+Über **Akte öffnen** kann die gebuchte Akte direkt geöffnet werden, bspw. um eine fehlerhafte Buchung zu korrigieren. Buchungsdetails liegen nur für Transaktionen vor, die ab Version 3.6 gebucht wurden.
 
 Solche Transaktionen sind nicht markiert und können weder bearbeitet noch erneut gebucht werden, um versehentliche Doppelbuchungen zu vermeiden. Wird derselbe Kontoauszug erneut geladen, erscheinen alle bereits gebuchten Transaktionen in diesem Zustand.
 

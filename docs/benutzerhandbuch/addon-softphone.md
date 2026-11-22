@@ -33,11 +33,19 @@ Alternativ kann eine Softphone-Anwendung direkt über ihren Dateipfad aufgerufen
 - **Ausführbare Datei**: Pfad zur Softphone-Anwendung (über den „..."-Button auswählbar)
 - **Parameter**: Kommandozeilenparameter für den Aufruf. Der Platzhalter `TELNR` wird automatisch durch die anzurufende Telefonnummer ersetzt.
 
-Beispiel: Ist als ausführbare Datei `/usr/bin/linphone` und als Parameter `--call TELNR` konfiguriert, wird beim Anruf der Befehl `/usr/bin/linphone --call 004912345678` ausgeführt.
+Beispiel: Ist als ausführbare Datei `/usr/bin/linphone` und als Parameter `--call TELNR` konfiguriert, wird beim Anruf der Befehl `/usr/bin/linphone --call 4912345678` ausgeführt.
 
-## Rufnummernformatierung
+## Rufnummernformatierung {#nummernformat}
 
-j-lawyer.org wandelt Telefonnummern vor dem Wählen automatisch in das internationale E.164-Format um. Leerzeichen, Bindestriche, Punkte, Schrägstriche und Klammern werden entfernt. Ist keine Landesvorwahl angegeben, wird +49 (Deutschland) als Standard angenommen.
+j-lawyer.org wandelt Telefonnummern vor dem Wählen automatisch in das internationale E.164-Format um. Dieselbe Aufbereitung wird auch für Fax und SMS verwendet.
+
+- Leerzeichen, Bindestriche, Punkte, Schrägstriche und Klammern werden entfernt.
+- Beginnt die Nummer mit `+` oder `00`, bleibt die angegebene Ländervorwahl erhalten, bspw. `+90 212 1234567` → `902121234567`.
+- Eine in Klammern geschriebene Null nach der Ländervorwahl entfällt, bspw. `+49 (0)30 1234567` → `49301234567`.
+- Bei italienischen Nummern (`+39` bzw. `0039`) bleibt die führende 0 von Festnetznummern erhalten, wie es dort vorgeschrieben ist, bspw. `+39 06 1234567` → `39061234567`.
+- Ist keine Ländervorwahl angegeben, wird +49 (Deutschland) angenommen.
+
+An das Softphone wird ausschließlich die Ziffernfolge der normalisierten Nummer übergeben (ohne `+` bzw. `00`). Enthält die Nummer keine verwertbaren Ziffern, erscheint der Hinweis „Ungültige Telefonnummer“.
 
 ## Protokollhandler für bekannte VoIP-Software
 
