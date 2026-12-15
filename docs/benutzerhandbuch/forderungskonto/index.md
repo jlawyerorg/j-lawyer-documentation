@@ -3,7 +3,7 @@
 Mit dem Forderungskonto werden Geldforderungen innerhalb einer Akte verwaltet und beigetrieben, von der ersten Zahlungserinnerung bis zur Zwangsvollstreckung. Es führt Haupt- und Nebenforderungen, Kosten, Zinsen und Zahlungen in einer gemeinsamen Buchhaltung zusammen und begleitet die Forderung durch alle Eskalationsstufen:
 
 - **vorgerichtliches Mahnwesen** mit konfigurierbaren Mahnstufen, Mahngebühren und Verzugsbeginn
-- **gerichtliches Mahnverfahren** mit Antrag auf Erlass eines Mahnbescheids im EDA-Format und Auswertung der Nachrichten des Mahngerichts
+- **gerichtliches Mahnverfahren** mit Anträgen auf Erlass eines Mahn- und Vollstreckungsbescheids im EDA-Format, Gebührenvorschlag und Auswertung der Nachrichten des Mahngerichts
 - **Titel** mit Prüfung der Vollstreckungsvoraussetzungen und Überwachung der Verjährung
 - **Zwangsvollstreckung** mit den amtlichen Formularen der ZVFV, Vollstreckungskosten, Drittschuldnern und Ergebnissen
 
@@ -30,8 +30,8 @@ Nicht jede Forderung durchläuft alle Stationen. Zahlt der Schuldner nach der er
 |---|---|---|---|---|
 | **Offen** | Die Forderung wird mit ihren Bestandteilen erfasst. | Reiter *Stammdaten* und *Positionen* | Initialbuchung je Position, Zinsberechnung nach den Zinsregeln | §§ 286, 288 BGB |
 | **Gemahnt** | Der Schuldner wird außergerichtlich gemahnt, Stufe für Stufe. | Reiter *Mahnungen* → „Mahnung erzeugen“ | Mahnschreiben aus Vorlage, Buchung der Mahngebühr, Wiedervorlage zum Ablauf der Zahlungsfrist, ggf. Verzugsbeginn | § 286 BGB |
-| **Mahnbescheid** | Beim zentralen Mahngericht wird ein Mahnbescheid beantragt. | Reiter *Mahnverfahren* → „Antrag erzeugen“, „Gerichtsnachricht einlesen“ | Prüfung des Antrags, EDA-Datei in der Akte, Statusführung, Fristen für Widerspruch, Vollstreckungsbescheid und § 701 ZPO als Wiedervorlagen | §§ 688 ff. ZPO |
-| **Tituliert** | Ein vollstreckbarer Titel liegt vor, z. B. Vollstreckungsbescheid oder Urteil. | Reiter *Titel* → „Titel erfassen“ | Prüfung von Titel, Klausel und Zustellung, Wiedervorlage vor Ablauf der Verjährung | §§ 704, 724, 750 ZPO, § 197 BGB |
+| **Mahnbescheid** | Beim zentralen Mahngericht wird ein Mahnbescheid beantragt. | Reiter *Mahnverfahren* → „Antrag erzeugen“, „Gerichtsnachricht einlesen“, „VB beantragen“ | Prüfung des Antrags, EDA-Dateien in der Akte, Statusführung, Fristen für Widerspruch, Vollstreckungsbescheid und § 701 ZPO als Wiedervorlagen | §§ 688 ff. ZPO |
+| **Tituliert** | Ein vollstreckbarer Titel liegt vor, z. B. Vollstreckungsbescheid oder Urteil. | Reiter *Titel* → „Titel erfassen“, oder aus der Mahnsache über „Titel...“ | Prüfung von Titel, Klausel und Zustellung, Wiedervorlage vor Ablauf der Verjährung | §§ 704, 724, 750 ZPO, § 197 BGB |
 | **Vollstreckung** | Maßnahmen der Zwangsvollstreckung werden beantragt und verfolgt. | Reiter *Zwangsvollstreckung* → „Maßnahme“, „Formulare erzeugen“, „Kosten“, „Ergebnis“ | Ausgefüllte ZVFV-Formulare in der Akte, Kostenvorschlag nach § 788 ZPO, Wiedervorlagen zu Sachstand und Drittschuldnererklärung | §§ 802a ff., 828 ff. ZPO |
 | **Erledigt** | Die Forderung ist vollständig bezahlt. | Reiter *Buchungen* → Zahlung buchen | Verteilung der Zahlung nach der Tilgungsreihenfolge | §§ 366, 367 BGB |
 
@@ -80,7 +80,7 @@ Im Kopf des Forderungskontos stehen Name und Beschreibung, die Summe der Forderu
 | Summen | Salden und Saldoverlauf | [Salden & Aufstellung](aufstellung.md) |
 | Aufstellung | Forderungsaufstellung zum Stichtag, Export | [Salden & Aufstellung](aufstellung.md) |
 | Mahnungen | Vorgerichtliche Mahnstufen | [Vorgerichtliche Mahnung](mahnungen.md) |
-| Mahnverfahren | Mahnsache, Antrag auf Mahnbescheid, Status, Gerichtsnachrichten | [Gerichtliches Mahnverfahren](mahnverfahren.md) |
+| Mahnverfahren | Mahnsache, Anträge auf Mahn- und Vollstreckungsbescheid, Gebühren, Status, Gerichtsnachrichten | [Gerichtliches Mahnverfahren](mahnverfahren.md) |
 | Titel | Vollstreckungstitel und ihre Voraussetzungen | [Titel](titel.md) |
 | Zwangsvollstreckung | Maßnahmen, Formulare, Kosten, Drittschuldner, Ergebnisse | [Zwangsvollstreckung](zwangsvollstreckung.md) |
 | Fristen & Dokumente | Fristen der Vollstreckungsmaßnahmen, erzeugte Dokumente | [Fristen & Wiedervorlagen](fristen.md) |
@@ -95,3 +95,4 @@ Für das Erfassen von Forderungen, Buchungen und Zinsen ist keine Einrichtung n�
 - **Mahngerichts-Zuordnung**, damit j-lawyer.org das zuständige Mahngericht ermitteln kann – [Einrichtung: Mahngerichts-Zuordnung](einrichtung.md#mahngerichts-zuordnung)
 - **Kennziffer und EDA-Kürzel** der Anwältinnen und Anwälte für das Mahnverfahren – [Einrichtung: Nutzer](einrichtung.md#nutzer)
 - **Vollstreckungsformulare** in der aktuell gültigen Fassung – [Einrichtung: Vollstreckungsformulare](einrichtung.md#vollstreckungsformulare)
+- optional die **Maßnahmearten** der Zwangsvollstreckung (Reihenfolge, Wiedervorlagefristen) – [Einrichtung: Maßnahmearten](einrichtung.md#massnahmearten)

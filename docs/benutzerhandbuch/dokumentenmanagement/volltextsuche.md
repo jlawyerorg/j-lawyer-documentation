@@ -44,8 +44,8 @@ Da Feldsuchen keine Relevanz berechnen, wird bei ihren Treffern keine Prozentang
 !!! tip "Hilfe im Programm"
     Ein Klick auf das Fragezeichen-Symbol neben dem Suchfeld öffnet eine Übersicht der Suchsyntax.
 
-!!! warning "Neuaufbau des Suchindex nach dem Update auf Version 3.6"
-    Die Feldsuche nutzt zusätzliche Felder im Suchindex. Sie findet daher nur Dokumente, die mit Version 3.6 oder später indexiert wurden. Nach dem Update ist einmalig ein [Neuaufbau des Volltextindex](#volltextindex-neu-erstellen) erforderlich.
+!!! warning "Neuaufbau des Suchindex nach dem Update auf Version 4.0"
+    Die Feldsuche nutzt zusätzliche Felder im Suchindex. Sie findet daher nur Dokumente, die mit Version 4.0 oder später indexiert wurden. Nach dem Update ist einmalig ein [Neuaufbau des Volltextindex](#volltextindex-neu-erstellen) erforderlich.
 
 ## Volltextsuche deaktivieren / aktivieren
 
@@ -73,7 +73,7 @@ In bestimmten Szenarien kann es notwendig oder sinnvoll sein, den gesamten Vollt
 - Wenn der Index **beschädigt oder unvollständig** ist, z.B. nach einem Serverausfall
 - Wenn die Volltextsuche **keine oder fehlerhafte Ergebnisse** liefert
 - Nach einem **Update**, das Änderungen an der Suchindexierung beinhaltet
-- Nach dem Update auf **Version 3.6**, damit die [Feldsuche](#feldsuche) für alle Dokumente funktioniert
+- Nach dem Update auf **Version 4.0**, damit die [Feldsuche](#feldsuche) für alle Dokumente funktioniert
 
 ### Vorgehen
 

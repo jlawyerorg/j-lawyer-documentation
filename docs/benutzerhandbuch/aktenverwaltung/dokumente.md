@@ -136,59 +136,34 @@ Sind mehrere Dokumente ausgewählt, öffnet **Eigenschaften...** eine Mehrfachbe
 
 ### Vorschläge von Assistent Ingo {#metadaten-ki}
 
-Neben den Feldern **Bezeichnung** und **Schlagworte** befindet sich ein KI-Button. Er bietet alle [eigenen Prompts](../ki-assistent/eigene-prompts.md) der Funktionen **chat** und **extract** an und lässt Assistent Ingo anhand des Dokumentinhalts eine Bezeichnung bzw. Schlagworte vorschlagen:
+Neben den Feldern **Bezeichnung** und **Schlagworte** befindet sich ein KI-Button. Ein Klick führt direkt den jeweiligen [Standard-Prompt](#metadaten-ki-prompts) aus und lässt Assistent Ingo anhand des Dokumentinhalts eine Bezeichnung bzw. Schlagworte vorschlagen. Der Tooltip des Buttons nennt den verwendeten Prompt.
 
 - **Schlagworte**: Die Vorschläge erscheinen im Dialog „Vorgeschlagene Schlagworte" zur Auswahl. Bereits vorhandene Schlagworte sind ausgegraut.
 - **Bezeichnung**: Der Vorschlag erscheint in einem Dialog und kann vor der Übernahme angepasst werden.
 
 Übernommene Vorschläge werden zunächst nur in das Feld eingetragen und erst mit **Speichern** übernommen. In der Mehrfachbearbeitung werden über **Vorschläge je Dokument...** nacheinander Vorschläge für jedes ausgewählte Dokument eingeholt.
 
-!!! note "Voraussetzung: eigene Prompts"
-    Für die Vorschläge wird ein [eigener Prompt](../ki-assistent/eigene-prompts.md) benötigt – j-lawyer.org bringt dafür keinen fertigen Prompt mit. Ist kein eigener Prompt der Funktionen **chat** oder **extract** konfiguriert, ist der KI-Button deaktiviert.
+!!! note "Voraussetzung: Standard-Prompt"
+    Ist für Bezeichnung bzw. Schlagworte kein Standard-Prompt festgelegt, ist der jeweilige KI-Button deaktiviert. Der Tooltip weist dann auf **Einstellungen** → **Ingo** → **Prompts** hin.
 
-#### Prompts für Bezeichnung und Schlagworte einrichten {#metadaten-ki-prompts}
+#### Standard-Prompts für Bezeichnung und Schlagworte {#metadaten-ki-prompts}
 
-Der KI-Button bietet alle eigenen Prompts der Funktionen **chat** und **extract** an – unabhängig davon, ob gerade eine Bezeichnung oder Schlagworte vorgeschlagen werden sollen. Es empfiehlt sich daher, für beide Zwecke je einen eigenen Prompt anzulegen und diese bspw. im [Untermenü](../ki-assistent/eigene-prompts.md#untermenues) „Metadaten" zu gruppieren.
+j-lawyer.org bringt zwei fertige Prompts im [Untermenü](../ki-assistent/eigene-prompts.md#untermenues) „Dokument-Metadaten" mit:
+
+- **Dokumentbezeichnung vorschlagen**: Standard für Dokumentbezeichnungen
+- **Schlagworte vorschlagen**: Standard für Schlagworte
+
+Beide verwenden das Standardmodell von Assistent Ingo und können unter **Einstellungen** → **Ingo** → **Prompts** angepasst oder durch eigene Prompts ersetzt werden. Welcher Prompt verwendet wird, legen im [Prompt-Editor](../ki-assistent/eigene-prompts.md#standard-metadaten) die Optionen **Standard für Dokumentbezeichnung** und **Standard für Schlagworte** fest. Jede Option kann nur ein Prompt tragen: Wird sie an einem Prompt gesetzt, entfernt j-lawyer.org sie beim Speichern von allen anderen. In Frage kommen nur Prompts der Funktionen **chat** und **extract**.
 
 j-lawyer.org übergibt dem Prompt automatisch den Dateinamen, eine vorhandene Bezeichnung, vorhandene Schlagworte und den Anfang des Dokumenttexts (für Schlagworte ca. drei, für die Bezeichnung ca. eine DIN-A4-Seite). Ausgewertet wird die Antwort wie folgt:
 
 - **Schlagworte**: Die Antwort wird an Kommas, Semikolons und Zeilenumbrüchen aufgeteilt. Aufzählungszeichen und Anführungszeichen werden entfernt, Einträge mit mehr als 60 Zeichen verworfen.
 - **Bezeichnung**: Übernommen wird die erste nicht leere Zeile der Antwort.
 
-Der Prompt sollte das Modell deshalb anweisen, ausschließlich das Ergebnis zu liefern – ohne Einleitung oder Erläuterung.
+Ein eigener Prompt sollte das Modell deshalb anweisen, ausschließlich das Ergebnis zu liefern – ohne Einleitung oder Erläuterung.
 
 !!! tip "Modell ohne Thinking verwenden"
     Für diese Prompts sollte ein Modell **ohne Thinking** (ohne vorgeschaltete „Denkphase") gewählt werden, bspw. **j-lawyer.CLOUD: Ingo Granite4.1**. Die Aufgabe ist kurz und klar umrissen; Modelle mit Thinking antworten hier deutlich langsamer, ohne bessere Vorschläge zu liefern.
-
-**Vorschlag für einen Prompt „Schlagworte vorschlagen"** (Funktion **chat**, Untermenü „Metadaten"):
-
-```text
-Du verschlagwortest Dokumente einer Anwaltskanzlei. Schlage für das folgende Dokument
-3 bis 6 Schlagworte vor, die beschreiben, worum es inhaltlich geht – bspw. Dokumentart,
-Rechtsgebiet, Verfahrensschritt oder Gegenstand (z. B. "Klageerwiderung", "Mietminderung",
-"Fristverlängerung").
-
-Regeln:
-- Jedes Schlagwort besteht aus höchstens drei Wörtern.
-- Keine Personennamen, Aktenzeichen, Datumsangaben oder Geldbeträge.
-- Bereits vorhandene Schlagworte nicht wiederholen.
-- Antworte ausschließlich mit den Schlagworten, durch Komma getrennt, ohne Einleitung
-  und ohne Erläuterung.
-```
-
-**Vorschlag für einen Prompt „Bezeichnung vorschlagen"** (Funktion **chat**, Untermenü „Metadaten"):
-
-```text
-Formuliere für das folgende Dokument einer Anwaltskanzlei eine kurze, aussagekräftige
-Bezeichnung, wie sie in einer Aktenübersicht stehen würde – bspw. "Klageerwiderung des
-Beklagten vom 12.03.2026" oder "Rechnung Kfz-Gutachten Sachverständigenbüro Meier".
-
-Regeln:
-- Höchstens 80 Zeichen.
-- Nenne die Dokumentart und, falls erkennbar, Absender und Datum des Dokuments.
-- Antworte ausschließlich mit der Bezeichnung in einer einzigen Zeile, ohne
-  Anführungszeichen, ohne Einleitung und ohne Erläuterung.
-```
 
 ### Automatisch gesetzte Metadaten {#metadaten-automatisch}
 
@@ -203,7 +178,7 @@ Beim Speichern und Versenden setzt j-lawyer.org Metadaten automatisch:
 Absender und Empfänger werden – soweit möglich – einem Kontakt zugeordnet: zuerst unter den Beteiligten der Akte, dann im Adressbuch, ansonsten als freier Text.
 
 !!! info "Bestehende Dokumente"
-    Dokumente, die vor Version 3.6 zur Akte gespeichert wurden, erhalten keine Metadaten nachträglich. Für sie wird weiterhin der Dateiname angezeigt.
+    Dokumente, die vor Version 4.0 zur Akte gespeichert wurden, erhalten keine Metadaten nachträglich. Für sie wird weiterhin der Dateiname angezeigt.
 
 ### Metadaten beim Speichern in die Akte {#metadaten-speichern}
 

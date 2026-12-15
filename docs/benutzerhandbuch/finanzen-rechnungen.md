@@ -87,3 +87,29 @@ Die Struktur einer elektronischen Rechnung ist streng formalisiert. Insbesondere
 Rechnungen, die durch j-lawyer.org generiert oder von außen empfangen und als Dokument zur Akte gespeichert worden sind, können entsprechend visualisiert werden. Im Dokumente-Tab der Akte wurden dazu verschiedene Viewer entwickelt und erweitert. So hat zum Beispiel der PDF-Viewer zusätzliche Tabs erhalten, welche einen Einblick in die Rohform der elektronischen Rechnung sowie deren Darstellung als HTML ermöglichen. Eine Rechnungskontrolle sollte niemals ausschließlich anhand eines PDFs durchgeführt werden, sondern immer die elektronische Rechnung mit einschließen. Technisch ist es möglich, dass beide – im selben Dokument vorhandenen – Daten abweichende Informationen enthalten. Eine solche Rechnung wäre zu hinterfragen.
 
 ![Abbildung 22](../images/j-lawyer-org-UserGuide-de-028.png)
+
+### Rechnungsdokumente exportieren {#export}
+
+Über **Finanzen → Rechnungsdokumente exportieren...** im Hauptmenü lassen sich die Dokumente aller Belege eines Zeitraums gesammelt in ein Verzeichnis exportieren, bspw. als Importordner für die Buchhaltungssoftware oder zur Übergabe an das Steuerbüro. Das Verzeichnis wird vom Client aus beschrieben. Es kann also ein lokaler Ordner oder ein Netzlaufwerk sein.
+
+Berücksichtigt werden die Belege aller Akten, auf die der Benutzer Zugriff hat. Exportiert werden die mit dem Beleg verknüpften Dokumente, d. h. das Belegdokument und ggf. die separate elektronische Rechnung (XRechnung).
+
+**Belege auswählen**
+
+- **Zeitraum (Belegdatum)**: Vorgabe ist der aktuelle Monat. Zur Auswahl stehen außerdem *Vormonat*, *aktuelles Quartal*, *Vorquartal*, *aktuelles Jahr* und *Vorjahr*. Alternativ werden die Felder *von* und *bis* direkt befüllt, ein Doppelklick übernimmt das heutige Datum.
+- **Belegart**, **Absender** und **Nummernkreis** schränken die Liste weiter ein.
+- **Status**: Entwürfe sind standardmäßig ausgeschlossen. Alle übrigen Status (offen, offen - Mahnstufen, offen - nicht vollstreckbar, bezahlt, storniert) sind vorausgewählt. Mit *alle* bzw. *keine* lassen sich die Häkchen gesammelt setzen.
+
+Die Vorschau zeigt je Beleg Belegnummer, Datum, Belegart, Absender, Empfänger, Akte, Netto- und Bruttobetrag, Status, die verknüpften Dokumente und das Format, in dem exportiert wird. Einzelne Belege können über das Häkchen in der ersten Spalte vom Export ausgenommen werden. Unter der Liste stehen die Anzahl der ausgewählten Belege und deren Netto- und Bruttosumme. Belege ohne Dokument sind mit „- kein Dokument -“ gekennzeichnet und werden nicht exportiert.
+
+**Exportieren**
+
+- **Ausgangsverzeichnis**: Zielordner des Exports. Er wird für den nächsten Export gemerkt. Existiert er nicht, bietet j-lawyer.org an, ihn anzulegen.
+- **Format**:
+    - *PDF (inkl. E-Rechnung)* (Standard): Belegdokumente werden wie beim Befehl „als PDF zur Akte speichern“ konvertiert. Bei umsatzwirksamen Belegarten wird dabei die [E-Rechnung](#e-rechnung) (ZUGFeRD) in das PDF eingebettet. XRechnungen (XML) und bereits vorhandene PDFs werden unverändert exportiert. Dokumente, die sich nicht in PDF umwandeln lassen, werden im Original exportiert und am Ende als Hinweis aufgeführt.
+    - *Originalformat*: Die Dokumente werden so exportiert, wie sie in der Akte liegen.
+- **Rechnungsliste als CSV** (Standard: an): Zusätzlich entsteht die Datei `Rechnungsliste_<von>_<bis>.csv` (UTF-8, Semikolon als Trennzeichen, deutsches Zahlenformat). Sie enthält je Datei Belegnummer, Belegdatum, Fälligkeit, Belegart, Absender, Empfänger, Aktenzeichen, Kurzrubrum, Bezeichnung, Netto, Brutto, Währung, Status, den Namen der exportierten Datei und eine Bemerkung (bspw. „PDF mit E-Rechnung“ oder „kein Dokument verknüpft“).
+
+Die Dateinamen beginnen mit der Belegnummer, bspw. `RE-2026-0042_Rechnung Müller.pdf`, sofern der Dokumentname nicht ohnehin mit ihr beginnt. Liegt im Zielordner bereits eine Datei gleichen Namens, wird ` (2)`, ` (3)` usw. angehängt. Vorhandene Dateien werden also nie überschrieben.
+
+Der Export läuft mit Fortschrittsanzeige und kann abgebrochen werden. Fehler bei einzelnen Belegen brechen den Export nicht ab. Zum Schluss fasst j-lawyer.org zusammen, wie viele Belege verarbeitet und wie viele Dateien exportiert wurden, und listet Belege ohne Dokument, Fehler und Hinweise auf. Auf Wunsch wird das Zielverzeichnis anschließend geöffnet.

@@ -50,7 +50,7 @@ j-lawyer.org zeigt in der Auswahl alle Maßnahmearten. Maßnahmen, die mit dem g
 | Der Titel ist dem Schuldner noch nicht zugestellt. | § 750 Abs. 1 ZPO |
 | Die Zustellung des Titels ist auf einen späteren Tag datiert. | |
 | Eine Zwangssicherungshypothek ist erst ab 750 Euro zulässig. | § 866 Abs. 3 ZPO |
-| Diese Maßnahmeart ist in den Einstellungen abgeschaltet. | |
+| Diese Maßnahmeart ist in den [Einstellungen](einrichtung.md#massnahmearten) abgeschaltet. | |
 
 ### Maßnahmearten {#massnahmearten}
 
@@ -88,6 +88,15 @@ Vor dem Erzeugen fragt j-lawyer.org, ob die Formulare **festgeschrieben** werden
 
 - **Ja:** Die Formularfelder werden fixiert, das Formular ist fertig zum Versand.
 - **Nein:** Die Felder bleiben ausfüllbar, bspw. um Angaben zu ergänzen, die das Forderungskonto nicht führt.
+
+### Mehrere Drittschuldner im Entwurf des Pfändungs- und Überweisungsbeschlusses {#mehrere-drittschuldner}
+
+Der Entwurf des Pfändungs- und Überweisungsbeschlusses (Anlage 5) hat Blöcke für drei Drittschuldner. j-lawyer.org füllt die ersten drei [Drittschuldner](#drittschuldner) der Maßnahme mit Anrede, Name und Anschrift ein, in der Reihenfolge der Drittschuldnerliste. Die Art der gepfändeten Forderung steht nur beim ersten; die Modulbuchstaben der Blöcke bleiben leer, denn mit ihnen wird entschieden, was gepfändet wird. Sie werden vor dem Versand im Formular ergänzt (Formular dazu nicht festschreiben).
+
+Gibt es mehr als einen Drittschuldner, wird das Kästchen „weitere Drittschuldner“ angekreuzt und zusätzlich das Dokument „… - weitere Drittschuldner.pdf“ in der Akte abgelegt. Es listet alle Drittschuldner ab dem zweiten mit Anschrift, gepfändeter Forderung und dem Vermerk, ob das Formular einen Block für sie hat. Ab dem vierten Drittschuldner lautet der Vermerk „kein Platz im Formular - als Anlage beifügen“.
+
+!!! note "Bestehende Installationen"
+    Wurden die Vollstreckungsformulare vor dem Update importiert, kennt die Feldzuordnung der Anlage 5 nur den ersten Drittschuldner. Die Zuordnung für die weiteren Blöcke wird unter [Einrichtung: Vollstreckungsformulare](einrichtung.md#vollstreckungsformulare) mit **Zuordnung übernehmen** übernommen.
 
 Anschließend meldet j-lawyer.org, welche Dokumente in der Akte abgelegt wurden. In der Tabelle zeigt die Spalte **Formularfassung**, mit welcher Fassung der Formulare die Maßnahme erstellt wurde.
 
@@ -131,7 +140,7 @@ Die Tabelle zeigt **Drittschuldner**, **gepfändet**, **zugestellt**, **Erkläru
 | Kontakt | Der Drittschuldner aus den Adressen, oder „ohne Kontakt – nur Bezeichnung“ |
 | Bezeichnung / Anschrift | Name und Anschrift des Drittschuldners |
 | Gepfändet | Was gepfändet ist, bspw. Arbeitseinkommen, Kontoguthaben oder Miete, mit Referenz wie IBAN oder Personalnummer |
-| Zustellung | Tag der Zustellung des Beschlusses an den Drittschuldner. Ab diesem Tag läuft die Frist zur Drittschuldnererklärung. |
+| Zustellung | Tag der Zustellung des Beschlusses an den Drittschuldner. Ab diesem Tag läuft die Frist zur Drittschuldnererklärung, auch wenn das Datum schon beim Anlegen des Drittschuldners eingetragen wird. |
 | Erklärung am / Erklärung | Eingang und Inhalt der Drittschuldnererklärung |
 
 **Erklärung erfassen** hält die Erklärung des Drittschuldners nach § 840 ZPO fest. Der Status zeigt „Erklärung fällig bis …“, „– eingegangen“ oder „– überfällig (§ 840 Abs. 2 S. 2 ZPO)“.
@@ -167,7 +176,7 @@ j-lawyer.org trägt zu jeder Maßnahme Wiedervorlagen in der Akte ein:
 | Wiedervorlage | Berechnung |
 |---|---|
 | Sachstand der Maßnahme | Absendedatum + Wiedervorlagefrist der Maßnahmeart (siehe Tabelle der Maßnahmearten) |
-| Drittschuldnererklärung (§ 840 ZPO) | Zustellung an den Drittschuldner + 2 Wochen (nur als Wiedervorlage und in der Spalte *Erklärung bis* der Drittschuldner) |
+| Drittschuldnererklärung (§ 840 ZPO) | Zustellung an den Drittschuldner + 2 Wochen (auch in der Spalte *Erklärung bis* der Drittschuldner) |
 | Erneute Vermögensauskunft möglich (§ 802d Abs. 1 ZPO) | Datum des Ergebnisses einer abgeschlossenen Vermögensauskunft + 2 Jahre |
 
-Die Fristen zum Sachstand und zur erneuten Vermögensauskunft sind im Reiter **Fristen & Dokumente** zusammengefasst und erscheinen als „nächste Frist“ in der Prozessleiste. Die Frist zur Drittschuldnererklärung wird beim Drittschuldner und als Wiedervorlage in der Akte geführt. Siehe [Fristen & Wiedervorlagen](fristen.md).
+Die Fristen sind im Reiter **Fristen & Dokumente** zusammengefasst und erscheinen als „nächste Frist“ in der Prozessleiste. Die Frist zur Drittschuldnererklärung wird außerdem beim Drittschuldner geführt. Siehe [Fristen & Wiedervorlagen](fristen.md).

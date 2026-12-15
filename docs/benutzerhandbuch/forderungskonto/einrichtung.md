@@ -1,6 +1,6 @@
 # Einrichtung
 
-Für das Erfassen von Forderungen, Buchungen und Zinsen ist keine Einrichtung nötig. Mahnwesen, Mahnverfahren und Zwangsvollstreckung greifen dagegen auf kanzleiweite Einstellungen zurück. Diese werden unter **Einstellungen → Finanzen** sowie in der [Nutzerverwaltung](../nutzerverwaltung.md) gepflegt.
+Für das Erfassen von Forderungen, Buchungen und Zinsen ist keine Einrichtung nötig. Mahnwesen, Mahnverfahren und Zwangsvollstreckung greifen dagegen auf kanzleiweite Einstellungen zurück. Diese werden unter **Einstellungen → Finanzen** sowie in der [Nutzerverwaltung](../nutzerverwaltung.md) gepflegt. Die Einstellungen unter **Einstellungen → Finanzen** erfordern Administratorrechte.
 
 | Einstellung | Menü | Benötigt für |
 |---|---|---|
@@ -8,6 +8,7 @@ Für das Erfassen von Forderungen, Buchungen und Zinsen ist keine Einrichtung n�
 | [Gerichte](#gerichte) | Einstellungen → Finanzen → Gerichte | Mahnverfahren, Zwangsvollstreckung, Prozessgericht |
 | [Mahngerichts-Zuordnung](#mahngerichts-zuordnung) | Einstellungen → Finanzen → Mahngerichts-Zuordnung | Mahnverfahren |
 | [Vollstreckungsformulare](#vollstreckungsformulare) | Einstellungen → Finanzen → Vollstreckungsformulare | Zwangsvollstreckung |
+| [Maßnahmearten](#massnahmearten) | Einstellungen → Finanzen → Maßnahmearten | Zwangsvollstreckung |
 | [Kennziffer und EDA-Kürzel](#nutzer) | Nutzerverwaltung → Reiter *Finanzen* | Mahnverfahren |
 
 ## Mahnstufen {#mahnstufen}
@@ -40,7 +41,7 @@ Nach der Installation sind vier Stufen vorhanden (Zahlungserinnerung, 1. Mahnung
 
 ## Gerichte {#gerichte}
 
-Gerichte werden zentral gepflegt und von Mahnverfahren, Zwangsvollstreckung und der Angabe des Prozessgerichts verwendet. Die Tabelle zeigt **Bezeichnung**, **Zusatz**, **Ort**, **XJustiz-Kennung**, **Zuständigkeiten** und **aktiv**.
+Gerichte werden zentral gepflegt und von Mahnverfahren und Zwangsvollstreckung verwendet. Die Tabelle zeigt **Bezeichnung**, **Zusatz**, **Ort**, **XJustiz-Kennung**, **Zuständigkeiten** und **aktiv**.
 
 | Button | Funktion |
 |---|---|
@@ -64,6 +65,9 @@ Ein Gericht hat folgende Angaben:
     Ein Mahngericht wird im EDA-Antrag allein über Postleitzahl und Ort adressiert. Maßgeblich ist die Zustellbezirks-PLZ der **Hausanschrift**, nicht eine Großempfänger-PLZ der Postanschrift. Ohne diese Angaben kann für das Gericht kein Mahnantrag erzeugt werden.
 
 Nach der Installation sind die zwölf zentralen Mahngerichte hinterlegt. Weitere Gerichte, bspw. Vollstreckungsgerichte, werden von Hand angelegt oder über **Datei → Import: Gerichtsadressen** aus dem beA-Verzeichnis übernommen.
+
+!!! info "Prozessgericht im Mahnantrag"
+    Das Prozessgericht eines Schuldners wird nicht aus den Gerichtsstammdaten gewählt, sondern aus einer mitgelieferten Liste aller Amts- und Landgerichte (siehe [Beteiligter des Forderungskontos](anlegen.md#prozessgericht)). Für den Mahnantrag müssen Prozessgerichte daher nicht angelegt werden.
 
 ## Mahngerichts-Zuordnung {#mahngerichts-zuordnung}
 
@@ -117,12 +121,29 @@ Die obere Tabelle **Formularvorlagen** zeigt **Anlage**, **Bezeichnung**, **Fass
 | Zuordnung übernehmen | Übernimmt die mitgelieferte Feldzuordnung für die gewählte Vorlage; eine angepasste Zuordnung geht dabei verloren |
 | Gültigkeit beenden | Setzt das Gültigkeitsende der gewählten Fassung, ohne sie zu löschen |
 
+!!! note "Ergänzte Feldzuordnungen nach einem Update"
+    Ergänzt ein Update die mitgelieferte Feldzuordnung einer Anlage, bspw. die Blöcke für den zweiten und dritten Drittschuldner in Anlage 5, wird eine bereits importierte Zuordnung nicht automatisch geändert. Die neue Zuordnung wird für die betroffene Vorlage mit **Zuordnung übernehmen** übernommen.
+
 ### Neue Formularfassungen {#neue-fassung}
 
 Wird ein Formular neu gefasst, wird die alte Fassung nicht ersetzt. Sie erhält ein Gültigkeitsende, die neue Fassung wird daneben hinterlegt. Maßnahmen, die mit der alten Fassung erzeugt wurden, behalten den Vermerk ihrer Fassung, denn sie waren zu ihrer Zeit richtig und müssen nachvollziehbar bleiben. Für neue Maßnahmen verwendet j-lawyer.org die Fassung, die am Datum der Maßnahme gilt.
 
 !!! warning "ZVFV-Fassung ab 01.10.2026"
     Die Fassung der Formulare vom 01.09.2024 gilt bis zum 30.09.2026. Ab dem 01.10.2026 ist die neue Fassung zu verwenden. Sie ist im Standardpaket enthalten. Wurden die Formulare vor dem Update importiert, wird die neue Fassung mit **Standardpaket importieren** ergänzt.
+
+## Maßnahmearten {#massnahmearten}
+
+Unter **Einstellungen → Finanzen → Maßnahmearten** werden die [Arten der Vollstreckungsmaßnahmen](zwangsvollstreckung.md#massnahmearten) kanzleiweit angepasst. Die Liste zeigt die Maßnahmearten in der Reihenfolge, in der sie beim Anlegen einer Maßnahme angeboten werden. **nach oben** und **nach unten** ändern diese Reihenfolge.
+
+| Feld | Bedeutung |
+|---|---|
+| Bezeichnung | Name der Maßnahmeart |
+| Wiedervorlage nach | Tage nach dem Versand, nach denen eine Wiedervorlage zum Sachstand eingetragen wird; 0 = keine Wiedervorlage |
+| aktiv | Nur aktive Maßnahmearten werden bei neuen Maßnahmen angeboten. Bereits erfasste Maßnahmen einer abgeschalteten Art bleiben unverändert. |
+| Beschreibung | Freitext |
+| Feste Merkmale | Nur zur Information: Schlüssel, Empfänger, ob ein Titel erforderlich ist, ob Drittschuldner beteiligt sind, ob es sich um eine Vermögensauskunft handelt, und die amtlichen Formulare. Diese Merkmale sind fest vorgegeben. |
+
+**Speichern** übernimmt die Änderungen der gewählten Maßnahmeart.
 
 ## Kennziffer und EDA-Kürzel {#nutzer}
 

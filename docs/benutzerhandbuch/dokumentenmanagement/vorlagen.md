@@ -119,6 +119,13 @@ Die hier dargestellten Platzhalter sind für alle Beteiligtentypen verfügbar. F
 | `{{MANDANT_KONTONR}}` | Kontonummer des Mandanten |
 | `{{MANDANT_RECHTSSCHUTZ}}` | Rechtsschutz des Mandanten |
 | `{{MANDANT_VRECHTSSCHUTZ}}` | Verkehrsrechtsschutz des Mandanten |
+| `{{MANDANT_KFZVERS}}` | Kfz-Versicherung des Mandanten |
+| `{{MANDANT_RECHTSSCHUTZ_SB}}` | Selbstbeteiligung beim Rechtsschutz: „ja“ oder „nein“ |
+| `{{MANDANT_RECHTSSCHUTZ_SBBETRAG}}` | Höhe der Selbstbeteiligung beim Rechtsschutz, bspw. `1.234,50`; leer ohne Selbstbeteiligung |
+| `{{MANDANT_VRECHTSSCHUTZ_SB}}` | Selbstbeteiligung beim Verkehrsrechtsschutz: „ja“ oder „nein“ |
+| `{{MANDANT_VRECHTSSCHUTZ_SBBETRAG}}` | Höhe der Selbstbeteiligung beim Verkehrsrechtsschutz |
+| `{{MANDANT_KFZVERS_SB}}` | Selbstbeteiligung bei der Kfz-Versicherung: „ja“ oder „nein“ |
+| `{{MANDANT_KFZVERS_SBBETRAG}}` | Höhe der Selbstbeteiligung bei der Kfz-Versicherung |
 | `{{MANDANT_EIGENE1}}` | Eigenes Feld 1 |
 | `{{MANDANT_EIGENE2}}` | Eigenes Feld 2 |
 | `{{MANDANT_EIGENE3}}` | Eigenes Feld 3 |
@@ -358,8 +365,8 @@ Platzhalterwerte werden als Text in das Skript eingesetzt. Das gilt auch für di
 [[SCRIPT: WENNGLEICH(UKSC_7EINLASSGJANEIN,"ja",UKSC_7EINLASSGINH);]]
 ```
 
-!!! warning "Geänderte Schreibweise ab Version 3.6"
-    Bis Version 3.5 mussten Platzhalter für mehrzeilige Werte in doppelte Anführungszeichen gesetzt werden (`""UKSC_7EINLASSGINH""`). Ab Version 3.6 führt diese Schreibweise zu einem `SCRIPTFEHLER`. Entfernen Sie in bestehenden Vorlagen die Anführungszeichen um den Platzhalter.
+!!! warning "Geänderte Schreibweise ab Version 4.0"
+    Bis Version 3.5 mussten Platzhalter für mehrzeilige Werte in doppelte Anführungszeichen gesetzt werden (`""UKSC_7EINLASSGINH""`). Ab Version 4.0 führt diese Schreibweise zu einem `SCRIPTFEHLER`. Entfernen Sie in bestehenden Vorlagen die Anführungszeichen um den Platzhalter.
 
 Platzhalter sollten nicht innerhalb einer Zeichenkette stehen (bspw. `"Herr MANDANT_NAME"`), da der Wert dort mit Hochkommas erscheint. Text und Platzhalter werden stattdessen mit `+` verkettet, bspw. `"Herr " + MANDANT_NAME`.
 
@@ -381,7 +388,7 @@ Ist ein Skriptausdruck der einzige Inhalt einer Zeile, und ergibt einen leeren W
 
 ### Prüfung von Skriptausdrücken {#skripte-pruefung}
 
-Seit Version 3.6 prüft der Server jeden Skriptausdruck, bevor er ihn ausführt. Zulässig sind:
+Seit Version 4.0 prüft der Server jeden Skriptausdruck, bevor er ihn ausführt. Zulässig sind:
 
 - die in diesem Kapitel beschriebenen Vorlagenfunktionen (bspw. `MWDJU`, `FRIST`, `WENNGLEICH`)
 - Platzhalter und Text, Rechen- und Vergleichsoperationen sowie Bedingungen (`? :`)

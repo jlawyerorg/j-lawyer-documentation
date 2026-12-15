@@ -48,6 +48,7 @@ Am oberen rechten Rand des Desktops befinden sich Benutzerprofil und Schnellzugr
 - **Aktuelles Datum**: Das heutige Datum mit Wochentag wird in der Mitte der Kopfzeile angezeigt.
 - **Globale Suche**: Über die Lupe oder die Tastenkombination **Strg+K** (macOS: **Cmd+K**) öffnen Sie die globale Suche, mit der Sie aktenübergreifend nach Inhalten suchen können.
 - **Desktop anpassen**: Über den Layout-Button können Sie das Layout des Desktops nach Ihren Wünschen anpassen (siehe Abschnitt [Layout anpassen](#layout-anpassen)).
+- **Frag Ingo! (Handbuch)**: Der grüne Hilfe-Button ganz rechts startet einen Chat mit Assistent Ingo, der Fragen zur Bedienung anhand dieses Handbuchs beantwortet (siehe [Fragen zur Bedienung](ki-assistent/support-chat.md)).
 
 ### Bereich "Zuletzt geändert" {#zuletzt-geaendert}
 
@@ -118,7 +119,7 @@ Fristen möchte man meist weit im Voraus sehen, Wiedervorlagen dagegen eher tage
 
 Neben dem Symbol wird der eingestellte Zeitraum angezeigt, bspw. `-7 .. +14`. Weichen die Einstellungen der Eintragstypen voneinander ab, wird der Gesamtzeitraum mit einem nachgestellten `*` angezeigt; der Tooltip nennt dann die Werte je Eintragstyp.
 
-Die Einstellung wird pro Nutzer gespeichert. Wurde der Zeitraum vor Version 3.6 eingestellt, gilt dieser Wert für alle Eintragstypen, bis für einen Typ ein eigener Wert gewählt wird.
+Die Einstellung wird pro Nutzer gespeichert. Wurde der Zeitraum vor Version 4.0 eingestellt, gilt dieser Wert für alle Eintragstypen, bis für einen Typ ein eigener Wert gewählt wird.
 
 #### Aktionen auf Einträgen {#faellig-aktionen}
 

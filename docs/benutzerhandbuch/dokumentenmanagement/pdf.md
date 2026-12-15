@@ -112,7 +112,7 @@ Die zur Auswahl stehenden Stempel werden unter **Einstellungen** → **Dokumente
 
 !!! info "Hinweise"
     - Der Stempeltext darf das Zeichen `|` nicht enthalten.
-    - Bis Version 3.5 wurden alle Stempel um -20° gedreht. Seit Version 3.6 ist die Standarddrehung 0° (waagerecht); bestehende Stempel erscheinen daher waagerecht, bis eine Drehung hinterlegt wird.
+    - Bis Version 3.5 wurden alle Stempel um -20° gedreht. Seit Version 4.0 ist die Standarddrehung 0° (waagerecht); bestehende Stempel erscheinen daher waagerecht, bis eine Drehung hinterlegt wird.
 
 ## PDFs bearbeiten mit Foxit Reader
 

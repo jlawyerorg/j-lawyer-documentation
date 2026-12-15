@@ -17,6 +17,10 @@ j-lawyer.org verfügt über integrierte KI(„künstliche Intelligenz")-Funktion
 
 - Bilder analysieren / beschreiben
 
+- [Fragen zur Bedienung von j-lawyer.org beantworten](support-chat.md)
+
+- [Prompts zeitgesteuert oder bei neuen Eingängen automatisch ausführen](zeitgesteuerte-prompts.md)
+
 Die Integration dieser Funktionen zielt darauf ab, an vielfältigen Stellen im Arbeitsfluss auf KI-basierte Unterstützung zurückgreifen zu können. An den relevanten Stellen ist dazu ein „AI"-Button (AI = „Assistent Ingo") zu finden.
 
 Der grundsätzliche Aufbau der Dialoge ist dabei immer ähnlich:

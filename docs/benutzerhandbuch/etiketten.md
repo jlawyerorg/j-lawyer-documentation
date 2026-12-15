@@ -44,6 +44,8 @@ Es können auch **mehrere Dokumente gleichzeitig** ausgewählt und über **Eigen
 | nicht gesetzt | Das Etikett ist an keinem der ausgewählten Dokumente vergeben („nicht vergeben in der Auswahl") |
 | fett und kursiv | Das Etikett ist nur an einem Teil der Auswahl vergeben. Der Tooltip nennt die Anzahl („teilweise vergeben (3/7)") und listet die betroffenen Dokumente auf |
 
+[Listenetiketten](#listenetiketten) erscheinen auch bei mehreren ausgewählten Dokumenten als Auswahlliste. Haben alle ausgewählten Dokumente denselben Wert, wird dieser angezeigt; ist keiner vergeben, bleibt die Auswahl leer. Bei unterschiedlichen Werten erscheint `<verschieden>`, der Tooltip zeigt dann, welches Dokument welchen Wert hat. Ein gewählter Wert wird an allen ausgewählten Dokumenten gesetzt, der leere Eintrag entfernt das Listenetikett bei allen.
+
 ### An einer Adresse {#etiketten-adresse}
 
 In der Adresse befinden sich die Etiketten im Bereich **Etiketten**. Auch hier gilt: Ist die Adresse noch nicht gespeichert, wird vor dem Setzen eines Etiketts zum Speichern aufgefordert.

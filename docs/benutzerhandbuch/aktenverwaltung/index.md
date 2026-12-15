@@ -33,7 +33,7 @@ Voreingestellt ist eine Suche ohne archivierte Akten – soll das Archiv mit dur
 
 Eine Aktenanlage ist im linken Navigationsbereich unter **Akten** → **neu** möglich. Es ist sinnvoll, vorab zu prüfen ob alle Beteiligten in der Adressverwaltung existieren. Innerhalb der Akte unter dem Reiter "Beteiligte" ist ggf. auch eine Schnellerfassung noch nicht vorhandener Kontakte möglich. In diesem Fall sollten die Adressdaten nach Schnellerfassung weiter verfeinert werden, der Arbeitsfluss wird so jedoch nicht unterbrochen.
 
-Kommt ein neues Mandat per E-Mail oder als Scan herein, kann die Akte samt Beteiligten auch direkt aus dem [E-Mail-Posteingang](../email.md#akte-anlegen) bzw. dem [Scaneingang](../dokumentenmanagement/scanner.md#akte-anlegen) heraus angelegt werden.
+Kommt ein neues Mandat per E-Mail, beA oder als Scan herein, kann die Akte samt Beteiligten auch direkt aus dem [E-Mail-Posteingang](../email.md#akte-anlegen), dem [beA-Posteingang](../addon-bea.md#akte-anlegen) bzw. dem [Scaneingang](../dokumentenmanagement/scanner.md#akte-anlegen) heraus angelegt werden.
 
 ## Aktenzeichen {#aktenzeichen}
 

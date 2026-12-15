@@ -2,7 +2,7 @@
 
 Oftmals gibt es den Bedarf, Anfragen an eine KI mehrfach verwenden zu können. Bspw. stellen sich für das Erschließen umfangreicher Verträge immer die selben Fragen. Damit solche Anfragen nicht ständig erneut formuliert werden müssen, lassen Sie sich an zentraler Stelle hinterlegen und dann im jeweiligen Kontext (bspw. einer E-Mail oder per Rechtsklick auf ein Dokument) einfach aufrufen.
 
-Im Menü „Einstellungen" – „Assistent Ingo" – „eigene Prompts" können Anfragen konfiguriert und gespeichert werden. Auf der linken Seite befindet sich die Liste aller eigenen Prompts, auf der rechten Seite die Detailkonfiguration des ausgewählten Prompts.
+Im Menü „Einstellungen" – „Assistent Ingo" – „eigene Prompts" können Anfragen konfiguriert und gespeichert werden. Auf der linken Seite befindet sich die Liste aller eigenen Prompts mit den Spalten Name, zeitgesteuert, Standard, Untermenü und Funktion, auf der rechten Seite die Detailkonfiguration des ausgewählten Prompts.
 
 ## Prompt konfigurieren
 
@@ -34,10 +34,20 @@ Nach einem Klick auf „+" wird ein neuer Prompt angelegt. Folgende Felder stehe
 
 - **Anonymisieren**: Optional, standardmäßig aus. Personenbezogene Daten werden vor dem Versand an das KI-Modell durch Platzhalter ersetzt und in der Antwort wiederhergestellt (siehe [Anonymisierung](#anonymisierung)).
 
+- **Standard für Dokumentbezeichnung** / **Standard für Schlagworte**: Nur für die Funktionen **chat** und **extract**. Siehe [Standard-Prompts für Dokument-Metadaten](#standard-metadaten).
+
+- **Werkzeuge bei Bedarf nachladen**: Nur für die Funktion **chat**. Ingo erhält zunächst nur die Grundwerkzeuge und lädt weitere [Werkzeuggruppen](agenten.md#werkzeuggruppen) bei Bedarf selbst nach. Das spart Kontext, funktioniert aber nicht mit jedem Modell zuverlässig.
+
+- **Nur zeitgesteuert ausführbar**: Der Prompt erscheint nicht in den Menüs zum manuellen Start, sondern kann nur von [zeitgesteuerten Prompts](zeitgesteuerte-prompts.md) ausgeführt werden. Ein solcher Prompt kann nicht Standard für Dokumentbezeichnung oder Schlagworte sein.
+
 Ein Prompt kann beliebige Platzhalter enthalten, welche auch über das Vorlagensystem genutzt werden können (siehe Abschnitt „[Verwendung von Platzhaltern in Prompts](#platzhalter-in-prompts)").
 
 !!! info "Hinweis"
     Aktenbezogene Platzhalter (bspw. `{{AKTE_ZEICHEN}}`) werden nur dann ersetzt, wenn der Prompt aus einer Akte heraus verwendet wird.
+
+### Standard-Prompts für Dokument-Metadaten {#standard-metadaten}
+
+Die Optionen **Standard für Dokumentbezeichnung** und **Standard für Schlagworte** legen fest, welcher Prompt ausgeführt wird, wenn Assistent Ingo eine [Bezeichnung oder Schlagworte für ein Dokument](../aktenverwaltung/dokumente.md#metadaten-ki) vorschlagen soll. Jede Option kann nur ein Prompt tragen; beim Speichern wird sie bei allen anderen Prompts entfernt. In der Prompt-Liste sind die Standard-Prompts gekennzeichnet, bspw. „(Standard: Bezeichnung)". j-lawyer.org liefert dafür die Prompts „Dokumentbezeichnung vorschlagen" und „Schlagworte vorschlagen" mit (siehe [Standard-Prompts für Bezeichnung und Schlagworte](../aktenverwaltung/dokumente.md#metadaten-ki-prompts)).
 
 ## Anonymisierung personenbezogener Daten {#anonymisierung}
 
@@ -110,7 +120,7 @@ Die Gruppierung wirkt überall, wo eigene Prompts angeboten werden – in den Ko
 
 Neben dem Anlegen und Bearbeiten von Prompts stehen weitere Funktionen zur Verfügung:
 
-- **Duplizieren**: Erstellt eine Kopie des ausgewählten Prompts (mit dem Suffix „(Kopie)")
+- **Duplizieren**: Erstellt eine Kopie des ausgewählten Prompts (mit dem Suffix „(Kopie)“). Die Optionen „Standard für Dokumentbezeichnung" und „Standard für Schlagworte" werden nicht übernommen.
 - **Per E-Mail teilen**: Exportiert den Prompt als JSON-Datei und öffnet eine neue E-Mail zum Versand. Enthaltene API-Schlüssel werden dabei automatisch entfernt. Das Untermenü wird mit exportiert.
 - **JSON importieren**: Importiert einen Prompt aus einer JSON-Datei, bspw. einen von einem Kollegen erhaltenen Prompt.
 

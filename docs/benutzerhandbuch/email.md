@@ -297,8 +297,8 @@ Im Schritt **Beteiligte auswählen** können beliebig viele Beteiligte zusammeng
 
 Die bereits erfassten Beteiligten werden unter **Ausgewählte Beteiligte** aufgelistet; dort lassen sich Rolle und Zeichen anpassen oder Einträge wieder entfernen. Ein Kontakt kann nur einmal als Beteiligter erfasst werden.
 
-!!! tip "Auch aus dem Scaneingang"
-    Derselbe Assistent steht auch im [Scaneingang](dokumentenmanagement/scanner.md#akte-anlegen) zur Verfügung. Dort werden die Kontaktdaten aus dem erkannten Text des Dokuments extrahiert.
+!!! tip "Auch aus dem beA-Posteingang und dem Scaneingang"
+    Derselbe Assistent steht auch im [beA-Posteingang](addon-bea.md#akte-anlegen) und im [Scaneingang](dokumentenmanagement/scanner.md#akte-anlegen) zur Verfügung. Im beA-Posteingang werden die Daten eines unbekannten Absenders aus dem beA-Verzeichnis vorgeschlagen, im Scaneingang werden die Kontaktdaten aus dem erkannten Text des Dokuments extrahiert.
 
 ## Reihenfolge der Postfächer {#postfach-reihenfolge}
 

@@ -22,9 +22,11 @@ Im mittleren Bereich „Akten-Etiketten" können Etiketten aktiviert werden. Ein
 
 Neue Akten-Etiketten werden über **Einstellungen** → **Akten** → **Akten-Etiketten** angelegt. Ausführliche Informationen zu Etiketten, Listenetiketten und zum Abonnieren von Etiketten finden Sie im Kapitel [Etiketten](../etiketten.md).
 
-## Notizen
+## Notizen {#notizen}
 
 Im unteren Bereich können freie Notizen zur Akte eingetragen werden. Diese sind nur innerhalb der Akte sichtbar und dienen der internen Dokumentation.
+
+Neue Akten können mit einem festen Text vorbelegt werden, bspw. einer Checkliste für die Mandatsannahme. Der Text wird im eigenen [Nutzerprofil](../nutzerprofil.md#neue-akten) im Tab **„Neue Akten"** unter **Standardinhalt der Notiz** hinterlegt. Er wird übernommen, wenn eine Akte im Akteneditor neu angelegt wird, aus einem Kontakt, aus einer E-Mail oder über Ingo. Bestehende Akten ändern sich dadurch nicht.
 
 ## Aktenverknüpfung {#aktenverknuepfung}
 

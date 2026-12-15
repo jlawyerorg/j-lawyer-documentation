@@ -65,18 +65,144 @@ Bei der Anmeldung wird festgelegt, was die KI-Anwendung tun darf:
 | **Anlegen und ändern** | zusätzlich Akten, Kontakte, Termine, Notizen, Dokumente und Rechnungen anlegen und ändern | Mittel |
 | **Löschen und verschieben** | zusätzlich Dokumente löschen und in andere Akten verschieben | Hoch |
 
-Voreingestellt ist nur **Lesen**. Werkzeuge, für die keine Berechtigung erteilt wurde, werden der KI-Anwendung gar nicht erst angeboten. Welches Werkzeug welche Risikostufe hat, zeigt die [Werkzeugübersicht](agenten.md#werkzeuge). Um Berechtigungen nachträglich zu erweitern, die Verbindung in der KI-Anwendung entfernen und neu einrichten.
+Voreingestellt ist nur **Lesen**. Werkzeuge, für die keine Berechtigung erteilt wurde, werden der KI-Anwendung gar nicht erst angeboten. Welches Werkzeug welche Risikostufe hat, zeigt die [Werkzeugübersicht](#werkzeuge). Um Berechtigungen nachträglich zu erweitern, die Verbindung in der KI-Anwendung entfernen und neu einrichten.
 
 ## Was gilt {#was-gilt}
 
 - **Eigene Rechte, nicht mehr:** Die KI-Anwendung sieht genau die Akten, die der angemeldete Benutzer selbst sehen darf. Gruppenzugehörigkeiten und Aktenrechte gelten unverändert.
 - **Änderungen unter eigenem Namen:** Jede Änderung wird wie gewohnt in der Aktenhistorie vermerkt – mit dem Benutzer, der die Verbindung eingerichtet hat.
 - **Keine Genehmigungsdialoge von j-lawyer.org:** Anders als im Client fragt j-lawyer.org nicht vor jedem schreibenden Aufruf nach. Die Grenze ziehen die bei der Anmeldung erteilten Berechtigungen sowie die Bestätigungseinstellungen der KI-Anwendung selbst.
-- **Kein Webzugriff:** Die Werkzeuge für Websuche und Abruf von Webseiten werden nicht angeboten – dafür haben die KI-Anwendungen eigene Mittel.
+- **Kein Webzugriff und keine juristische Recherche:** Die Werkzeuge für Websuche, Abruf von Webseiten und die [juristische Recherche](agenten.md#tools-recherche) werden nicht angeboten – dafür haben die KI-Anwendungen eigene Mittel.
 - **Eigene Modelle und Prompts:** Es arbeitet das Modell der KI-Anwendung. Die in j-lawyer.org konfigurierten Modelle und [eigenen Prompts](eigene-prompts.md) gelten hier nicht.
 
 !!! warning "Datenschutz und Berufsgeheimnis"
     Über den MCP-Server abgerufene Akteninhalte werden an den Anbieter der KI-Anwendung übermittelt und dort verarbeitet. Vor der Nutzung sollte geprüft werden, ob mit dem Anbieter eine Vereinbarung zur Auftragsverarbeitung besteht und die Anforderungen an die Verschwiegenheit (§ 43e BRAO, § 203 StGB) erfüllt sind.
+
+## Werkzeuge {#werkzeuge}
+
+Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den Werkzeugen der [agentischen KI](agenten.md#werkzeuge) im Client, Namen und Umfang weichen aber teilweise ab: Im Client sind bspw. die Listen-Werkzeuge zu `list_reference_data` und die Etiketten-Werkzeuge zu `set_tag` zusammengefasst. Die Werkzeuge für beA, Scans und E-Mail-Ordner stehen nur im Client zur Verfügung, die Werkzeuge zum Hochladen von Dokumenten nur im MCP-Server.
+
+**Akten**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `search_cases` | Akten anhand eines Suchbegriffs suchen | Niedrig |
+| `get_case` | Aktendetails inkl. Beteiligten und Notiz über das Aktenzeichen abrufen | Niedrig |
+| `get_case_by_id` | Aktendetails über die interne ID abrufen | Niedrig |
+| `create_case` | Akte anlegen | Mittel |
+| `update_case` | Aktendetails ändern | Mittel |
+| `get_history_for_case` | Aktenhistorie abrufen | Niedrig |
+| `get_parties_for_case` | Beteiligte einer Akte abrufen | Niedrig |
+| `add_party_to_case` | Kontakt als Beteiligten hinzufügen | Mittel |
+
+**Dokumente**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `list_case_documents` | Dokumente einer Akte mit Metadaten auflisten | Niedrig |
+| `list_case_documents_by_date` | Dokumente in einem Zeitraum auflisten | Niedrig |
+| `search_case_documents` | Dokumente einer Akte in Dateiname, Bezeichnung, Schlagworten und Von/An durchsuchen | Niedrig |
+| `get_document_text` | Text eines Dokuments extrahieren | Niedrig |
+| `get_document_content` | Dokumentinhalt als Base64 abrufen | Niedrig |
+| `get_document_details` | Metadaten eines Dokuments abrufen | Niedrig |
+| `prepare_document_upload` | Upload-URL für eine Datei anfordern (siehe [Dokumente hochladen](#claude-uploads)) | Mittel |
+| `upload_document` | Datei als Dokument in einer Akte ablegen | Mittel |
+| `update_document_metadata` | Bezeichnung, Schlagworte, Eingang und Von/An ändern | Mittel |
+| `set_document_parent` | Dokument als Anlage zuordnen | Mittel |
+| `rename_document` | Dokument umbenennen | Mittel |
+| `move_document_to_folder` | Dokument in einen Ordner derselben Akte verschieben | Mittel |
+| `delete_document` | Dokument in den Papierkorb löschen | Hoch |
+| `move_document_to_case` | Dokument in eine andere Akte verschieben | Hoch |
+
+**Ordner, Vorlagen und Falldatenblätter**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `list_case_folders` | Ordnerstruktur einer Akte abrufen | Niedrig |
+| `create_case_folder` | Ordner anlegen | Mittel |
+| `list_folder_templates` | Ordnervorlagen auflisten | Niedrig |
+| `apply_folder_template` | Ordnervorlage anwenden | Mittel |
+| `search_templates` | Dokumentvorlagen suchen | Niedrig |
+| `list_letter_heads` | Briefköpfe auflisten | Niedrig |
+| `create_document_from_template` | Dokument aus Vorlage erstellen | Mittel |
+| `list_form_types` | Falldatenblätter auflisten | Niedrig |
+| `create_case_form` | Falldatenblatt in einer Akte anlegen | Mittel |
+
+**Kalender**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `get_events_for_case` | Kalendereinträge einer Akte abrufen | Niedrig |
+| `get_all_open_events` | Offene Kalendereinträge abrufen | Niedrig |
+| `get_all_open_events_between_dates` | Offene Kalendereinträge in einem Zeitraum abrufen | Niedrig |
+| `list_event_types` | Eintragstypen auflisten | Niedrig |
+| `list_calendars` | Kalender auflisten | Niedrig |
+| `find_free_slots` | Freie Zeitfenster finden | Niedrig |
+| `create_event` | Kalendereintrag anlegen | Mittel |
+| `update_event` | Kalendereintrag ändern | Mittel |
+
+**Kontakte und Beziehungen**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `search_contacts` | Kontakte suchen | Niedrig |
+| `create_contact` | Kontakt anlegen | Mittel |
+| `create_or_get_contact` | Kontakt anlegen oder ähnlichen vorhandenen zurückgeben | Mittel |
+| `update_contact` | Kontakt ändern | Mittel |
+| `get_case_links` | Aktenverknüpfungen abrufen | Niedrig |
+| `get_contact_relations` | Kontaktbeziehungen abrufen | Niedrig |
+| `get_cases_for_contact` | Akten eines Kontakts abrufen | Niedrig |
+| `get_case_network` | Netz verknüpfter Akten ermitteln | Niedrig |
+| `get_contact_network` | Beziehungsumfeld eines Kontakts ermitteln | Niedrig |
+| `find_party_connections` | Verbindungen der Beteiligten zu anderen Akten prüfen | Niedrig |
+| `find_connection` | Zusammenhang zwischen zwei Kontakten suchen | Niedrig |
+
+**Rechnungen und Zeiterfassung**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `get_all_open_invoices` | Offene Rechnungen abrufen | Niedrig |
+| `search_invoices` | Rechnungen suchen | Niedrig |
+| `search_invoices_by_date` | Rechnungen in einem Zeitraum suchen | Niedrig |
+| `list_invoice_pools` | Rechnungsnummernkreise auflisten | Niedrig |
+| `create_invoice` | Rechnung anlegen | Mittel |
+| `create_invoice_position` | Rechnungsposition hinzufügen | Mittel |
+| `get_all_open_timesheets` | Offene Zeiterfassungsprojekte auflisten | Niedrig |
+| `get_open_timesheets_for_case` | Offene Zeiterfassungsprojekte einer Akte abrufen | Niedrig |
+| `get_timesheet_positions` | Zeiteinträge eines Projekts abrufen | Niedrig |
+| `create_timesheet_position` | Zeiteintrag anlegen | Mittel |
+
+**Etiketten**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `list_document_tags` | Dokumentetiketten auflisten | Niedrig |
+| `list_case_tags` | Aktenetiketten auflisten | Niedrig |
+| `list_contact_tags` | Kontaktetiketten auflisten | Niedrig |
+| `set_document_tag` | Etikett an einem Dokument setzen oder entfernen | Mittel |
+| `set_case_tag` | Etikett an einer Akte setzen oder entfernen | Mittel |
+| `set_contact_tag` | Etikett an einem Kontakt setzen oder entfernen | Mittel |
+
+**Notizen, Nachrichten und E-Mail**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `create_note` | Aktennotiz anlegen | Mittel |
+| `create_instant_message` | Sofortnachricht bzw. Verfügung in einer Akte anlegen | Mittel |
+| `search_instant_messages` | Sofortnachrichten durchsuchen | Niedrig |
+| `list_mailboxes` | Zugängliche E-Mail-Postfächer auflisten | Niedrig |
+| `search_emails` | E-Mails suchen | Niedrig |
+| `get_email` | E-Mail mit Anhangsliste laden | Niedrig |
+| `save_email_to_case` | E-Mail in einer Akte ablegen | Mittel |
+| `send_email` | Neue E-Mail senden oder als Entwurf in der Akte speichern | Mittel |
+
+**System**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `get_current_date_time` | Aktuelles Datum und Uhrzeit | Niedrig |
+| `list_users` | Benutzer auflisten | Niedrig |
+| `get_my_groups` | Gruppen des angemeldeten Benutzers | Niedrig |
 
 ## Verbindung beenden {#beenden}
 

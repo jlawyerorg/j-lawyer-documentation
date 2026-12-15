@@ -14,7 +14,7 @@ Alle relevanten Stundensätze lassen sich im Menü unter „Einstellungen" – �
 
 Unter „Einstellungen" – „Zeiterfassung" – „Tätigkeiten" pflegen Administratoren eine Liste vordefinierter Tätigkeiten, die beim Erfassen einer Zeit [in die Beschreibung eingefügt](aktenverwaltung/zeiten.md#taetigkeiten) werden können. Die Liste wird alphabetisch sortiert angezeigt.
 
-Mit dem Update auf Version 3.6 werden 20 typische Tätigkeiten angelegt, bspw. „Aktenstudium", „Besprechung mit Mandant", „Telefonat mit Gericht", „Schriftsatz erstellt", „Recherche Rechtsprechung/Literatur" oder „Fahrtzeit". Sie können beliebig geändert, ergänzt oder gelöscht werden.
+Mit dem Update auf Version 4.0 werden 20 typische Tätigkeiten angelegt, bspw. „Aktenstudium", „Besprechung mit Mandant", „Telefonat mit Gericht", „Schriftsatz erstellt", „Recherche Rechtsprechung/Literatur" oder „Fahrtzeit". Sie können beliebig geändert, ergänzt oder gelöscht werden.
 
 In manchen Fällen kann es sinnvoll sein, die Menge der auswählbaren Positionen für ein Projekt zu beschränken – bspw. weil man ausschließen möchte, versehentlich einen Stundensatz zu wählen, der mit dem Auftraggeber nicht vereinbart wurde. Dazu kann direkt im Zeiterfassungsprojekt (Akte öffnen, Tab „Finanzen", Sub-Tab „Zeiterfassung", dort ein vorhandenes Projekt öffnen) eine entsprechende Beschränkung konfiguriert werden:
 

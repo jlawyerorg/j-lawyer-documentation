@@ -26,6 +26,10 @@ Wird eine Genehmigung angefordert, stehen folgende Optionen zur Verfügung:
 - **Dauerhaft erlauben**: Alle zukünftigen Aufrufe dieses Werkzeugs werden automatisch genehmigt
 - **Ablehnen**: Der Aufruf wird nicht ausgeführt; der Agent erhält eine Ablehnungsmeldung und kann alternativ vorgehen
 
+## Angelegte Akten, Kontakte und Dokumente öffnen {#navigation}
+
+Legt Ingo eine Akte, einen Kontakt oder ein Dokument an, erscheinen unter seiner Antwort Karten wie „Zu Akte 00042/26“ oder „Zu Otto Müller“. Ein Klick öffnet das Element. Bei Dokumenten gibt es zusätzlich „in Akte zeigen“. Hat der gerade geöffnete Editor ungespeicherte Änderungen, fragt j-lawyer.org vorher nach. Die Karten bleiben auch bei zugeklappten Werkzeugaufrufen sichtbar und erscheinen wieder, wenn ein [gespeicherter Chat](chats.md) fortgesetzt wird.
+
 ## Genehmigungen verwalten {#genehmigungen-verwalten}
 
 Dauerhaft erteilte Genehmigungen lassen sich im [Nutzerprofil](../nutzerprofil.md#ki-werkzeuge) einsehen und widerrufen. Der Tab **KI-Werkzeuge** zeigt eine Übersicht aller Werkzeuge, für die eine dauerhafte Genehmigung erteilt wurde:
@@ -41,21 +45,41 @@ Dauerhaft erteilte Genehmigungen lassen sich im [Nutzerprofil](../nutzerprofil.m
 
 ## Verfügbare Werkzeuge {#werkzeuge}
 
-Dem Agenten stehen die folgenden Werkzeuge zur Verfügung, gruppiert nach Funktionsbereich.
+Dem Agenten stehen die folgenden Werkzeuge zur Verfügung, gruppiert nach Funktionsbereich. Dieselben Werkzeuge nutzen auch [zeitgesteuerte Prompts](zeitgesteuerte-prompts.md#werkzeuge), dort mit einigen Einschränkungen.
 
 !!! tip "Tipp"
     Im Chat kann Assistent Ingo jederzeit gefragt werden: „Welche Tools oder Funktionen kannst du nutzen?" – er listet dann seine verfügbaren Werkzeuge auf.
 
 !!! info "Werkzeuge in externen KI-Anwendungen"
-    Mit j-lawyer.CLOUD stehen diese Werkzeuge – mit Ausnahme der [juristischen Recherche](#tools-recherche) und des [Webzugriffs](#tools-web) – auch in Claude, Mistral Le Chat und anderen KI-Anwendungen zur Verfügung, siehe [Ingo als MCP-Server](mcp-server.md). Die Risikostufe eines Werkzeugs bestimmt dort, welche [Berechtigung](mcp-server.md#berechtigungen) es erfordert.
+    Mit j-lawyer.CLOUD stehen vergleichbare Werkzeuge auch in Claude, Mistral Le Chat und anderen KI-Anwendungen zur Verfügung. Namen und Umfang weichen teilweise ab, siehe [Werkzeuge des MCP-Servers](mcp-server.md#werkzeuge).
+
+### Werkzeuggruppen und Nachladen bei Bedarf {#werkzeuggruppen}
+
+Je mehr Werkzeuge an das KI-Modell gesendet werden, desto größer wird jede Anfrage. Für [eigene Prompts](eigene-prompts.md) der Funktion **chat** kann deshalb die Option **Werkzeuge bei Bedarf nachladen** gesetzt werden. Ingo erhält dann zunächst nur die Grundwerkzeuge und lädt weitere Gruppen mit dem Werkzeug `load_tools` selbst nach, sobald eine Aufgabe sie erfordert:
+
+| Gruppe | Inhalt |
+|--------|--------|
+| core | Grundfunktionen, immer verfügbar: `search_cases`, `get_case`, `search_contacts`, `get_parties_for_case`, `list_case_documents`, `get_document_text`, `get_document_details`, `get_current_date_time`, `list_reference_data` |
+| documents | Dokumente bearbeiten, umbenennen, löschen und verschieben, Aktenordner, Etiketten, Dokumentvorlagen und Aktennotizen |
+| cases_contacts | Akten und Kontakte anlegen und ändern, Beteiligte, Aktenhistorie, Falldatenblätter, Sofortnachrichten |
+| network | Aktenverknüpfungen, Kontaktbeziehungen und Netzwerke |
+| calendar | Wiedervorlagen, Fristen und Termine |
+| finance | Rechnungen und Zeiterfassung |
+| mail | E-Mails suchen, lesen, ablegen, senden und verschieben |
+| bea | beA-Nachrichten suchen, lesen, ablegen und verschieben |
+| scans | Scans im zentralen Scanordner |
+| research | Websuche und juristische Recherche |
+
+Einmal geladene Gruppen bleiben für den gesamten Chat verfügbar, auch wenn ein gespeicherter Chat später fortgesetzt wird. Liefert das Modell eine leere Antwort, wird die Anfrage einmalig mit allen Werkzeugen wiederholt.
+
+Das spart Kontext, funktioniert aber nicht mit jedem Modell zuverlässig. Deshalb wird die Option je Prompt und damit je Modell gesetzt. Ohne die Option erhält Ingo wie bisher alle Werkzeuge auf einmal.
 
 ### Akten {#tools-akten}
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
 | `search_cases` | Sucht Akten anhand eines Suchbegriffs | Niedrig |
-| `get_case` | Ruft Aktendetails inkl. Beteiligten und Notizen ab | Niedrig |
-| `get_case_by_id` | Ruft Aktendetails anhand der internen ID ab | Niedrig |
+| `get_case` | Ruft Aktendetails inkl. Beteiligten und Notiz ab, wahlweise über das Aktenzeichen oder die interne ID | Niedrig |
 | `create_case` | Legt eine neue Akte an (Aktenzeichen wird automatisch vergeben) | Mittel |
 | `update_case` | Ändert Aktendetails (Name, Grund, Sachgebiet, Anwalt, Sachbearbeiter, Notiz) | Mittel |
 | `get_history_for_case` | Ruft die Änderungshistorie einer Akte ab | Niedrig |
@@ -65,6 +89,7 @@ Beim Anlegen einer Akte mit `create_case` übernimmt Ingo im j-lawyer.org-Client
 
 - Wird keine Gruppe genannt, wird die **Standard-Eigentümergruppe** eingetragen, sofern der angemeldete Nutzer Mitglied dieser Gruppe ist.
 - Die **berechtigten Gruppen** werden nach dem Anlegen gesetzt. Gelingt das nicht, wird die Akte trotzdem angelegt und Ingo weist darauf hin.
+- Gibt Ingo keine eigene Notiz mit, wird der [Standardinhalt der Notiz](../nutzerprofil.md#neue-akten) aus dem Nutzerprofil eingetragen.
 
 Werden [erweiterte Aktenzeichen](../aktenverwaltung/index.md#erweiterte-aktenzeichen) mit Anwalts- oder Gruppenkürzel verwendet, prüft Ingo vor dem Anlegen, ob Anwalt und Eigentümergruppe angegeben sind und ein Kürzel haben. Fehlt eine Angabe, fragt Ingo nach und nennt die Nutzer bzw. Gruppen, die ein Kürzel haben. Fehlt einem genannten Anwalt oder einer Gruppe das Kürzel, kann ein anderer Eintrag gewählt oder das Kürzel in der Nutzer- bzw. Gruppenverwaltung ergänzt werden – ein ergänztes Kürzel wird beim nächsten Versuch im selben Chat berücksichtigt. Der Anwalt wird dabei nicht automatisch gesetzt.
 
@@ -72,9 +97,7 @@ Werden [erweiterte Aktenzeichen](../aktenverwaltung/index.md#erweiterte-aktenzei
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_case_documents` | Listet Dokumente einer Akte auf (paginiert, 20 pro Seite) | Niedrig |
-| `list_case_documents_by_date` | Listet Dokumente innerhalb eines Zeitraums auf | Niedrig |
-| `search_case_documents` | Durchsucht Dokumente nach Dateiname | Niedrig |
+| `list_case_documents` | Listet Dokumente einer Akte mit ihren Metadaten auf (paginiert, 20 pro Seite), optional gefiltert nach Suchbegriff (Dateiname, Bezeichnung, Schlagworte, Von/An) oder nach Zeitraum (Erstell- oder Eingangsdatum) | Niedrig |
 | `get_document_text` | Extrahiert den Textinhalt eines PDF- oder Textdokuments (max. 30.000 Zeichen; optional nur der Dokumentanfang, z. B. für die Datenextraktion von Seite 1) | Niedrig |
 | `get_document_content` | Ruft den Dokumentinhalt als Base64-kodierten String ab | Niedrig |
 | `get_document_details` | Ruft alle Metadaten eines Dokuments ab (Bezeichnung, Schlagworte, Eingang, Von/An, Etiketten, Eltern-Dokument, Anlagen, verknüpfte Sofortnachrichten) | Niedrig |
@@ -91,17 +114,17 @@ Werden [erweiterte Aktenzeichen](../aktenverwaltung/index.md#erweiterte-aktenzei
 | `list_case_folders` | Ruft die Ordnerstruktur einer Akte ab | Niedrig |
 | `create_case_folder` | Erstellt einen Ordner in einer Akte | Mittel |
 | `apply_folder_template` | Wendet eine Ordnervorlage auf eine Akte an | Mittel |
-| `list_folder_templates` | Listet verfügbare Ordnervorlagen auf | Niedrig |
 | `search_templates` | Durchsucht Dokumentvorlagen nach Name | Niedrig |
-| `list_letter_heads` | Listet alle verfügbaren Briefköpfe auf | Niedrig |
 | `create_document_from_template` | Erstellt ein Dokument aus einer Vorlage mit automatischer Platzhalterersetzung | Mittel |
 | `move_document_to_folder` | Verschiebt ein Dokument in einen Ordner innerhalb derselben Akte | Mittel |
+
+Ordnervorlagen und Briefköpfe liefert [`list_reference_data`](#tools-system).
 
 ### Kontakte {#tools-kontakte}
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `search_contacts` | Sucht Kontakte/Adressen anhand eines Suchbegriffs | Niedrig |
+| `search_contacts` | Sucht Kontakte/Adressen. Mehrere Begriffe werden UND-verknüpft und dürfen in verschiedenen Feldern stehen, bspw. findet „müll ott" den Kontakt Otto Müller | Niedrig |
 | `create_contact` | Legt einen neuen Kontakt an | Mittel |
 | `create_or_get_contact` | Legt einen Kontakt an oder gibt einen ähnlichen bestehenden zurück (Ähnlichkeitsprüfung) | Mittel |
 | `update_contact` | Ändert einen bestehenden Kontakt (nur angegebene Felder werden geändert) | Mittel |
@@ -128,11 +151,8 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_calendars` | Listet alle verfügbaren Kalender auf | Niedrig |
-| `list_event_types` | Gibt die verfügbaren Eintragstypen zurück (Wiedervorlage, Frist, Termin) | Niedrig |
 | `get_events_for_case` | Ruft alle Kalendereinträge einer Akte ab | Niedrig |
-| `get_all_open_events` | Ruft alle offenen Kalendereinträge ab (optional nach Typ filterbar) | Niedrig |
-| `get_all_open_events_between_dates` | Ruft offene Kalendereinträge in einem Zeitraum ab | Niedrig |
+| `get_open_events` | Ruft offene Kalendereinträge ab, optional in einem Zeitraum und gefiltert nach Typ oder Verantwortlichem | Niedrig |
 | `find_free_slots` | Findet freie Zeitfenster im Kalender | Niedrig |
 | `create_event` | Erstellt einen Kalendereintrag (Wiedervorlage, Frist oder Termin), bei Terminen optional mit Erinnerung | Mittel |
 | `update_event` | Ändert einen bestehenden Kalendereintrag, bei Terminen auch die Erinnerung | Mittel |
@@ -144,10 +164,7 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_invoice_pools` | Listet verfügbare Rechnungsnummernkreise auf | Niedrig |
-| `get_all_open_invoices` | Ruft alle offenen Rechnungen ab (paginiert, 20 pro Seite) | Niedrig |
-| `search_invoices` | Durchsucht Rechnungen nach Rechnungsnummer, Name oder Firma | Niedrig |
-| `search_invoices_by_date` | Sucht Rechnungen in einem Zeitraum | Niedrig |
+| `search_invoices` | Ruft offene Rechnungen ab (paginiert, 20 pro Seite), optional gesucht nach Rechnungsnummer, Name oder Firma oder nach Erstellungsdatum in einem Zeitraum | Niedrig |
 | `create_invoice` | Erstellt eine neue Rechnung in einer Akte | Mittel |
 | `create_invoice_position` | Fügt eine Position zu einer Rechnung hinzu | Mittel |
 
@@ -155,8 +172,7 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `get_all_open_timesheets` | Listet alle offenen Zeiterfassungsprojekte auf | Niedrig |
-| `get_open_timesheets_for_case` | Ruft offene Zeiterfassungsprojekte einer Akte ab | Niedrig |
+| `get_open_timesheets` | Listet offene Zeiterfassungsprojekte auf, optional nur die einer Akte. Mit `unbilledOlderThanDays` nur Projekte mit nicht abgerechneten Zeiteinträgen, die älter als die angegebene Zahl von Tagen sind, jeweils mit Anzahl, Summe, ältestem Datum und erfassenden Benutzern | Niedrig |
 | `get_timesheet_positions` | Ruft alle Zeiteinträge eines Projekts ab | Niedrig |
 | `create_timesheet_position` | Erstellt einen neuen Zeiteintrag | Mittel |
 
@@ -166,30 +182,33 @@ Grundlagen zu Etiketten und ihrer Konfiguration finden Sie im Kapitel [Etiketten
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_document_tags` | Listet alle verfügbaren Dokumentetiketten auf | Niedrig |
-| `list_case_tags` | Listet alle verfügbaren Aktenetiketten auf | Niedrig |
-| `set_document_tag` | Setzt oder entfernt ein Etikett an einem Dokument | Mittel |
-| `set_case_tag` | Setzt oder entfernt ein Etikett an einer Akte | Mittel |
-| `list_contact_tags` | Listet alle verfügbaren Kontaktetiketten auf | Niedrig |
-| `set_contact_tag` | Setzt oder entfernt ein Etikett an einem Kontakt | Mittel |
+| `set_tag` | Setzt oder entfernt ein Etikett an einem Dokument, einer Akte oder einem Kontakt, bei Listenetiketten mit Wert | Mittel |
+
+Die verfügbaren Etiketten liefert [`list_reference_data`](#tools-system) (`document_tags`, `case_tags`, `contact_tags`).
+
+!!! note "Genehmigung neu erteilen"
+    Bis Version 3.5 gab es je ein Werkzeug für Dokument-, Akten- und Kontaktetiketten. Eine dafür erteilte dauerhafte Genehmigung gilt nicht für `set_tag` und muss bei Bedarf neu erteilt werden.
 
 ### Notizen und Nachrichten {#tools-notizen}
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
 | `create_note` | Erstellt eine Aktennotiz als HTML-Dokument | Mittel |
-| `create_instant_message` | Erstellt eine Sofortnachricht mit Aktenbezug | Mittel |
+| `create_instant_message` | Erstellt eine Sofortnachricht bzw. Verfügung in einer Akte oder, ohne Akte, eine allgemeine Kanzlei-Nachricht; optional mit mehreren Empfängern | Mittel |
 | `search_instant_messages` | Durchsucht Sofortnachrichten/Verfügungen (nach Akte oder Zeitraum) | Niedrig |
 
 ### E-Mail {#tools-email}
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_mailboxes` | Listet alle E-Mail-Postfächer auf, auf die der angemeldete Benutzer Zugriff hat | Niedrig |
 | `search_emails` | Durchsucht E-Mail-Postfächer nach Betreff, Absender, Empfänger und Nachrichtentext (optional eingeschränkt auf Ordner, Zeitraum oder ungelesene Nachrichten) oder listet die neuesten E-Mails auf | Niedrig |
 | `get_email` | Lädt eine E-Mail mit Nachrichtentext und Liste der Anhänge | Niedrig |
 | `save_email_to_case` | Speichert eine E-Mail als .eml-Datei in einer Akte, optional in einen Ordner, mit Etiketten, Schlagworten und mit den Anhängen als zugeordnete Anlagen | Mittel |
 | `send_email` | Sendet eine neue E-Mail aus einem Postfach des Benutzers, optional mit Cc/Bcc, Signatur und Dokumenten aus Akten als Anhang, und legt sie auf Wunsch in einer Akte ab. Alternativ wird die E-Mail nur als Entwurf in der Akte gespeichert. | Mittel |
+| `list_email_folders` | Listet die Ordner eines Postfachs mit Art und Anzahl ungelesener Nachrichten auf | Niedrig |
+| `move_email_to_folder` | Verschiebt eine E-Mail in einen anderen Ordner desselben Postfachs, bspw. nach dem Ablegen in einen Unterordner „Erledigt"; ein fehlender Ordner kann angelegt werden | Mittel |
+
+Die Postfächer, auf die der angemeldete Benutzer Zugriff hat, liefert [`list_reference_data`](#tools-system) (`mailboxes`).
 
 Ingo greift nur auf Postfächer zu, für die der angemeldete Benutzer in der [Nutzerverwaltung](../nutzerverwaltung.md) freigeschaltet ist.
 
@@ -236,12 +255,34 @@ Um den Entwurf zu versenden, wird er in der Akte geöffnet und über **Bearbeite
 !!! tip "Chat aus einer geöffneten E-Mail"
     Wird der Chat aus einer geöffneten E-Mail gestartet, kennt Ingo neben dem Nachrichtentext auch Absender, Empfänger, Datum, Betreff und die Namen der Anhänge. Bei Postfächern, die in j-lawyer.org eingerichtet sind, kann Ingo die Nachricht zudem direkt adressieren – etwa mit „Speichere diese E-Mail in die Akte 25/0042 in den Ordner Korrespondenz".
 
+### beA {#tools-bea}
+
+| Werkzeug | Beschreibung | Risiko |
+|----------|-------------|--------|
+| `search_bea_messages` | Sucht Nachrichten in den beA-Postfächern des Benutzers (Standard: Posteingang, neueste zuerst), optional nach Ordner, Eingangszeitraum oder Absender | Niedrig |
+| `get_bea_message` | Lädt eine beA-Nachricht mit Text, Absender, Empfängern, Aktenzeichen, eEB-Anforderung und Liste der Anhänge | Niedrig |
+| `list_bea_folders` | Listet die beA-Postfächer des Benutzers und ihre Ordner auf | Niedrig |
+| `save_bea_message_to_case` | Speichert eine beA-Nachricht als .bea-Datei mit Prüfprotokoll in einer Akte, wie das Speichern aus dem beA-Posteingang; Anhänge optional zusätzlich als eigene Dokumente | Mittel |
+| `move_bea_message_to_folder` | Verschiebt eine beA-Nachricht in einen anderen Ordner desselben Postfachs; ein fehlender Ordner kann angelegt werden | Mittel |
+
+Ingo verwendet dabei das beA-Zertifikat des angemeldeten Benutzers.
+
+### Scans {#tools-scans}
+
+| Werkzeug | Beschreibung | Risiko |
+|----------|-------------|--------|
+| `list_scans` | Listet die Dateien im zentralen [Scanordner](../dokumentenmanagement/scanner.md) mit Status der Texterkennung auf, neueste zuerst | Niedrig |
+| `get_scan_text` | Liefert den Text eines Scans (bei PDF erst nach abgeschlossener Texterkennung) | Niedrig |
+| `assign_scan_to_case` | Legt einen Scan als Dokument in einer Akte ab, optional mit neuem Dateinamen und anschließendem Löschen aus dem Scanordner | Mittel |
+| `delete_scan` | Löscht einen Scan endgültig aus dem Scanordner (ohne Papierkorb) | Hoch |
+
 ### Falldatenblätter {#tools-falldatenblaetter}
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `list_form_types` | Listet alle verfügbaren Falldatenblätter (Formulare) auf | Niedrig |
 | `create_case_form` | Erstellt ein Falldatenblatt in einer Akte | Mittel |
+
+Die verfügbaren Falldatenblätter liefert [`list_reference_data`](#tools-system) (`form_types`).
 
 ### Juristische Recherche {#tools-recherche}
 
@@ -283,8 +324,23 @@ Für die Rechtsrecherche greift Ingo direkt auf öffentliche, strukturierte Rech
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
 | `get_current_date_time` | Gibt das aktuelle Datum und die Uhrzeit zurück | Niedrig |
-| `list_users` | Listet alle Systembenutzer auf (Name, Anzeigename, E-Mail) | Niedrig |
-| `get_my_groups` | Gibt die Gruppen des angemeldeten Nutzers zurück | Niedrig |
+| `list_reference_data` | Liefert Stammdaten einer Art (`kind`), siehe unten | Niedrig |
+| `load_tools` | Lädt weitere [Werkzeuggruppen](#werkzeuggruppen) nach (nur bei Prompts mit „Werkzeuge bei Bedarf nachladen") | Niedrig |
+
+`list_reference_data` ersetzt die früheren einzelnen Listen-Werkzeuge:
+
+| `kind` | Inhalt |
+|--------|--------|
+| `calendars` | Kalender |
+| `event_types` | Eintragstypen (Wiedervorlage, Frist, Termin) |
+| `users` | Systembenutzer (Name, Anzeigename, E-Mail) |
+| `my_groups` | Gruppen des angemeldeten Nutzers |
+| `invoice_pools` | Rechnungsnummernkreise |
+| `folder_templates` | Ordnervorlagen |
+| `form_types` | Falldatenblätter |
+| `mailboxes` | E-Mail-Postfächer, auf die der Benutzer Zugriff hat |
+| `letter_heads` | Briefköpfe |
+| `document_tags`, `case_tags`, `contact_tags` | Dokument-, Akten- und Kontaktetiketten, inkl. Listenetiketten mit ihren Werten |
 
 ## Platzhalter in Agenten-Prompts {#platzhalter}
 

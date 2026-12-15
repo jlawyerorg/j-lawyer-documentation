@@ -172,7 +172,7 @@ Ein Klick auf den Status öffnet die **Buchungsdetails** der ursprünglichen Buc
 - die Buchung im Aktenkonto mit Buchungsart, Betrag, Buchungskontakt und ggf. Beleg
 - gesetzte bzw. entfernte Aktenetiketten
 
-Über **Akte öffnen** kann die gebuchte Akte direkt geöffnet werden, bspw. um eine fehlerhafte Buchung zu korrigieren. Buchungsdetails liegen nur für Transaktionen vor, die ab Version 3.6 gebucht wurden.
+Über **Akte öffnen** kann die gebuchte Akte direkt geöffnet werden, bspw. um eine fehlerhafte Buchung zu korrigieren. Buchungsdetails liegen nur für Transaktionen vor, die ab Version 4.0 gebucht wurden.
 
 Solche Transaktionen sind nicht markiert und können weder bearbeitet noch erneut gebucht werden, um versehentliche Doppelbuchungen zu vermeiden. Wird derselbe Kontoauszug erneut geladen, erscheinen alle bereits gebuchten Transaktionen in diesem Zustand.
 

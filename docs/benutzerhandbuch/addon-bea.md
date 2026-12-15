@@ -92,6 +92,19 @@ Per Rechtsklick auf einen Ordner stehen folgende Funktionen zur Verfügung:
 !!! tip "Automatisches Verschieben"
     Mit der Option **"in 'importiert' verschieben"** wird die Nachricht nach erfolgreicher Zuordnung zu einer Akte automatisch in einen Ordner "in Akte importiert" verschoben. Dies hilft dabei, bereits bearbeitete Nachrichten von neuen zu unterscheiden.
 
+#### Neue Akte aus einer beA-Nachricht anlegen {#akte-anlegen}
+
+Kommt ein neues Mandat per beA herein, bspw. eine Beiordnung oder Bestellung, kann direkt aus der Nachricht eine Akte samt Beteiligten angelegt werden. In der Seitenleiste des beA-Posteingangs steht dazu unter **Neu** die Aktion **neue Akte erstellen** zur Verfügung. Sie startet denselben Assistenten wie im [E-Mail-Posteingang](email.md#akte-anlegen): Kopfdaten der Akte (Rubrum vorbelegt mit dem Absender, „wegen“ mit dem Betreff), Beteiligte mit Rolle und Zeichen und optional eine Wiedervorlage.
+
+Gegenüber dem E-Mail-Posteingang gibt es folgende Besonderheiten:
+
+- **Absender bereits erfasst**: Der über seine SAFE-ID gefundene Kontakt wird als Beteiligter angeboten.
+- **Absender noch nicht erfasst**: Seine Daten aus dem beA-Verzeichnis (Name bzw. Organisation, Anschrift, Telefon, Fax, E-Mail) werden im Schritt **Adressdaten extrahieren** als neue Adresse vorgeschlagen. Der neue Kontakt erhält die SAFE-ID des Absenders. Werden stattdessen Daten aus dem Nachrichtentext übernommen, bspw. eines darin genannten Beteiligten, wird keine SAFE-ID gesetzt.
+- **Zeichen**: Das Aktenzeichen des Absenders aus der Nachricht wird beim Absender als Zeichen des Beteiligten vorbelegt, bei Gerichten das gerichtliche Aktenzeichen.
+- **Weitere Beteiligte aus Nachricht extrahieren**: Weitere Kontakte lassen sich per Assistent Ingo aus dem Text der Nachricht gewinnen.
+
+Nach dem Anlegen wird die Seitenleiste neu geladen, sodass die Nachricht anschließend in die neue Akte gespeichert werden kann.
+
 #### Nachrichten per Drag & Drop verschieben
 
 Nachrichten können per Drag & Drop zwischen Ordnern verschoben werden. Ziehen Sie eine Nachricht einfach auf den gewünschten Zielordner.

@@ -18,8 +18,10 @@ Chats mit Assistent Ingo werden automatisch gespeichert – nach jeder Anfrage i
 
 Der Tab **AI** in der Akte und das Modul **AI** sind gleich aufgebaut:
 
-- **Links** die Liste der Chats, sortiert nach letzter Aktivität. Je Chat werden Titel, Zeitpunkt der letzten Aktivität und Wortanzahl angezeigt.
+- **Links** die Liste der Chats, sortiert nach letzter Aktivität. Je Chat werden Titel, Zeitpunkt der letzten Aktivität und Wortanzahl angezeigt. Chats, die ein [zeitgesteuerter Prompt](zeitgesteuerte-prompts.md#ergebnisse) erstellt hat, sind mit **geplant** gekennzeichnet.
 - **Rechts** der Verlauf des ausgewählten Chats.
+
+Neue Chats erhalten beim Schließen des Chat-Fensters oder beim Zurücksetzen einmalig automatisch einen aussagekräftigen Titel aus höchstens acht Wörtern. Dazu wird der Anfang des Verlaufs (die ersten 300 Wörter) im Hintergrund an das erste Modell mit der Funktion **summarize** gesendet. Ist keines eingerichtet, bleibt es beim Titel aus der ersten Nachricht. Manuell vergebene Titel werden nicht überschrieben.
 
 Folgende Aktionen stehen über die Schaltflächen und per Rechtsklick zur Verfügung:
 

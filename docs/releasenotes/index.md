@@ -4,7 +4,7 @@
 
 ## Aktuelle Versionen
 
-- [Version 3.6](v3-6.md)
+- [Version 4.0](v4-0.md)
 - [Version 3.5](v3-5.md)
 - [Version 3.4](v3-4.md)
 

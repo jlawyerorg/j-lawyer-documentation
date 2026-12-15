@@ -47,11 +47,13 @@ Am Ende stehen zwei Summenzeilen:
 
 ## Forderungsaufstellung als PDF {#forderungsaufstellung}
 
-Für Schreiben an Schuldner, Gerichte oder Mandanten wird eine Forderungsaufstellung als PDF erzeugt. Dazu auf der Karte des Forderungskontos in der Akte (*Finanzen → Forderungskonto*) auf den Button **Forderungsaufstellung** klicken (drittes Symbol links auf der Karte, Tooltip „Forderungsaufstellung“). Es öffnet sich ein eigener Dialog, unabhängig vom Reiter *Aufstellung* im Forderungskonto.
+Für Schreiben an Schuldner, Gerichte oder Mandanten wird eine Forderungsaufstellung als PDF erzeugt. Dazu auf der Karte des Forderungskontos in der Akte (*Finanzen → Forderungskonto*) auf den Button **Forderungsaufstellung** klicken (drittes Symbol links auf der Karte, Tooltip „Forderungsaufstellung“). Es öffnet sich ein eigener Dialog, unabhängig vom Reiter *Aufstellung* im Forderungskonto. Derselbe Dialog lässt sich auch im geöffneten Forderungskonto über den Button **Forderungsaufstellung** im Reiter *Aufstellung* öffnen; ein neues Forderungskonto muss dafür zuerst gespeichert werden.
 
 1. Im Dialog **Forderungsaufstellung** den **Stichtag** wählen und mit **Aktualisieren** neu berechnen. Der Dialog zeigt eine Vorschau der Aufstellung mit Beteiligten, Positionen, Buchungen, Summen und den weiter laufenden Zinsen.
 2. Mit **Als PDF in Akte ablegen** wird die Aufstellung als PDF-Dokument in der Akte gespeichert.
 3. Alternativ wird sie mit **CSV exportieren** als CSV-Datei gespeichert.
+
+Hat das Forderungskonto [Unterkonten](anlegen.md#tilgungsreihenfolge), werden sie mit **Unterkonten einbeziehen** in der Aufstellung gesondert mit ausgewiesen.
 
 ![Dialog Forderungsaufstellung mit Stichtag und Vorschau der Aufstellung](../../images/forderungskonto-forderungsaufstellung.png)
 

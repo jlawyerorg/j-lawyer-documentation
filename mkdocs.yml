@@ -163,7 +163,9 @@ nav:
       - Bildanalyse: benutzerhandbuch/ki-assistent/bildanalyse.md
       - Eigene Prompts: benutzerhandbuch/ki-assistent/eigene-prompts.md
       - Agentische KI: benutzerhandbuch/ki-assistent/agenten.md
+      - Zeitgesteuerte Prompts: benutzerhandbuch/ki-assistent/zeitgesteuerte-prompts.md
       - Ingo als MCP-Server: benutzerhandbuch/ki-assistent/mcp-server.md
+      - Fragen zur Bedienung (Frag Ingo!): benutzerhandbuch/ki-assistent/support-chat.md
     - Add-Ons:
       - E-POST: benutzerhandbuch/addon-epost.md
       - Sipgate: benutzerhandbuch/addon-sipgate.md
@@ -191,7 +193,7 @@ nav:
       - Einstellungen: benutzerhandbuch/mobile-app/einstellungen.md
   - Release Notes:
     - Übersicht: releasenotes/index.md
-    - Version 3.6: releasenotes/v3-6.md
+    - Version 4.0: releasenotes/v4-0.md
     - Version 3.5: releasenotes/v3-5.md
     - Version 3.4: releasenotes/v3-4.md
     - Archiv: releasenotes/archiv.md

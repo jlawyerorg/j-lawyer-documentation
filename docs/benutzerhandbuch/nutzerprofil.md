@@ -44,8 +44,9 @@ Im Tab **Neue Akten** lassen sich Standardwerte festlegen, die beim Anlegen neue
 
 - **Standard-Eigentümergruppe**: Legt fest, welche Gruppe automatisch als Eigentümergruppe neuer Akten eingetragen wird. Zur Auswahl stehen die Gruppen, in denen der angemeldete Nutzer Mitglied ist.
 - **Berechtigte Gruppen**: Über eine Tabelle mit Checkboxen können die Gruppen ausgewählt werden, die automatisch als berechtigte Gruppen neuer Akten eingetragen werden.
+- **Standardinhalt der Notiz**: Mehrzeiliger Text, mit dem die [Notiz](aktenverwaltung/allgemeine-daten.md#notizen) neuer Akten vorbelegt wird, bspw. eine Checkliste für die Mandatsannahme. Bleibt das Feld leer, beginnen neue Akten wie bisher mit einer leeren Notiz.
 
-Weitere Informationen zur Verwendung dieser Einstellungen finden sich unter [Standardberechtigungen für neue Akten](aktenverwaltung/allgemeine-daten.md#standardberechtigungen).
+Die Einstellungen stehen im Desktop-Client und in der Weboberfläche zur Verfügung. Weitere Informationen zur Verwendung dieser Einstellungen finden sich unter [Standardberechtigungen für neue Akten](aktenverwaltung/allgemeine-daten.md#standardberechtigungen).
 
 ## Formatierungen {#formatierungen}
 

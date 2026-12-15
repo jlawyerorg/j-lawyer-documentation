@@ -12,7 +12,7 @@ In allen Eskalationsstufen laufen Fristen: Zahlungsfristen der Mahnungen, Widers
 | Mahnbescheid wird wirkungslos | Mahnverfahren | § 701 ZPO | Zustellung des Mahnbescheids + 6 Monate |
 | Anspruchsbegründung bzw. Abgabe ans Streitgericht | Mahnverfahren | § 696 Abs. 1 ZPO | Widerspruch + 2 Wochen |
 | Ende der Einspruchsfrist | Mahnverfahren | §§ 700 Abs. 1, 339 Abs. 1 ZPO | Zustellung des Vollstreckungsbescheids + 2 Wochen |
-| Verjährung des Titels | [Titel](titel.md#verjaehrung) | § 197 Abs. 1 Nr. 3 BGB | Erlassdatum + 30 Jahre, abzüglich der gewählten Vorlaufzeit (Standard: 90 Tage) |
+| Verjährung des Titels | [Titel](titel.md#verjaehrung) | §§ 197 Abs. 1 Nr. 3, 4, 201 BGB | Rechtskraft (ersatzweise Erlass) bzw. Errichtung des Titels + 30 Jahre, abzüglich der gewählten Vorlaufzeit (Standard: 90 Tage) |
 | Sachstand der Maßnahme | [Zwangsvollstreckung](zwangsvollstreckung.md#fristen) | | Absendedatum + Wiedervorlagefrist der Maßnahmeart |
 | Drittschuldnererklärung | [Zwangsvollstreckung](zwangsvollstreckung.md#drittschuldner) | § 840 ZPO | Zustellung an den Drittschuldner + 2 Wochen |
 | Erneute Vermögensauskunft möglich | Zwangsvollstreckung | § 802d Abs. 1 ZPO | Ergebnis der Vermögensauskunft + 2 Jahre |
@@ -25,17 +25,17 @@ In allen Eskalationsstufen laufen Fristen: Zahlungsfristen der Mahnungen, Widers
 - **Entfallene Fristen:** Wird eine Frist durch einen späteren Stand gegenstandslos, bspw. die Widerspruchsfrist nach Eingang des Widerspruchs, wird die Wiedervorlage nicht gelöscht, sondern mit „Entfallen: …“ erledigt. So bleibt nachvollziehbar, welche Fristen liefen.
 - **Zuständigkeit:** Die Wiedervorlagen werden dem Nutzer zugewiesen, der den auslösenden Schritt ausgeführt hat.
 
-Die jeweils nächste Frist des Mahnverfahrens und der Vollstreckungsmaßnahmen (Sachstand, erneute Vermögensauskunft) erscheint in der [Prozessleiste](index.md#prozess) („nächste Frist: …“) und in der Statuszeile der [Karte in der Akte](index.md#akte). Ist sie versäumt, wird „überfällig seit …“ angezeigt und die Karte rot markiert.
+Die jeweils nächste Frist des Mahnverfahrens und der Vollstreckungsmaßnahmen (Sachstand, erneute Vermögensauskunft, Drittschuldnererklärung) erscheint in der [Prozessleiste](index.md#prozess) („nächste Frist: …“) und in der Statuszeile der [Karte in der Akte](index.md#akte). Ist sie versäumt, wird „überfällig seit …“ angezeigt und die Karte rot markiert.
 
 ## Reiter „Fristen & Dokumente“ {#reiter}
 
-Der Reiter **Fristen & Dokumente** fasst die Fristen und Dokumente der [Vollstreckungsmaßnahmen](zwangsvollstreckung.md) zusammen. Die Fristen der Mahnungen, des Mahnverfahrens und der Drittschuldnererklärung werden in den jeweiligen Reitern bzw. beim Drittschuldner und in den Wiedervorlagen der Akte geführt.
+Der Reiter **Fristen & Dokumente** fasst die Fristen und Dokumente der [Vollstreckungsmaßnahmen](zwangsvollstreckung.md) zusammen, einschließlich der Fristen zur Drittschuldnererklärung. Die Fristen der Mahnungen und des Mahnverfahrens werden in den jeweiligen Reitern und in den Wiedervorlagen der Akte geführt.
 
 ![Reiter Fristen & Dokumente mit den Sachstandsfristen von vier Maßnahmen und den erzeugten Formularen](../../images/forderungskonto-fristen-dokumente.png)
 
 ### Fristen der Vollstreckungsmaßnahmen {#fristen-zv}
 
-Die Tabelle zeigt **Termin**, **Frist**, **Maßnahme** und **Stand** („offen“, „überfällig“ oder „erledigt“ mit dem Grund, bspw. dass das Ergebnis der Maßnahme erfasst wurde). Die Termine stehen zugleich in den Wiedervorlagen der Akte.
+Die Tabelle zeigt **Termin**, **Frist**, **Maßnahme** und **Stand** („offen“, „überfällig“ oder „erledigt“ mit dem Grund, bspw. dass das Ergebnis der Maßnahme erfasst wurde). Die Termine stehen zugleich in den Wiedervorlagen der Akte. Im Anschluss an die Maßnahmefristen folgen die Fristen zur Drittschuldnererklärung („Drittschuldnererklärung *Name*“); sie werden über die [Erklärung beim Drittschuldner](zwangsvollstreckung.md#drittschuldner) erledigt, nicht über **Erledigt**.
 
 | Button | Funktion |
 |---|---|

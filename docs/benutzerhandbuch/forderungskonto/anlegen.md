@@ -53,10 +53,22 @@ Unterhalb der Tabelle fasst ein Hinweis die Beteiligten zusammen, bspw. „1 Gl�
 | Kontakt | Der Beteiligte aus den Adressen |
 | Reihenfolge | Reihenfolge innerhalb der Rolle, bspw. für mehrere Antragsgegner im Mahnantrag |
 | Verbraucher | Kennzeichnet den Beteiligten als Verbraucher. Für Verbraucher gilt: keine Pauschale nach § 288 Abs. 5 BGB, Verzugszinsen nach § 288 Abs. 1 BGB (5 Prozentpunkte über dem Basiszinssatz). |
-| Prozessgericht | Nur für Schuldner: das Gericht, das bei Widerspruch das streitige Verfahren führt (§ 690 Abs. 1 Nr. 5 ZPO). Auswahl der Gerichtsart und des Gerichts aus den [Gerichtsstammdaten](einrichtung.md#gerichte) oder Eingabe von Postleitzahl und Ort. |
+| Prozessgericht | Nur für Schuldner: das Gericht, das bei Widerspruch das streitige Verfahren führt (§ 690 Abs. 1 Nr. 5 ZPO). Gerichtsart, Postleitzahl und Ort, siehe [Prozessgericht wählen](#prozessgericht). |
 | Gesetzl. Vertreter | Nur auszufüllen, wenn die Partei nicht selbst handeln kann, bspw. eine GmbH (vertreten durch den Geschäftsführer). |
 
-Als Gerichtsart für das Prozessgericht stehen zur Verfügung: Amtsgericht (Zivilabteilung), Landgericht (Zivilkammer), Landgericht – Kammer für Handelssachen, Amtsgericht – Familiengericht und Sozialgericht.
+#### Prozessgericht wählen {#prozessgericht}
+
+Im Mahnantrag wird das Prozessgericht nur mit Gerichtsart, Postleitzahl und Ort bezeichnet. Die Schaltfläche **aus der Liste der Amts- und Landgerichte wählen** öffnet den Dialog **Prozessgericht auswählen** mit einer mitgelieferten Liste aller Amts- und Landgerichte mit Postleitzahl, Ort, Bundesland und XJustiz-Kennung (Quelle: Orts- und Gerichtsverzeichnis der Justiz).
+
+- Die **Suche** ist mit dem Ort des Schuldners vorbelegt. Gesucht wird in Name, Ort, Postleitzahl und Bundesland; mehrere Wörter müssen alle passen, bspw. „Landgericht Stuttgart“.
+- **Übernehmen** setzt Gerichtsart, Postleitzahl und Ort. Beide Felder bleiben danach von Hand änderbar.
+
+Die Liste ist unabhängig von den [Gerichtsstammdaten](einrichtung.md#gerichte) und enthält keine Mahngerichte. Die Postleitzahl ist die der Hausanschrift des Gerichts; eine Großempfänger-Postleitzahl der Postanschrift führt zur Monierung.
+
+Als Gerichtsart stehen zur Verfügung: Amtsgericht (Zivilabteilung), Landgericht (Zivilkammer), Landgericht – Kammer für Handelssachen, Amtsgericht – Familiengericht und Sozialgericht.
+
+!!! tip "Wohnraummiete und Wohnungseigentum"
+    Für Ansprüche aus Wohnraummiete und Wohnungseigentum ist ausschließlich das Amtsgericht zuständig, in dessen Bezirk die Wohnung liegt (§ 29a ZPO, § 43 WEG). Die [Prüfung des Mahnantrags](mahnverfahren.md#antrag-pruefen) weist darauf hin, wenn das Prozessgericht kein Amtsgericht ist oder an einem anderen Ort als die Wohnung liegt.
 
 #### Gesetzliche Vertreter {#gesetzliche-vertreter}
 
@@ -65,10 +77,14 @@ Die gesetzlichen Vertreter bilden eine **Vertretungskette** von außen nach inne
 - Vertreter werden mit „Vertreter aus den Adressen hinzufügen“ ergänzt; der Vertreter muss zuvor in den Adressen angelegt sein.
 - Mit den Pfeil-Buttons wird die Reihenfolge in der Kette geändert.
 - In der Spalte **Stellung / Funktion** wird die Funktion des Vertreters gewählt (bspw. Geschäftsführer). Die Mahngerichte akzeptieren nur Funktionen aus ihrem Verzeichnis. Eine frei eingetragene Funktion kann gespeichert werden, j-lawyer.org weist aber darauf hin, dass das Mahngericht sie beanstanden kann.
+- Fehlt einem Vertreter die Stellung, kann kein Mahnantrag erzeugt werden.
+
+!!! warning "Rechtsform von Unternehmen"
+    Bei Unternehmen muss im Adressbuch die **Rechtsform** eingetragen sein, bspw. GmbH. Ohne sie hält das Mahngericht die Bezeichnung für unvollständig; die [Prüfung des Mahnantrags](mahnverfahren.md#antrag-pruefen) meldet dies als Fehler.
 
 ### Festgeschriebene Bezeichnung {#festgeschrieben}
 
-Die Spalte **Bezeichnung festgeschrieben** zeigt, ob Name und Anschrift eines Beteiligten für dieses Forderungskonto eingefroren sind. Eine festgeschriebene Bezeichnung bleibt unverändert erhalten, auch wenn der Kontakt in den Adressen später geändert wird, und der Kontakt kann im Dialog nicht mehr gegen einen anderen getauscht werden. So bleibt nachvollziehbar, unter welcher Bezeichnung ein Beteiligter gegenüber einem Gericht aufgetreten ist.
+Die Spalte **Bezeichnung festgeschrieben** zeigt, ob Name und Anschrift eines Beteiligten für dieses Forderungskonto eingefroren sind. Eine festgeschriebene Bezeichnung bleibt unverändert erhalten, auch wenn der Kontakt in den Adressen später geändert wird, und der Kontakt kann im Dialog nicht mehr gegen einen anderen getauscht werden. So bleibt nachvollziehbar, unter welcher Bezeichnung ein Beteiligter gegenüber einem Gericht aufgetreten ist. j-lawyer.org schreibt die Bezeichnungen aller Beteiligten automatisch fest, sobald ein [Mahnbescheidsantrag](mahnverfahren.md#eda-datei) erzeugt und in der Akte abgelegt wird.
 
 ## Einstellungen zur Tilgung {#tilgungsreihenfolge}
 
@@ -79,7 +95,13 @@ Im unteren Bereich der Stammdaten wird festgelegt, wie Zahlungen auf die Forderu
 | Tilgungsreihenfolge | Reihenfolge, in der Zahlungen auf Kosten, Zinsen und Hauptforderung angerechnet werden (siehe unten) |
 | Überschuss | Umgang mit Zahlungen, die eine Position übersteigen: „nach §§ 366, 367 BGB weiterverteilen“ oder „auf die nächste Position vortragen“ |
 | Anzahl Gläubiger (Nr. 1008 VV RVG) | Anzahl der Auftraggeber, aus der sich die Erhöhung der Verfahrensgebühr ergibt |
+| Unterkonto von | Ordnet das Forderungskonto einem anderen Forderungskonto derselben Akte unter. Ein Unterkonto wird in der [Forderungsaufstellung](aufstellung.md#forderungsaufstellung) des übergeordneten Kontos gesondert mit ausgewiesen, wenn dort „Unterkonten einbeziehen“ gewählt ist. Standard: „- keines (eigenständiges Konto) -“ |
 | Verbraucherdarlehen (§ 497 Abs. 3 BGB) | Kennzeichnet die Forderung als Verbraucherdarlehen und stellt die Tilgungsreihenfolge entsprechend um |
+| Vertrag vom | Nur bei Verbraucherdarlehen: Tag des Vertragsschlusses. Der Mahnbescheidsantrag muss ihn angeben (§ 690 Abs. 1 Nr. 3 ZPO). |
+| anfänglicher effektiver Jahreszins | Nur bei Verbraucherdarlehen: der effektive Jahreszins laut Vertrag, ebenfalls Pflichtangabe im Antrag |
+
+!!! warning "Verbraucherdarlehen im Mahnverfahren"
+    Liegt der effektive Jahreszins eines Verbraucherdarlehens mehr als 12 Prozentpunkte über dem Basiszinssatz bei Vertragsschluss, findet das Mahnverfahren nicht statt (§ 688 Abs. 2 Nr. 1 ZPO); der Anspruch ist im Klageweg geltend zu machen. Außerdem dürfen die Verzugszinsen höchstens 5 Prozentpunkte über dem Basiszinssatz liegen (§ 497 Abs. 1 BGB). Die [Prüfung des Mahnantrags](mahnverfahren.md#antrag-pruefen) meldet beides als Fehler.
 
 | Tilgungsreihenfolge | Verrechnung |
 |---|---|
