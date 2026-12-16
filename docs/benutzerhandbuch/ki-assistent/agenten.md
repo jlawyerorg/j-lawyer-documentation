@@ -79,7 +79,7 @@ Das spart Kontext, funktioniert aber nicht mit jedem Modell zuverlässig. Deshal
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
 | `search_cases` | Sucht Akten anhand eines Suchbegriffs | Niedrig |
-| `get_case` | Ruft Aktendetails inkl. Beteiligten und Notiz ab, wahlweise über das Aktenzeichen oder die interne ID | Niedrig |
+| `get_case` | Ruft Aktendetails inkl. Beteiligten, Notiz und Eigentümergruppe ab, wahlweise über das Aktenzeichen oder die interne ID | Niedrig |
 | `create_case` | Legt eine neue Akte an (Aktenzeichen wird automatisch vergeben) | Mittel |
 | `update_case` | Ändert Aktendetails (Name, Grund, Sachgebiet, Anwalt, Sachbearbeiter, Notiz) | Mittel |
 | `get_history_for_case` | Ruft die Änderungshistorie einer Akte ab | Niedrig |
@@ -164,7 +164,7 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `search_invoices` | Ruft offene Rechnungen ab (paginiert, 20 pro Seite), optional gesucht nach Rechnungsnummer, Name oder Firma oder nach Erstellungsdatum in einem Zeitraum | Niedrig |
+| `search_invoices` | Ruft offene Rechnungen ab (paginiert, 20 pro Seite), optional gesucht nach Rechnungsnummer, Name oder Firma oder nach Erstellungsdatum in einem Zeitraum; alternativ alle offenen Rechnungen einer Akte (`caseId`, ohne Seiten, nicht mit Suchbegriff oder Zeitraum kombinierbar) | Niedrig |
 | `create_invoice` | Erstellt eine neue Rechnung in einer Akte | Mittel |
 | `create_invoice_position` | Fügt eine Position zu einer Rechnung hinzu | Mittel |
 

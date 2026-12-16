@@ -2,7 +2,7 @@
 
 Oftmals gibt es den Bedarf, Anfragen an eine KI mehrfach verwenden zu können. Bspw. stellen sich für das Erschließen umfangreicher Verträge immer die selben Fragen. Damit solche Anfragen nicht ständig erneut formuliert werden müssen, lassen Sie sich an zentraler Stelle hinterlegen und dann im jeweiligen Kontext (bspw. einer E-Mail oder per Rechtsklick auf ein Dokument) einfach aufrufen.
 
-Im Menü „Einstellungen" – „Assistent Ingo" – „eigene Prompts" können Anfragen konfiguriert und gespeichert werden. Auf der linken Seite befindet sich die Liste aller eigenen Prompts mit den Spalten Name, zeitgesteuert, Standard, Untermenü und Funktion, auf der rechten Seite die Detailkonfiguration des ausgewählten Prompts.
+Im Menü „Einstellungen" – „Assistent Ingo" – „eigene Prompts" können Anfragen konfiguriert und gespeichert werden. Auf der linken Seite befindet sich die Liste aller eigenen Prompts mit den Spalten Name, zeitgesteuert, Standard, Untermenü und Funktion, auf der rechten Seite die Detailkonfiguration des ausgewählten Prompts; die Aufteilung zwischen beiden Seiten wird gespeichert. Das Suchfeld oberhalb der Liste filtert beim Tippen nach Name, Prompt-Text und Systemprompt. Groß- und Kleinschreibung spielen keine Rolle, bei mehreren Begriffen müssen alle vorkommen.
 
 ## Prompt konfigurieren
 
@@ -38,7 +38,7 @@ Nach einem Klick auf „+" wird ein neuer Prompt angelegt. Folgende Felder stehe
 
 - **Werkzeuge bei Bedarf nachladen**: Nur für die Funktion **chat**. Ingo erhält zunächst nur die Grundwerkzeuge und lädt weitere [Werkzeuggruppen](agenten.md#werkzeuggruppen) bei Bedarf selbst nach. Das spart Kontext, funktioniert aber nicht mit jedem Modell zuverlässig.
 
-- **Nur zeitgesteuert ausführbar**: Der Prompt erscheint nicht in den Menüs zum manuellen Start, sondern kann nur von [zeitgesteuerten Prompts](zeitgesteuerte-prompts.md) ausgeführt werden. Ein solcher Prompt kann nicht Standard für Dokumentbezeichnung oder Schlagworte sein.
+- **Nur zeitgesteuert ausführbar**: Der Prompt erscheint nicht in den Menüs zum manuellen Start, sondern kann nur von [zeitgesteuerten Prompts](zeitgesteuerte-prompts.md) ausgeführt werden. Ein solcher Prompt kann nicht Standard für Dokumentbezeichnung oder Schlagworte sein. **Wichtig:** Zeitgesteuerte Prompts laufen bei mehreren Zielen für jede Akte, jedes Dokument bzw. jede Nachricht einzeln und müssen daher aus Sicht eines einzelnen Ziels formuliert werden (siehe [Der Prompt läuft pro Ziel](zeitgesteuerte-prompts.md#pro-ziel)).
 
 Ein Prompt kann beliebige Platzhalter enthalten, welche auch über das Vorlagensystem genutzt werden können (siehe Abschnitt „[Verwendung von Platzhaltern in Prompts](#platzhalter-in-prompts)").
 
@@ -123,6 +123,8 @@ Neben dem Anlegen und Bearbeiten von Prompts stehen weitere Funktionen zur Verf�
 - **Duplizieren**: Erstellt eine Kopie des ausgewählten Prompts (mit dem Suffix „(Kopie)“). Die Optionen „Standard für Dokumentbezeichnung" und „Standard für Schlagworte" werden nicht übernommen.
 - **Per E-Mail teilen**: Exportiert den Prompt als JSON-Datei und öffnet eine neue E-Mail zum Versand. Enthaltene API-Schlüssel werden dabei automatisch entfernt. Das Untermenü wird mit exportiert.
 - **JSON importieren**: Importiert einen Prompt aus einer JSON-Datei, bspw. einen von einem Kollegen erhaltenen Prompt.
+
+Neu angelegte, duplizierte und importierte Prompts werden in der Liste direkt ausgewählt. Würde ein aktiver Suchfilter sie verbergen, wird das Suchfeld geleert.
 
 ## Verfügbare Modelle {#modelle}
 

@@ -13,6 +13,9 @@ Typische Einsatzzwecke sind bspw.:
 
 Jeder Lauf erfolgt **im Namen und mit den Berechtigungen des Eigentümers** des Zeitplans: Ingo sieht und ändert nur, was dieser Benutzer auch selbst sehen und ändern darf. Änderungen erscheinen in der Aktenhistorie unter seinem Namen. E-Mails werden **nie automatisch versendet**, sondern höchstens als Entwurf in der Akte abgelegt.
 
+!!! warning "Wichtig: Der Prompt läuft pro Ziel"
+    Viele Auslöser und Ziele führen den Prompt **für jedes einzelne Ziel getrennt** aus, bspw. für jede Akte mit einem Etikett, jedes neue Dokument oder jede neue E-Mail. Der Prompt muss deshalb aus Sicht **eines einzelnen** Zielobjekts formuliert sein. Siehe [Der Prompt läuft pro Ziel](#pro-ziel).
+
 ## Voraussetzungen {#voraussetzungen}
 
 - Der Benutzer benötigt das Recht **KI-Agentenfunktionen** (siehe [Nutzerverwaltung](../nutzerverwaltung.md#berechtigungen-integrationen)).
@@ -66,7 +69,7 @@ Uhrzeiten sind in 5-Minuten-Schritten wählbar. Ein fälliger Lauf startet spät
 
 Die Auslöser für neue E-Mails, beA-Nachrichten und Scans werden alle 5 Minuten geprüft:
 
-- Ziel ist jeweils die neue Nachricht bzw. der neue Scan. Jede wird in einem eigenen Lauf mit eigenem Chat verarbeitet, mit ihren Metadaten und ihrem Text als Kontext.
+- Ziel ist jeweils die neue Nachricht bzw. der neue Scan. Jede wird in einem eigenen Lauf mit eigenem Chat verarbeitet, mit ihren Metadaten und ihrem Text als Kontext (siehe [Der Prompt läuft pro Ziel](#pro-ziel)).
 - Beim ersten Lauf wird nur der Ausgangspunkt gesetzt: Was sich bereits im Postfach oder im Scanordner befindet, wird nicht verarbeitet. Dasselbe gilt nach einer Änderung des Auslösers oder der gewählten Postfächer.
 - Scans werden erst verarbeitet, wenn die Texterkennung abgeschlossen ist. Für beA-Nachrichten wird das beA-Zertifikat des Eigentümers verwendet.
 - Ein erfolgreich verarbeiteter Eingang wird nicht ein zweites Mal verarbeitet. Prüfungen ohne neue Eingänge erzeugen keinen Eintrag in den Ausführungen.
@@ -83,12 +86,42 @@ Das Ziel legt fest, in welchem Kontext der Prompt läuft:
 | **Dokument** | ein bestimmtes Dokument; wählbar nur über das Kontextmenü eines Dokuments in der Akte |
 | **Neue Dokumente** | jedes Dokument, das seit dem letzten erfolgreichen Lauf hinzugekommen ist, entweder in einer Akte oder in Akten mit Etikett, optional eingeschränkt auf Dokument-Etiketten |
 
-Bei mehreren Akten oder Dokumenten erhält jedes Ziel einen eigenen Lauf und einen eigenen Chat. Platzhalter im Prompt werden für die jeweilige Akte ersetzt, bei Dokumenten wird das Dokument als Eingabe übergeben. Der Name des ausführenden Benutzers wird Ingo als Hinweis mitgegeben.
+Bei mehreren Akten oder Dokumenten erhält jedes Ziel einen eigenen Lauf und einen eigenen Chat. Platzhalter im Prompt werden für die jeweilige Akte ersetzt, bei Dokumenten wird das Dokument als Eingabe übergeben. Der Name des ausführenden Benutzers wird Ingo als Hinweis mitgegeben (siehe [Der Prompt läuft pro Ziel](#pro-ziel)).
 
 In den Etikettenfiltern erscheinen [Listenetiketten](../etiketten.md#listenetiketten) mit jedem ihrer Werte als eigene Zeile und können nur mit einem bestimmten Wert gewählt werden.
 
 !!! note "Etiketten mit Komma oder Gleichheitszeichen"
     Etiketten, deren Name oder Wert ein Komma oder ein Gleichheitszeichen enthält, können nicht als Filter verwendet werden.
+
+### Der Prompt läuft pro Ziel {#pro-ziel}
+
+!!! danger "Wichtig: Prompt aus Sicht eines einzelnen Ziels formulieren"
+    Umfasst ein Zeitplan mehrere Akten, Dokumente, Nachrichten oder Scans, wird der Prompt **für jedes Ziel einzeln** ausgeführt – jeweils in einem eigenen Lauf mit eigenem Chat. Ingo erhält in jedem Lauf **nur dieses eine Ziel** als Kontext und weiß nichts von den übrigen Zielen.
+
+    Formulieren Sie den Prompt daher immer so, als ginge es um genau **eine** Akte, **ein** Dokument, **eine** Nachricht bzw. **einen** Scan.
+
+| Auslöser bzw. Ziel | Wie oft läuft der Prompt? |
+|---|---|
+| Ziel **Ohne Kontext** | einmal pro Auslösung, ohne Bezug zu einer Akte |
+| Ziel **Akte** | einmal, für diese Akte |
+| Ziel **Dokument** | einmal, für dieses Dokument |
+| Ziel **Akten mit Etikett** | **einmal pro passender Akte** |
+| Ziel **Neue Dokumente** | **einmal pro neuem Dokument** |
+| Auslöser **Bei neuer E-Mail / beA-Nachricht / neuem Scan** | **einmal pro neuer Nachricht bzw. neuem Scan** |
+
+| Ungeeignet | Geeignet |
+|---|---|
+| „Prüfe alle Akten mit dem Etikett ‚Mahnung' auf ablaufende Fristen." | „Prüfe in dieser Akte, ob in den nächsten 7 Tagen eine Frist abläuft." |
+| „Ordne die neuen E-Mails den passenden Akten zu." | „Ordne diese E-Mail der passenden Akte zu." |
+| „Fasse die neuen Dokumente zusammen." | „Fasse dieses Dokument in drei Sätzen zusammen." |
+
+Daraus folgt:
+
+- **Kanzleiweite Übersichten** in einer einzigen Nachricht, bspw. alle Fristen der Woche über alle Akten, sind nur mit dem Ziel **Ohne Kontext** möglich. Ingo sucht die Daten dann selbst über [Werkzeuge](agenten.md#werkzeuge).
+- **Meldungen entstehen pro Ziel:** Ein Zeitplan für 30 Akten mit Etikett kann bis zu 30 Sofortnachrichten oder Wiedervorlagen erzeugen. Formulieren Sie den Prompt so, dass er nur bei Auffälligkeiten etwas meldet oder anlegt.
+- **Kosten und Laufzeit** wachsen mit der Zahl der Ziele. Die Höchstzahl begrenzt die Einstellung **max. Ziele pro Lauf** (siehe [Einstellungen für Administratoren](#administration)).
+
+Die [mitgelieferten Prompts](#mitgeliefert) sind bereits pro Ziel formuliert und eignen sich als Muster.
 
 ### Erlaubte Werkzeuge {#werkzeuge}
 
@@ -124,7 +157,7 @@ Der letzte Eintrag des Untermenüs, **Prompt zeitgesteuert ausführen...**, öff
 
 Jeder Lauf wird als [gespeicherter Chat](chats.md) des Eigentümers abgelegt: bei einer Akte oder einem Dokument als Chat dieser Akte, sonst als privater Chat. Solche Chats sind in der Chatliste mit **geplant** gekennzeichnet, der Tooltip nennt den Zeitplan. Sie lassen sich wie jeder andere Chat öffnen und fortsetzen. Ein bereits geöffneter Client zeigt neue Chats erst nach dem Neuladen der Liste.
 
-Im Verwaltungsdialog stehen unter jedem Zeitplan seine Ausführungen. Ein Lauf zeigt eine Zusammenfassung, bspw. „3 Ziele (2 erfolgreich, 1 fehlgeschlagen)", darunter die einzelnen Ziele. Ein Doppelklick auf einen Eintrag mit Chat öffnet den Chat. Ausführungen werden nach **14 Tagen** automatisch gelöscht, die Chats bleiben erhalten.
+Im Verwaltungsdialog stehen unter jedem Zeitplan seine Ausführungen. Ein Lauf zeigt eine Zusammenfassung, bspw. „3 Ziele (2 erfolgreich, 1 fehlgeschlagen)", darunter die einzelnen Ziele. Ein Doppelklick auf einen Eintrag mit Chat öffnet den Chat. Ausführungen werden nach **14 Tagen** automatisch gelöscht. Die Chats aus zeitgesteuerten Prompts werden nach einer einstellbaren Zahl von Tagen ohne Aktivität ebenfalls automatisch gelöscht, standardmäßig nach **90 Tagen** (siehe [Einstellungen für Administratoren](#administration)). Ergebnisse, die dauerhaft benötigt werden, sollten daher bspw. als Notiz oder Dokument in der Akte gesichert werden.
 
 ## Sicherheit und Grenzen {#sicherheit}
 
@@ -179,5 +212,6 @@ Die serverweiten Einstellungen befinden sich unter **Einstellungen** → **Assis
 | **max. Ziele pro Lauf** | Höchstzahl an Akten bzw. Dokumenten, die ein Lauf verarbeitet | 50 |
 | **max. Werkzeugrunden** | Höchstzahl an Werkzeugaufrufrunden je Ziel | 15 |
 | **max. Laufzeit (Minuten)** | Danach wird ein Lauf abgebrochen | 30 |
+| **Chats aufbewahren (Tage, 0 = unbegrenzt)** | Chats aus zeitgesteuerten Prompts werden nach dieser Zahl von Tagen ohne Aktivität automatisch gelöscht (stündliche Prüfung); 0 = nie löschen | 90 |
 
 Der Server protokolliert Beginn und Ende jedes Laufs mit Zeitplan, Prompt, Eigentümer, Ergebnis und Dauer im Serverprotokoll.
