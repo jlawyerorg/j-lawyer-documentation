@@ -27,6 +27,19 @@ Im Navigationsbaum am linken Bildschirmrand unter "suchen" können Sie Akten üb
 
 Zusätzlich ist eine Einschränkung über Etiketten möglich.
 
+### Aktenzeichen ohne Trennzeichen suchen {#suchen-aktenzeichen}
+
+Ein Aktenzeichen wird auch gefunden, wenn es ohne oder mit anderen Trennzeichen eingegeben wird. Schrägstrich, Bindestrich, Punkt, Unterstrich und Leerzeichen werden dabei ignoriert. Die Akte `018/26` wird bspw. mit jeder dieser Eingaben gefunden:
+
+- `018/26`
+- `01826`
+- `1826`
+- `18-26`
+
+Das gilt für das eigentliche Aktenzeichen. In der [Aktenzeichenerweiterung](#erweiterte-aktenzeichen) und in den Zeichen der Beteiligten wird weiterhin nach der genauen Schreibweise gesucht.
+
+### Archivierte Akten {#suchen-archiv}
+
 Voreingestellt ist eine Suche ohne archivierte Akten – soll das Archiv mit durchsucht werden, so ist die Option "Archivsuche" zu aktivieren.
 
 ## Aktenanlage {#anlegen}

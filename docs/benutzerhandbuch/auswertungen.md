@@ -9,15 +9,29 @@ Zum Ausführen von Auswertungen sind Berechtigungen notwendig. Diese können in 
 - **Allgemeine Auswertungen**: Für alle Nutzer mit Auswertungsberechtigung zugänglich
 - **Vertrauliche Auswertungen**: Erfordern eine zusätzliche Berechtigung. Vertrauliche Auswertungen können mitarbeiterbezogene oder umsatzbezogene Daten beinhalten.
 
-In der Reportliste sind vertrauliche Auswertungen mit einem Schloss-Icon gekennzeichnet.
+In der Übersicht sind vertrauliche Auswertungen mit dem Hinweis „vertraulich" und einem Schloss gekennzeichnet. Fehlt dem Nutzer die Berechtigung, wird die Auswertung blass dargestellt und lässt sich nicht öffnen.
+
+### Berechtigung je Auswertung festlegen {#berechtigung-je-auswertung}
+
+Welche Auswertungen vertraulich sind, können Administratoren für die eigene Kanzlei festlegen. So lassen sich bspw. die kanzleiweiten Rechnungsauswertungen auf die Kanzleileitung beschränken, während angestellte Anwältinnen und Anwälte weiterhin [Meine Auswertungen](#meine-auswertungen) nutzen.
+
+1. **Einstellungen** → **Auswertungen** öffnen
+2. Im Tab **Berechtigungen** in der Spalte **Berechtigung** je Auswertung „allgemein" oder „vertraulich" wählen
+3. Mit **Speichern** übernehmen
+
+Die Spalte **Standard** zeigt die Voreinstellung. **auf Standard zurücksetzen** stellt sie für alle Auswertungen wieder her. Ohne eigene Festlegung gelten die Angaben in den Tabellen unter [Verfügbare Reporte](#reporte).
+
+!!! warning "Kein Schutz der Aktendaten"
+    Die Einstellung beschränkt nur die Auswertungen. Wer Zugriff auf eine Akte hat, sieht deren Rechnungen, Aktenkonto und Zeiten weiterhin in der Akte selbst. Vertrauliche Akten werden über Gruppenberechtigungen geschützt.
 
 ## Bedienung {#bedienung}
 
 ### Report ausführen
 
-1. Wählen Sie einen Report aus der Übersicht
-2. Klicken Sie auf den **Play-Button**, um den Report zu starten
-3. Die Ergebnisse werden als Tabelle und/oder Diagramm angezeigt
+Die Übersicht zeigt alle Reporte als Kacheln, gruppiert nach Kategorien. Ein Klick auf eine Kachel öffnet den Report in einem eigenen Tab und führt ihn sofort aus. Die Ergebnisse werden als Tabelle und/oder Diagramm angezeigt.
+
+- **Suchen**: Das Suchfeld filtert die Kacheln bereits während der Eingabe nach Name, Beschreibung und Kategorie.
+- **Zuletzt genutzt**: Die fünf zuletzt geöffneten Reporte stehen ganz oben. Die Liste wird pro Nutzer gespeichert und gilt an jedem Arbeitsplatz.
 
 ### Zeitraum filtern
 
@@ -43,6 +57,39 @@ Bei Reporte mit Aktenbezug kann per **Rechtsklick** auf eine Tabellenzeile direk
 Unter **Auswertungen** → **Aktenhistorie** steht außerdem eine aktenübergreifende Recherche in der Historie aller Akten zur Verfügung, mit Filtern nach Zeitraum, Nutzer, Akte und Text sowie einem Aktivitätsdiagramm. Sie ist unter [Aktenübergreifende Historie](aktenverwaltung/historie.md#aktenuebergreifende-historie) beschrieben.
 
 ## Verfügbare Reporte {#reporte}
+
+Die Spalte „Vertraulich" gibt die Voreinstellung an. Administratoren können sie [je Auswertung ändern](#berechtigung-je-auswertung).
+
+### Meine Auswertungen {#meine-auswertungen}
+
+Diese Reporte zeigen nur eigene Zahlen. Rechnungen, Einnahmen und Akten werden berücksichtigt, wenn der angemeldete Nutzer in der Akte als **Anwalt** eingetragen ist.
+
+| Report | Beschreibung | Vertraulich |
+|--------|-------------|:-----------:|
+| **Meine Rechnungen / Belege** | Rechnungen und Belege der eigenen Akten mit Summen nach Belegart und Status, filterbar nach Erstellungsdatum | Nein |
+| **Meine offenen Rechnungen** | Offene Rechnungen der eigenen Akten mit Summen nach Belegart und Status sowie Diagramm nach Fälligkeit, filterbar nach Fälligkeitsdatum | Nein |
+| **Meine Einnahmen** | Einnahmen, Ausgaben und Ergebnis pro Monat und Jahr sowie Ergebnis pro Akte, basierend auf den Aktenkonten der eigenen Akten, filterbar nach Buchungsdatum | Nein |
+| **Meine Akten** | Neue eigene Akten pro Monat und Jahr sowie nach Sachgebiet, mit Liste der Akten, filterbar nach Erstellungsdatum der Akte | Nein |
+| **Meine gebuchten Zeiten (Zeitraum)** | Eigene gebuchte Zeiten, gruppiert nach Monat/Jahr (bis Version 3.5: „Meine gebuchten Zeiten") | Nein |
+| **Meine gebuchten Zeiten (heute)** | Eigene gebuchte Zeiten eines Tages mit Lücken, siehe [Tagesübersicht der eigenen Zeiten](#zeiten-heute) | Nein |
+
+!!! note "Wechsel des Anwalts"
+    Maßgeblich ist der aktuell eingetragene Anwalt. Wird eine Akte einem anderen Anwalt zugeordnet, erscheinen auch ihre früheren Rechnungen und Einnahmen in dessen Auswertungen. Akten ohne Anwalt erscheinen in keiner persönlichen Auswertung.
+
+#### Tagesübersicht der eigenen Zeiten {#zeiten-heute}
+
+Der Report **Meine gebuchten Zeiten (heute)** zeigt alle eigenen Buchungen eines Tages. Damit lässt sich bspw. am Ende des Arbeitstages prüfen, ob eine Tätigkeit noch nicht erfasst wurde.
+
+Vorbelegt ist der aktuelle Tag. Für einen anderen Tag wird das Startdatum geändert und der Report aktualisiert. Ausgewertet wird immer genau ein Tag, das Enddatum im Desktop-Client hat keine Wirkung. In der Web-Oberfläche gibt es nur ein Datumsfeld.
+
+| Bereich | Inhalt |
+|---------|--------|
+| **Stundenraster** (Diagramm) | Ein Balken pro Stunde mit den gebuchten Minuten je Akte; nicht gebuchte Minuten sind grau. Gezeigt werden die Stunden von 7 bis 19 Uhr, bei früheren oder späteren Buchungen entsprechend mehr. |
+| **Tätigkeiten** | Alle Buchungen in zeitlicher Reihenfolge mit Beginn, Ende, Lücke zur vorherigen Buchung, Minuten, Minuten in Taktung, Akte, Projekt, Stundensatz, Beschreibung und Betrag |
+| **Tagesübersicht** | Erste und letzte Buchung, Summe der Minuten und der Lücken sowie die Abdeckung in Prozent, d. h. der gebuchte Anteil der Zeit zwischen erster und letzter Buchung |
+| **pro Akte** | Anzahl der Buchungen, Minuten und Umsatz (netto) je Akte |
+
+Eine noch laufende Zeiterfassung wird bis zum aktuellen Zeitpunkt mitgezählt und in der Spalte „bis" mit „läuft" gekennzeichnet.
 
 ### Finanzen: Rechnungen {#finanzen-rechnungen}
 
@@ -76,7 +123,6 @@ Unter **Auswertungen** → **Aktenhistorie** steht außerdem eine aktenübergrei
 | **Offene Zeiterfassungsprojekte (Übersicht)** | Alle offenen Zeiterfassungsprojekte, sortiert nach letzter Buchung | Nein |
 | **Offene Zeiterfassungsprojekte (Buchungen)** | Alle offenen Zeiterfassungsprojekte mit deren Buchungen, gruppiert nach Projekt | Nein |
 | **Gebuchte Zeiten pro Mitarbeiter** | Werte aller gebuchten Zeiten, gruppiert nach Person und Monat/Jahr | Ja |
-| **Meine gebuchten Zeiten** | Eigene gebuchte Zeiten, gruppiert nach Monat/Jahr | Nein |
 | **Mitarbeiterreport** | Aktenaktivitäten einer Person basierend auf der Aktenhistorie, gestaffelt nach Kalendertagen. Der Report dient zur Orientierung und ersetzt keine detaillierte Mitarbeiter-Zeiterfassung. | Ja |
 
 ### Unternehmensentwicklung {#unternehmensentwicklung}

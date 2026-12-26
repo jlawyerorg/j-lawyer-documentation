@@ -13,6 +13,9 @@ Ein Forderungskonto gehört immer zu einer Akte. Es nimmt die Beteiligten der Fo
 
 ![Bereich Forderungskonto in der Akte mit dem Button zum Hinzufügen neben „Forderungskonten:“](../../images/forderungskonto-akte-karten.png)
 
+!!! tip "Mit Assistent Ingo anlegen"
+    Ingo kann ein Forderungskonto auch anhand der Unterlagen in der Akte anlegen und befüllen, siehe [Werkzeuge für Forderungskonten](../ki-assistent/agenten.md#tools-forderungskonten).
+
 ### Kopfbereich des Forderungskontos {#kopfbereich}
 
 | Feld | Bedeutung |

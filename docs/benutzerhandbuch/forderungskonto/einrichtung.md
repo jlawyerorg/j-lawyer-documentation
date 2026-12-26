@@ -122,7 +122,7 @@ Die obere Tabelle **Formularvorlagen** zeigt **Anlage**, **Bezeichnung**, **Fass
 | Gültigkeit beenden | Setzt das Gültigkeitsende der gewählten Fassung, ohne sie zu löschen |
 
 !!! note "Ergänzte Feldzuordnungen nach einem Update"
-    Ergänzt ein Update die mitgelieferte Feldzuordnung einer Anlage, bspw. die Blöcke für den zweiten und dritten Drittschuldner in Anlage 5, wird eine bereits importierte Zuordnung nicht automatisch geändert. Die neue Zuordnung wird für die betroffene Vorlage mit **Zuordnung übernehmen** übernommen.
+    Ergänzt ein Update die mitgelieferte Feldzuordnung einer Anlage, bspw. die Blöcke für den zweiten und dritten Drittschuldner in Anlage 5 oder für Titel, Vertreter und weitere Beteiligte in den Anlagen 1 bis 5, wird eine bereits importierte Zuordnung nicht automatisch geändert. Die neue Zuordnung wird für die betroffene Vorlage mit **Zuordnung übernehmen** übernommen.
 
 ### Neue Formularfassungen {#neue-fassung}
 

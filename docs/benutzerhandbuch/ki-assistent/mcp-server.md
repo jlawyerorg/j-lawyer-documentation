@@ -61,9 +61,9 @@ Bei der Anmeldung wird festgelegt, was die KI-Anwendung tun darf:
 
 | Berechtigung | Bedeutung | Werkzeuge mit Risikostufe |
 |---|---|---|
-| **Lesen** | Akten, Dokumente, Kontakte, Termine, Rechnungen und Zeiterfassung lesen | Niedrig |
-| **Anlegen und ändern** | zusätzlich Akten, Kontakte, Termine, Notizen, Dokumente und Rechnungen anlegen und ändern | Mittel |
-| **Löschen und verschieben** | zusätzlich Dokumente löschen und in andere Akten verschieben | Hoch |
+| **Lesen** | Akten, Dokumente, Kontakte, Termine, Rechnungen, Forderungskonten, Zeiterfassung, E-Mails, beA-Nachrichten und Scans lesen | Niedrig |
+| **Anlegen und ändern** | zusätzlich Akten, Kontakte, Termine, Notizen, Dokumente, Rechnungen und Forderungskonten anlegen und ändern, E-Mails senden sowie E-Mails, beA-Nachrichten und Scans in Akten ablegen | Mittel |
+| **Löschen und verschieben** | zusätzlich Dokumente löschen und in andere Akten verschieben, Scans endgültig löschen | Hoch |
 
 Voreingestellt ist nur **Lesen**. Werkzeuge, für die keine Berechtigung erteilt wurde, werden der KI-Anwendung gar nicht erst angeboten. Welches Werkzeug welche Risikostufe hat, zeigt die [Werkzeugübersicht](#werkzeuge). Um Berechtigungen nachträglich zu erweitern, die Verbindung in der KI-Anwendung entfernen und neu einrichten.
 
@@ -80,15 +80,14 @@ Voreingestellt ist nur **Lesen**. Werkzeuge, für die keine Berechtigung erteilt
 
 ## Werkzeuge {#werkzeuge}
 
-Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den Werkzeugen der [agentischen KI](agenten.md#werkzeuge) im Client, Namen und Umfang weichen aber teilweise ab: Im Client sind bspw. die Listen-Werkzeuge zu `list_reference_data` und die Etiketten-Werkzeuge zu `set_tag` zusammengefasst. Die Werkzeuge für beA, Scans und E-Mail-Ordner stehen nur im Client zur Verfügung, die Werkzeuge zum Hochladen von Dokumenten nur im MCP-Server.
+Der MCP-Server bietet die folgenden Werkzeuge an. Namen und Funktion entsprechen den Werkzeugen der [agentischen KI](agenten.md#werkzeuge) im Client, dort sind sie ausführlicher beschrieben. Nur im MCP-Server gibt es die Werkzeuge zum Hochladen von Dokumenten, nur im Client den Webzugriff und die juristische Recherche.
 
 **Akten**
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
 | `search_cases` | Akten anhand eines Suchbegriffs suchen | Niedrig |
-| `get_case` | Aktendetails inkl. Beteiligten und Notiz über das Aktenzeichen abrufen | Niedrig |
-| `get_case_by_id` | Aktendetails über die interne ID abrufen | Niedrig |
+| `get_case` | Aktendetails inkl. Beteiligten und Notiz über das Aktenzeichen oder die interne ID abrufen | Niedrig |
 | `create_case` | Akte anlegen | Mittel |
 | `update_case` | Aktendetails ändern | Mittel |
 | `get_history_for_case` | Aktenhistorie abrufen | Niedrig |
@@ -99,9 +98,7 @@ Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
-| `list_case_documents` | Dokumente einer Akte mit Metadaten auflisten | Niedrig |
-| `list_case_documents_by_date` | Dokumente in einem Zeitraum auflisten | Niedrig |
-| `search_case_documents` | Dokumente einer Akte in Dateiname, Bezeichnung, Schlagworten und Von/An durchsuchen | Niedrig |
+| `list_case_documents` | Dokumente einer Akte mit Metadaten auflisten, optional nach Suchbegriff oder Zeitraum | Niedrig |
 | `get_document_text` | Text eines Dokuments extrahieren | Niedrig |
 | `get_document_content` | Dokumentinhalt als Base64 abrufen | Niedrig |
 | `get_document_details` | Metadaten eines Dokuments abrufen | Niedrig |
@@ -120,12 +117,9 @@ Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den
 |---|---|---|
 | `list_case_folders` | Ordnerstruktur einer Akte abrufen | Niedrig |
 | `create_case_folder` | Ordner anlegen | Mittel |
-| `list_folder_templates` | Ordnervorlagen auflisten | Niedrig |
 | `apply_folder_template` | Ordnervorlage anwenden | Mittel |
 | `search_templates` | Dokumentvorlagen suchen | Niedrig |
-| `list_letter_heads` | Briefköpfe auflisten | Niedrig |
 | `create_document_from_template` | Dokument aus Vorlage erstellen | Mittel |
-| `list_form_types` | Falldatenblätter auflisten | Niedrig |
 | `create_case_form` | Falldatenblatt in einer Akte anlegen | Mittel |
 
 **Kalender**
@@ -133,10 +127,7 @@ Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
 | `get_events_for_case` | Kalendereinträge einer Akte abrufen | Niedrig |
-| `get_all_open_events` | Offene Kalendereinträge abrufen | Niedrig |
-| `get_all_open_events_between_dates` | Offene Kalendereinträge in einem Zeitraum abrufen | Niedrig |
-| `list_event_types` | Eintragstypen auflisten | Niedrig |
-| `list_calendars` | Kalender auflisten | Niedrig |
+| `get_open_events` | Offene Kalendereinträge abrufen, optional in einem Zeitraum | Niedrig |
 | `find_free_slots` | Freie Zeitfenster finden | Niedrig |
 | `create_event` | Kalendereintrag anlegen | Mittel |
 | `update_event` | Kalendereintrag ändern | Mittel |
@@ -161,48 +152,64 @@ Der MCP-Server bietet die folgenden Werkzeuge an. Sie entsprechen weitgehend den
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
-| `get_all_open_invoices` | Offene Rechnungen abrufen | Niedrig |
-| `search_invoices` | Rechnungen suchen | Niedrig |
-| `search_invoices_by_date` | Rechnungen in einem Zeitraum suchen | Niedrig |
-| `list_invoice_pools` | Rechnungsnummernkreise auflisten | Niedrig |
-| `create_invoice` | Rechnung anlegen | Mittel |
+| `search_invoices` | Offene Rechnungen abrufen, optional nach Suchbegriff, Zeitraum oder Akte | Niedrig |
+| `get_invoice_positions` | Positionen einer Rechnung abrufen | Niedrig |
+| `create_invoice` | Rechnung anlegen (siehe [Rechnung anlegen](agenten.md#tools-rechnung-anlegen)) | Mittel |
 | `create_invoice_position` | Rechnungsposition hinzufügen | Mittel |
-| `get_all_open_timesheets` | Offene Zeiterfassungsprojekte auflisten | Niedrig |
-| `get_open_timesheets_for_case` | Offene Zeiterfassungsprojekte einer Akte abrufen | Niedrig |
+| `get_open_timesheets` | Offene Zeiterfassungsprojekte auflisten, optional nur die einer Akte | Niedrig |
 | `get_timesheet_positions` | Zeiteinträge eines Projekts abrufen | Niedrig |
 | `create_timesheet_position` | Zeiteintrag anlegen | Mittel |
+
+**Forderungskonten**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `list_claim_ledgers` | Forderungskonten einer Akte auflisten | Niedrig |
+| `get_claim_ledger` | Forderungskonto mit Positionen, Buchungen und Forderungsstand lesen | Niedrig |
+| `create_claim_ledger` | Forderungskonto anlegen | Mittel |
+| `add_claim_component` | Haupt- oder Nebenforderung hinzufügen, optional mit Zinsregel | Mittel |
+| `book_claim_payment` | Zahlungseingang verbuchen | Mittel |
 
 **Etiketten**
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
-| `list_document_tags` | Dokumentetiketten auflisten | Niedrig |
-| `list_case_tags` | Aktenetiketten auflisten | Niedrig |
-| `list_contact_tags` | Kontaktetiketten auflisten | Niedrig |
-| `set_document_tag` | Etikett an einem Dokument setzen oder entfernen | Mittel |
-| `set_case_tag` | Etikett an einer Akte setzen oder entfernen | Mittel |
-| `set_contact_tag` | Etikett an einem Kontakt setzen oder entfernen | Mittel |
+| `set_tag` | Etikett an einem Dokument, einer Akte oder einem Kontakt setzen oder entfernen | Mittel |
 
 **Notizen, Nachrichten und E-Mail**
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
 | `create_note` | Aktennotiz anlegen | Mittel |
-| `create_instant_message` | Sofortnachricht bzw. Verfügung in einer Akte anlegen | Mittel |
+| `create_instant_message` | Sofortnachricht bzw. Verfügung anlegen, mit oder ohne Akte | Mittel |
 | `search_instant_messages` | Sofortnachrichten durchsuchen | Niedrig |
-| `list_mailboxes` | Zugängliche E-Mail-Postfächer auflisten | Niedrig |
 | `search_emails` | E-Mails suchen | Niedrig |
 | `get_email` | E-Mail mit Anhangsliste laden | Niedrig |
 | `save_email_to_case` | E-Mail in einer Akte ablegen | Mittel |
 | `send_email` | Neue E-Mail senden oder als Entwurf in der Akte speichern | Mittel |
+| `list_email_folders` | Ordner eines Postfachs auflisten | Niedrig |
+| `move_email_to_folder` | E-Mail in einen anderen Ordner desselben Postfachs verschieben | Mittel |
+
+**beA und Scans**
+
+| Werkzeug | Beschreibung | Risiko |
+|---|---|---|
+| `search_bea_messages` | beA-Nachrichten suchen | Niedrig |
+| `get_bea_message` | beA-Nachricht mit Anhangsliste laden | Niedrig |
+| `list_bea_folders` | beA-Postfächer und ihre Ordner auflisten | Niedrig |
+| `save_bea_message_to_case` | beA-Nachricht in einer Akte ablegen | Mittel |
+| `move_bea_message_to_folder` | beA-Nachricht in einen anderen Ordner desselben Postfachs verschieben | Mittel |
+| `list_scans` | Dateien im zentralen Scanordner auflisten | Niedrig |
+| `get_scan_text` | Text eines Scans abrufen | Niedrig |
+| `assign_scan_to_case` | Scan in einer Akte ablegen | Mittel |
+| `delete_scan` | Scan endgültig aus dem Scanordner löschen | Hoch |
 
 **System**
 
 | Werkzeug | Beschreibung | Risiko |
 |---|---|---|
 | `get_current_date_time` | Aktuelles Datum und Uhrzeit | Niedrig |
-| `list_users` | Benutzer auflisten | Niedrig |
-| `get_my_groups` | Gruppen des angemeldeten Benutzers | Niedrig |
+| `list_reference_data` | Stammdaten auflisten, bspw. Kalender, Benutzer, Nummernkreise, Postfächer, Briefköpfe und Etiketten (siehe [Arten](agenten.md#tools-system)) | Niedrig |
 
 ## Verbindung beenden {#beenden}
 

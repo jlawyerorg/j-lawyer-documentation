@@ -70,7 +70,7 @@ In der Ansicht **Liste mit Vorschau** zeigt der rechte Bereich drei Reiter zum a
 | Reiter | Inhalt |
 |--------|--------|
 | **Vorschau** | Darstellung des Dokuments |
-| **Details** | [Metadaten](#metadaten) und Etiketten des Dokuments, direkt bearbeitbar |
+| **Details** | [Metadaten](#metadaten) und Etiketten des Dokuments, direkt bearbeitbar. Darunter die [verknüpften Kalendereinträge](kalender-akte.md#dokumente-verknuepfen), späteste Fälligkeit zuerst, erledigte durchgestrichen; ein Klick öffnet den Eintrag im Tab „Kalender" |
 | **Nachrichten** | [Nachrichten zu diesem Dokument](#nachrichten) |
 
 ### Vorschau
@@ -254,6 +254,15 @@ Neben dem Suchfeld befindet sich ein Toggle-Button (Lupen-Icon), mit dem zwische
 
 Die gewählte Einstellung wird pro Nutzer gespeichert und bleibt beim nächsten Anmelden erhalten.
 
+## Nach Kalendereintrag filtern {#kalenderfilter}
+
+Über das Kalender-Symbol neben dem Etikettenfilter lässt sich die Dokumentenliste auf Dokumente einschränken, die [mit einem Kalendereintrag verknüpft](kalender-akte.md#dokumente-verknuepfen) sind. Das Menü zeigt alle offenen Einträge der Akte mit verknüpften Dokumenten und deren Anzahl. Es können mehrere Einträge ausgewählt werden; angezeigt werden dann die Dokumente aller gewählten Einträge.
+
+- Bei aktivem Filter ist das Symbol grün. **Suche zurücksetzen** hebt ihn zusammen mit Suchtext und Etikettenfilter auf.
+- Der Filter lässt sich mit Suche und Etikettenfilter kombinieren.
+- [Anlagen](#anlagen) eines verknüpften Dokuments werden mit angezeigt.
+- Aus dem Tab „Kalender" wird der Filter über **In Akte zeigen** automatisch gesetzt, auch für erledigte Einträge.
+
 ## Umfangreiche Akten organisieren {#organisation}
 
 Bei Akten mit vielen Dokumenten bietet j-lawyer.org verschiedene Funktionen, um den Überblick zu behalten.
@@ -378,6 +387,8 @@ Per Rechtsklick auf ein oder mehrere Dokumente öffnet sich das Kontextmenü mit
 | **Eigenschaften...** | Öffnet den Dialog zum Bearbeiten von [Metadaten](#metadaten) und Etiketten – für ein oder mehrere Dokumente |
 | **Erstellungsdatum anpassen** | Ändert das Erstellungsdatum des Dokuments |
 | **löschen** | Verschiebt das Dokument in den Papierkorb |
+| **Neuer Kalendereintrag…** | Legt einen Kalendereintrag an, der mit den ausgewählten Dokumenten [verknüpft](kalender-akte.md#dokumente-verknuepfen) ist |
+| **Mit Kalendereintrag verknüpfen…** | Verknüpft die ausgewählten Dokumente mit einem offenen Kalendereintrag der Akte (nur aktiv, wenn es einen gibt) |
 
 ### Kopieren und Verschieben
 

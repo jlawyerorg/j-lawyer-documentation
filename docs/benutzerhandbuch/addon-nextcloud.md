@@ -175,6 +175,10 @@ Es ist möglich:
 - **Erstsynchronisation**: Menü **Einstellungen** → **Kalender** → **Synchronisation ausführen**
 - **Laufende Synchronisation**: Alle weiteren Datenänderungen werden automatisch im Hintergrund in die Nextcloud übertragen
 
+### Verknüpfte Dokumente {#kalender-dokumente}
+
+Ist ein Kalendereintrag [mit Dokumenten verknüpft](aktenverwaltung/kalender-akte.md#dokumente-verknuepfen), stehen deren Namen am Ende der Beschreibung des Nextcloud-Termins unter „Dokumente:". Die Dokumente selbst werden dabei nicht übertragen. Änderungen an den Verknüpfungen werden automatisch synchronisiert.
+
 ### Verhalten bei erledigten Einträgen
 
 Das "erledigt"-Setzen von Kalendereinträgen führt standardmäßig zum Löschen des dazugehörigen Eintrages im Nextcloud-Kalender.

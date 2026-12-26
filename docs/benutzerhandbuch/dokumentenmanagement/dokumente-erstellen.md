@@ -27,7 +27,7 @@ Nach Auswahl einer Vorlage und der Beteiligten erscheint auf der rechten Seite i
 
 Mit der Option "Als PDF speichern" kann zusätzlich zum erstellten Dokument automatisch eine PDF-Version generiert werden. Diese Einstellung wird pro Vorlage gespeichert und beim nächsten Mal vorausgewählt.
 
-### Wiedervorlage oder Frist setzen
+### Wiedervorlage oder Frist setzen {#wiedervorlage-frist}
 
 Im unteren Bereich des Dialogs kann eine Wiedervorlage oder Frist erstellt werden:
 
@@ -40,6 +40,8 @@ Für die Wiedervorlage/Frist können folgende Angaben gemacht werden:
 - **Verantwortlicher**: Die Person, die für die Wiedervorlage/Frist zuständig ist (standardmäßig der Sachbearbeiter der Akte)
 - **Grund**: Auswählbar aus vordefinierten Gründen oder frei eingebbar
 - **Datum**: Kann manuell eingegeben, über den Kalender-Dialog oder über die Schnellauswahl-Buttons gewählt werden
+
+Die Wiedervorlage bzw. Frist wird automatisch [mit dem neuen Dokument verknüpft](../aktenverwaltung/kalender-akte.md#dokumente-verknuepfen).
 
 ### Dokument erstellen
 

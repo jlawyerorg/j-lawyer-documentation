@@ -78,9 +78,10 @@ Für Maßnahmen ohne amtliches Formular wird ein Schreiben aus einer [Dokumentvo
 
 **Formulare erzeugen** füllt die amtlichen Formulare der ZVFV für die markierte Maßnahme aus und legt sie als PDF in der Akte ab. j-lawyer.org übernimmt dabei unter anderem:
 
-- Gläubiger, Schuldner und gesetzliche Vertreter aus den [Stammdaten](anlegen.md#stammdaten)
-- den Bevollmächtigten (Kanzlei und Anwalt)
-- die Angaben zum Titel
+- Gläubiger und Schuldner aus den [Stammdaten](anlegen.md#stammdaten), einschließlich Geburtsort, Registergericht und Registernummer, soweit sie am Kontakt erfasst sind
+- [gesetzliche Vertreter](#vertreter) und den Bevollmächtigten des Schuldners
+- den Bevollmächtigten des Gläubigers (Kanzlei und Anwalt) mit Fax und SAFE-ID
+- die Angaben zum Titel, einschließlich Klausel, Rechtskraft und Zustellungsnachweis
 - Empfänger und Drittschuldner der Maßnahme
 - die **Forderungsaufstellung** (Anlagen 6, 7 und 8), gegliedert nach titulierter Hauptforderung, titulierten Kosten, weiteren Forderungen, weiteren Kosten der Zwangsvollstreckung und Zahlungen
 
@@ -89,6 +90,20 @@ Vor dem Erzeugen fragt j-lawyer.org, ob die Formulare **festgeschrieben** werden
 - **Ja:** Die Formularfelder werden fixiert, das Formular ist fertig zum Versand.
 - **Nein:** Die Felder bleiben ausfüllbar, bspw. um Angaben zu ergänzen, die das Forderungskonto nicht führt.
 
+### Gesetzliche Vertreter {#vertreter}
+
+Die Vertreter werden aus den [gesetzlichen Vertretern](anlegen.md#gesetzliche-vertreter) der Partei übernommen:
+
+- **Natürliche Personen** füllen die beiden Blöcke „gesetzlicher Vertreter“, bspw. beide Eltern eines Kindes.
+- Wird die Partei durch ein **Unternehmen** vertreten, bspw. eine GmbH & Co. KG durch ihre Komplementär-GmbH, steht dieses unter „Firma oder Funktion“ und dessen Vertreter unter „vertreten durch“.
+- Der Block für einen Betreuer mit Erklärung nach § 53 Abs. 2 ZPO bleibt leer, denn ob diese Erklärung abgegeben wurde, ist nicht erfasst. Ein Betreuer wird als gesetzlicher Vertreter eingetragen.
+
+### Mehrere Gläubiger oder Schuldner {#weitere-beteiligte}
+
+Die Formulare haben je einen Block für Gläubiger und Schuldner. Gibt es weitere, werden die Beteiligten nummeriert („zu Ziffer“), und das Formular verweist mit dem Kästchen „gemäß weiterer Anlage“ auf ein zusätzliches Dokument. Dieses Dokument „… - weitere Beteiligte.pdf“ legt j-lawyer.org in der Akte ab. Es führt alle weiteren Gläubiger und Schuldner mit Anschrift, Registerangaben, Vertretern und Bevollmächtigten auf und ist dem Formular beizufügen (§ 3 Abs. 2 ZVFV).
+
+Das Dokument entsteht bei Maßnahmen mit Anlage 1, 3 oder 5. Als Schuldner gelten die Schuldner, gegen die sich die Maßnahme richtet.
+
 ### Mehrere Drittschuldner im Entwurf des Pfändungs- und Überweisungsbeschlusses {#mehrere-drittschuldner}
 
 Der Entwurf des Pfändungs- und Überweisungsbeschlusses (Anlage 5) hat Blöcke für drei Drittschuldner. j-lawyer.org füllt die ersten drei [Drittschuldner](#drittschuldner) der Maßnahme mit Anrede, Name und Anschrift ein, in der Reihenfolge der Drittschuldnerliste. Die Art der gepfändeten Forderung steht nur beim ersten; die Modulbuchstaben der Blöcke bleiben leer, denn mit ihnen wird entschieden, was gepfändet wird. Sie werden vor dem Versand im Formular ergänzt (Formular dazu nicht festschreiben).
@@ -96,7 +111,7 @@ Der Entwurf des Pfändungs- und Überweisungsbeschlusses (Anlage 5) hat Blöcke 
 Gibt es mehr als einen Drittschuldner, wird das Kästchen „weitere Drittschuldner“ angekreuzt und zusätzlich das Dokument „… - weitere Drittschuldner.pdf“ in der Akte abgelegt. Es listet alle Drittschuldner ab dem zweiten mit Anschrift, gepfändeter Forderung und dem Vermerk, ob das Formular einen Block für sie hat. Ab dem vierten Drittschuldner lautet der Vermerk „kein Platz im Formular - als Anlage beifügen“.
 
 !!! note "Bestehende Installationen"
-    Wurden die Vollstreckungsformulare vor dem Update importiert, kennt die Feldzuordnung der Anlage 5 nur den ersten Drittschuldner. Die Zuordnung für die weiteren Blöcke wird unter [Einrichtung: Vollstreckungsformulare](einrichtung.md#vollstreckungsformulare) mit **Zuordnung übernehmen** übernommen.
+    Wurden die Vollstreckungsformulare vor dem Update importiert, kennt die Feldzuordnung der Anlage 5 nur den ersten Drittschuldner, und in den Anlagen 1 bis 5 fehlen die Zuordnungen für Titel, Vertreter, Bevollmächtigte und weitere Beteiligte. Die neuen Zuordnungen werden je Anlage unter [Einrichtung: Vollstreckungsformulare](einrichtung.md#vollstreckungsformulare) mit **Zuordnung übernehmen** übernommen.
 
 Anschließend meldet j-lawyer.org, welche Dokumente in der Akte abgelegt wurden. In der Tabelle zeigt die Spalte **Formularfassung**, mit welcher Fassung der Formulare die Maßnahme erstellt wurde.
 
@@ -112,13 +127,15 @@ j-lawyer.org schlägt die Kostenpositionen anhand des Gegenstandswerts vor:
 | Position | Rechtsgrundlage |
 |---|---|
 | 0,3 Verfahrensgebühr | Nr. 3309 VV RVG |
-| 0,3 Terminsgebühr (sofern angefallen) | Nr. 3310 VV RVG |
 | Pauschale für Post- und Telekommunikationsentgelte | Nr. 7002 VV RVG |
 | Umsatzsteuer | Nr. 7008 VV RVG |
 | Gerichtsgebühr für den Pfändungs- und Überweisungsbeschluss | Nr. 2111 KV GKG |
 | Kosten des Gerichtsvollziehers | Betrag von Hand eintragen |
 
-In der Spalte **ansetzen** wird gewählt, welche Positionen gebucht werden. Die Umsatzsteuer wird nicht angesetzt, wenn der Gläubiger zum Vorsteuerabzug berechtigt ist.
+In der Spalte **ansetzen** wird gewählt, welche Positionen gebucht werden. Eine angefallene Terminsgebühr (Nr. 3310 VV RVG) wird nicht vorgeschlagen und ist gesondert zu buchen.
+
+!!! info "Umsatzsteuer und Vorsteuerabzug"
+    Ob die Umsatzsteuer (19 %) angesetzt wird, ist aus den [Adressen](../adressen.md) vorbelegt: Ist mindestens ein Gläubiger dort als *vorsteuerabzugsberechtigt* markiert, ist die Zeile abgewählt, sonst angehakt. Da dieses Merkmal nicht immer gepflegt ist, sollte die Vorbelegung geprüft werden; die Zeile lässt sich an- und abwählen. Ein Hinweis im Dialog nennt den Grund der Vorbelegung. Auch die Forderungsaufstellung zum Vollstreckungsauftrag (Anlage 6) berücksichtigt den Vorsteuerabzug.
 
 | Feld | Bedeutung |
 |---|---|

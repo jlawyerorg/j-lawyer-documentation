@@ -119,9 +119,13 @@ Per Rechtsklick auf einen Kalendereintrag öffnet sich ein Kontextmenü mit folg
 
 | Option | Beschreibung |
 |--------|--------------|
-| **Akte bearbeiten** | Öffnet die zugehörige Akte |
-| **Eintrag bearbeiten** | Öffnet den Dialog zum Bearbeiten des Kalendereintrags (Datum, Zeit, Grund, Beschreibung etc.) |
+| **Akte bearbeiten** | Öffnet die zugehörige Akte mit dem ausgewählten Kalendereintrag |
+| **Eintrag bearbeiten** | Öffnet den Dialog zum Bearbeiten des Kalendereintrags (Datum, Zeit, Grund, Beschreibung, verknüpfte Dokumente etc.) |
 | **erledigt** | Markiert den Kalendereintrag als erledigt (nach Bestätigung) |
+
+#### Verknüpfte Dokumente
+
+Einträge mit [verknüpften Dokumenten](../aktenverwaltung/kalender-akte.md#dokumente-verknuepfen) sind in der Tages- und Wochenansicht mit einer Büroklammer gekennzeichnet. Der Tooltip eines Eintrags nennt die Dokumente in allen Ansichten.
 
 #### Eintrag als erledigt markieren
 

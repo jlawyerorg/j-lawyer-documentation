@@ -68,6 +68,9 @@ Die Symbole links auf der Karte öffnen das Forderungskonto (Lupe, „einsehen /
 
 ![Forderungskonten in der Akte: eine Karte mit überfälliger Frist rot markiert, eine Karte im Stand vorgerichtlich gemahnt](../../images/forderungskonto-akte-karten.png)
 
+!!! tip "Alle Akten im Überblick"
+    Eine Saldenliste, alle Mahnverfahren, Vollstreckungsmaßnahmen und Titel über alle Akten zeigt das Fenster [Forderungen und Vollstreckung](alle-akten.md) (Menü **Finanzen**).
+
 ## Aufbau des Forderungskontos {#aufbau}
 
 Im Kopf des Forderungskontos stehen Name und Beschreibung, die Summe der Forderungen, der offene Betrag und der **Stichtag**, auf den alle Beträge und Zinsen berechnet werden. Darunter folgt die Prozessleiste. Die Arbeit selbst verteilt sich auf elf Reiter:

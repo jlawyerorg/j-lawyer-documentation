@@ -15,7 +15,7 @@ Bei einem Klick auf das Symbol kann ein Passwort vergeben (oder zurückgesetzt) 
 
 ## Dokument(e) verschlüsselt senden
 
-Voraussetzung ist, dass Dokumente per PDF verschickt werden. Über die Dokumentansicht innerhalb einer Akte lassen sich bspw. ein oder mehrere Dokumente markieren und per Rechtsklick „als PDF senden". Im E-Mail senden-Dialog gibt es nun eine Verschlüsselungsoption. Sollen die Anlagen verschlüsselt werden, so ist hier durch einen einfachen Klick die Verschlüsselung zu aktivieren. Unmittelbar vor dem Versand werden die Anlagen dann mit dem individuellen Passwort des Empfängers verschlüsselt.
+Voraussetzung ist, dass Dokumente per PDF verschickt werden. Über die Dokumentansicht innerhalb einer Akte lassen sich bspw. ein oder mehrere Dokumente markieren und per Rechtsklick „als PDF senden". Anhänge, die noch kein PDF sind, können auch erst im Dialog „E-Mail senden" [in PDF konvertiert](../email.md#anhaenge-pdf) werden. Im E-Mail senden-Dialog gibt es nun eine Verschlüsselungsoption. Sollen die Anlagen verschlüsselt werden, so ist hier durch einen einfachen Klick die Verschlüsselung zu aktivieren. Unmittelbar vor dem Versand werden die Anlagen dann mit dem individuellen Passwort des Empfängers verschlüsselt.
 
 ## Hinweise für mehrere Empfänger
 

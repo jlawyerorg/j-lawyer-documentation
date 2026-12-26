@@ -19,12 +19,14 @@ Jedes Werkzeug hat eine Risikostufe, die bestimmt, ob vor der Ausführung eine G
 | **Mittel** | Schreiboperationen (Anlegen, Ändern) | Genehmigung erforderlich |
 | **Hoch** | Löschoperationen | Genehmigung erforderlich |
 
-Wird eine Genehmigung angefordert, stehen folgende Optionen zur Verfügung:
+Wird eine Genehmigung angefordert, zeigt ein Dialog, was Ingo tun möchte: eine Zusammenfassung des Aufrufs, die Risikostufe und die übergebenen Angaben. Akten, Kontakte und Dokumente werden mit ihrem Namen angezeigt. **Was macht dieses Werkzeug?** und **Technische Details** lassen sich bei Bedarf aufklappen.
 
-- **Einmalig erlauben**: Nur dieser einzelne Aufruf wird genehmigt
-- **Für diese Sitzung erlauben**: Alle weiteren Aufrufe dieses Werkzeugs in der aktuellen Sitzung werden automatisch genehmigt
-- **Dauerhaft erlauben**: Alle zukünftigen Aufrufe dieses Werkzeugs werden automatisch genehmigt
-- **Ablehnen**: Der Aufruf wird nicht ausgeführt; der Agent erhält eine Ablehnungsmeldung und kann alternativ vorgehen
+Folgende Optionen stehen zur Verfügung:
+
+- **Erlauben** (Enter): Nur dieser einzelne Aufruf wird genehmigt
+- **Für Sitzung erlauben** (Menü neben „Erlauben"): Alle weiteren Aufrufe dieses Werkzeugs in der aktuellen Sitzung werden automatisch genehmigt
+- **Immer erlauben** (Menü neben „Erlauben"): Alle zukünftigen Aufrufe dieses Werkzeugs werden automatisch genehmigt
+- **Ablehnen** (Esc): Der Aufruf wird nicht ausgeführt; der Agent erhält eine Ablehnungsmeldung und kann alternativ vorgehen
 
 ## Angelegte Akten, Kontakte und Dokumente öffnen {#navigation}
 
@@ -51,7 +53,7 @@ Dem Agenten stehen die folgenden Werkzeuge zur Verfügung, gruppiert nach Funkti
     Im Chat kann Assistent Ingo jederzeit gefragt werden: „Welche Tools oder Funktionen kannst du nutzen?" – er listet dann seine verfügbaren Werkzeuge auf.
 
 !!! info "Werkzeuge in externen KI-Anwendungen"
-    Mit j-lawyer.CLOUD stehen vergleichbare Werkzeuge auch in Claude, Mistral Le Chat und anderen KI-Anwendungen zur Verfügung. Namen und Umfang weichen teilweise ab, siehe [Werkzeuge des MCP-Servers](mcp-server.md#werkzeuge).
+    Mit j-lawyer.CLOUD stehen vergleichbare Werkzeuge auch in Claude, Mistral Le Chat und anderen KI-Anwendungen zur Verfügung. Der Umfang weicht geringfügig ab, siehe [Werkzeuge des MCP-Servers](mcp-server.md#werkzeuge).
 
 ### Werkzeuggruppen und Nachladen bei Bedarf {#werkzeuggruppen}
 
@@ -65,6 +67,7 @@ Je mehr Werkzeuge an das KI-Modell gesendet werden, desto größer wird jede Anf
 | network | Aktenverknüpfungen, Kontaktbeziehungen und Netzwerke |
 | calendar | Wiedervorlagen, Fristen und Termine |
 | finance | Rechnungen und Zeiterfassung |
+| claims | Forderungskonten lesen, anlegen und befüllen, Zahlungen verbuchen |
 | mail | E-Mails suchen, lesen, ablegen, senden und verschieben |
 | bea | beA-Nachrichten suchen, lesen, ablegen und verschieben |
 | scans | Scans im zentralen Scanordner |
@@ -151,11 +154,14 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `get_events_for_case` | Ruft alle Kalendereinträge einer Akte ab | Niedrig |
-| `get_open_events` | Ruft offene Kalendereinträge ab, optional in einem Zeitraum und gefiltert nach Typ oder Verantwortlichem | Niedrig |
+| `get_events_for_case` | Ruft alle Kalendereinträge einer Akte ab, jeweils mit den verknüpften Dokumenten | Niedrig |
+| `get_open_events` | Ruft offene Kalendereinträge ab, optional in einem Zeitraum und gefiltert nach Typ oder Verantwortlichem, jeweils mit den verknüpften Dokumenten | Niedrig |
 | `find_free_slots` | Findet freie Zeitfenster im Kalender | Niedrig |
-| `create_event` | Erstellt einen Kalendereintrag (Wiedervorlage, Frist oder Termin), bei Terminen optional mit Erinnerung | Mittel |
-| `update_event` | Ändert einen bestehenden Kalendereintrag, bei Terminen auch die Erinnerung | Mittel |
+| `create_event` | Erstellt einen Kalendereintrag (Wiedervorlage, Frist oder Termin), bei Terminen optional mit Erinnerung, auf Wunsch mit Dokumenten der Akte verknüpft | Mittel |
+| `update_event` | Ändert einen bestehenden Kalendereintrag, bei Terminen auch die Erinnerung, sowie die verknüpften Dokumente | Mittel |
+
+!!! info "Verknüpfte Dokumente"
+    Ingo kann Kalendereinträge [mit Dokumenten der Akte verknüpfen](../aktenverwaltung/kalender-akte.md#dokumente-verknuepfen), bspw. „Lege eine Frist zur Klageerwiderung am 15.09. an und verknüpfe sie mit der Klageschrift". Der Freigabedialog nennt die Anzahl der Dokumente. Beim Ändern eines Eintrags ersetzt eine neue Dokumentauswahl die bisherigen Verknüpfungen.
 
 !!! info "Erinnerungen"
     Bei Terminen kann Ingo eine [Erinnerung](../aktenverwaltung/kalender-akte.md#erinnerungen) setzen, ändern oder entfernen – bspw. „Lege einen Termin am 15.09. um 10 Uhr an und erinnere mich 30 Minuten vorher". Möglich sind Erinnerungen bei Beginn bis maximal einen Tag vorher. Die Erinnerung wird im Freigabedialog angezeigt und bei aktiver Kalendersynchronisierung mit übertragen. Für Wiedervorlagen und Fristen stehen keine Erinnerungen zur Verfügung.
@@ -164,9 +170,55 @@ Berücksichtigt werden nur Akten, für die der angemeldete Benutzer eine Leseber
 
 | Werkzeug | Beschreibung | Risiko |
 |----------|-------------|--------|
-| `search_invoices` | Ruft offene Rechnungen ab (paginiert, 20 pro Seite), optional gesucht nach Rechnungsnummer, Name oder Firma oder nach Erstellungsdatum in einem Zeitraum; alternativ alle offenen Rechnungen einer Akte (`caseId`, ohne Seiten, nicht mit Suchbegriff oder Zeitraum kombinierbar) | Niedrig |
-| `create_invoice` | Erstellt eine neue Rechnung in einer Akte | Mittel |
-| `create_invoice_position` | Fügt eine Position zu einer Rechnung hinzu | Mittel |
+| `search_invoices` | Ruft offene Rechnungen ab (paginiert, 20 pro Seite), optional gesucht nach Rechnungsnummer, Name oder Firma oder nach Erstellungsdatum in einem Zeitraum; alternativ alle offenen Rechnungen einer Akte (`caseId`, ohne Seiten, nicht mit Suchbegriff oder Zeitraum kombinierbar). Je Rechnung werden auch Beschreibung (auf 500 Zeichen gekürzt), Absender, Leistungszeitraum, Zahlungsart sowie die Verweise auf Rechnungsdokument und E-Rechnung geliefert | Niedrig |
+| `get_invoice_positions` | Liest die Positionen einer Rechnung: Bezeichnung, Beschreibung, Menge, Einzelpreis, Steuersatz und Nettobetrag | Niedrig |
+| `create_invoice` | Erstellt eine neue Rechnung in einer Akte, auf Wunsch mit allen Kopfdaten (siehe unten) | Mittel |
+| `create_invoice_position` | Fügt eine Position am Ende einer Rechnung hinzu | Mittel |
+
+Da `search_invoices` auch das Rechnungsdokument nennt, kann Ingo es anschließend mit `get_document_text` lesen, sofern es bereits erzeugt wurde.
+
+#### Rechnung anlegen {#tools-rechnung-anlegen}
+
+Für eine neue Rechnung benötigt Ingo Akte, Nummernkreis, Rechnungstyp und Währung. Alle weiteren Angaben sind optional. Fehlen sie, gelten folgende Vorgaben:
+
+| Angabe | Vorgabe |
+|--------|---------|
+| Empfänger | der Mandant der Akte, wenn es genau einen gibt; sonst bleibt der Empfänger leer und Ingo weist darauf hin |
+| Absender | der Anwalt der Akte, sonst der angemeldete Benutzer |
+| Bezeichnung | „Wegen“ der Akte |
+| Beschreibung | leer |
+| Fälligkeit | heute zuzüglich Zahlungsziel des Nummernkreises |
+| Leistungszeitraum | vom Anlagedatum der Akte bis heute |
+| Zahlungsart | Überweisung; möglich sind auch Lastschrift und Sonstige |
+
+- Der **Empfänger** muss Beteiligter der Akte sein.
+- **Lastschrift** ist nur möglich, wenn beim Empfänger ein Lastschriftmandat hinterlegt ist.
+- Ist eine dieser Angaben ungültig, wird keine Rechnung angelegt, und Ingo erhält eine Fehlermeldung mit dem Grund.
+- Der [Genehmigungsdialog](#genehmigung) nennt den Empfänger der Rechnung.
+
+Für **Positionen** gilt:
+
+- Neue Positionen werden fortlaufend am Ende angefügt, der Nettobetrag wird kaufmännisch auf zwei Nachkommastellen gerundet.
+- Zulässig sind nur die unter [Steuersätze](../finanzen-einstellungen.md#steuersaetze) hinterlegten Sätze. Ohne Angabe gelten 19 %, sofern hinterlegt, sonst der erste hinterlegte Satz.
+
+Das Belegdokument wird anschließend wie gewohnt in der Akte erzeugt (siehe [Rechnungen / Belege erstellen](../finanzen-rechnungen.md#rechnungen)).
+
+### Forderungskonten {#tools-forderungskonten}
+
+Ingo kann [Forderungskonten](../forderungskonto/index.md) einer Akte auslesen, neu anlegen und befüllen, bspw. anhand der Rechnungen und Mahnungen in der Akte.
+
+| Werkzeug | Beschreibung | Risiko |
+|----------|-------------|--------|
+| `list_claim_ledgers` | Listet die Forderungskonten einer Akte mit der heute offenen Forderung auf | Niedrig |
+| `get_claim_ledger` | Liest ein Forderungskonto: Einstellungen, Gläubiger und Schuldner, Positionen mit Zinsregeln, Buchungen (höchstens die 200 neuesten) und Forderungsstand heute oder zu einem [Stichtag](../forderungskonto/aufstellung.md#stichtag) | Niedrig |
+| `create_claim_ledger` | Legt ein leeres Forderungskonto an, optional mit Gläubiger, Schuldner und [Tilgungsmodus](../forderungskonto/anlegen.md#tilgungsreihenfolge) | Mittel |
+| `add_claim_component` | Fügt eine Haupt- oder Nebenforderung hinzu, optional mit [Zinsregel](../forderungskonto/forderungen.md#zinsregeln) (fester Zinssatz oder Prozentpunkte über dem Basiszinssatz), und bucht den Betrag | Mittel |
+| `book_claim_payment` | Verbucht einen Zahlungseingang | Mittel |
+
+- **Berechnung durch j-lawyer.org**: Zinsen, die [Verteilung von Zahlungen](../forderungskonto/buchungen.md#zahlungsverteilung) und der Forderungsstand werden immer von j-lawyer.org berechnet, nicht vom KI-Modell.
+- **Gläubiger und Schuldner** müssen bereits als Beteiligte in der Akte erfasst sein.
+- **Überzahlung**: Übersteigt eine Zahlung die offene Forderung, wird nichts gebucht.
+- **Nicht möglich** sind das Erzeugen von Mahnungen, Mahnanträgen, Vollstreckungsmaßnahmen und Forderungsaufstellungen. Dafür wird das Forderungskonto in der Akte verwendet.
 
 ### Zeiterfassung {#tools-zeiterfassung}
 
@@ -371,6 +423,14 @@ Dieser Prompt erstellt aus dem Inhalt einer E-Mail eine vollständige neue Akte:
 ### E-Mails einer Akte zuordnen
 
 > Suche im Posteingang alle ungelesenen E-Mails der letzten 7 Tage. Ermittle für jede E-Mail anhand von Absender, Betreff und Inhalt die passende Akte. Liste mir die Zuordnungen zur Bestätigung auf und speichere die E-Mails nach meiner Freigabe jeweils inklusive Anhängen in die Akte.
+
+### Rechnung vorbereiten
+
+> Erstelle in dieser Akte eine Rechnung in EUR an den Mandanten mit dem Leistungszeitraum 01.11.2026 bis 30.11.2026 und einer Fälligkeit in 14 Tagen. Verwende den Standardnummernkreis. Füge eine Position „Beratung“ mit 3,5 Stunden zu je 220 EUR und 19 % Umsatzsteuer hinzu. Lies anschließend die Positionen der Rechnung aus und nenne mir die Netto- und die Bruttosumme.
+
+### Forderungskonto aus einer Rechnung anlegen
+
+> Lege in dieser Akte ein Forderungskonto an. Gläubiger ist der Mandant, Schuldner der Gegner. Entnimm Rechnungsnummer, Rechnungsdatum, Betrag und Fälligkeit der Rechnung in der Akte und erfasse sie als Hauptforderung mit Zinsen von 9 Prozentpunkten über dem Basiszinssatz ab dem Tag nach Fälligkeit. Nenne mir anschließend den aktuellen Forderungsstand.
 
 ### Fristenkontrolle für die nächste Woche
 

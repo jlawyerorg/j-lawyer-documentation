@@ -7,7 +7,7 @@ Der Desktop ist die zentrale Anlaufstelle nach dem Start von j-lawyer.org. Er ze
 Der Desktop gliedert sich in drei Hauptbereiche:
 
 - **Kopfzeile**: Nachrichten- und Statusindikatoren, Datum, Benutzerprofil und Schnellzugriff
-- **Hauptbereich**: Konfigurierbare Panels — „Zuletzt geändert", „Fällig", „Nach Etikett", „Nachrichten an mich", „Nachrichten an andere" und „Offene Rechnungen"
+- **Hauptbereich**: Konfigurierbare Panels — „Zuletzt geändert", „Fällig", „Nach Etikett", „Nachrichten an mich", „Nachrichten an andere", „Offene Rechnungen" und „Ausstehende Rechnungsbeträge"
 - **Fußzeile**: Systeminformationen und Statistiken
 
 ![Abbildung 4](../images/j-lawyer-org-UserGuide-de-008.png)
@@ -126,6 +126,7 @@ Die Einstellung wird pro Nutzer gespeichert. Wurde der Zeitraum vor Version 4.0 
 - **Doppelklick** auf einen Eintrag öffnet die zugehörige Akte.
 - **Erledigt-Checkbox**: Markiert eine Frist oder Wiedervorlage als erledigt. Bei Fristen wird eine Sicherheitsabfrage angezeigt. Der Eintrag verschwindet beim nächsten Laden aus dem Arbeitsvorrat.
 - **Verschieben**: Über das Kalender-Symbol an einem Eintrag kann der Termin auf ein späteres Datum verschoben werden (nicht verfügbar für Fristen).
+- **Büroklammer**: Der Eintrag ist [mit Dokumenten verknüpft](aktenverwaltung/kalender-akte.md#dokumente-verknuepfen). Der Tooltip nennt die Dokumente, ein Klick öffnet die Akte mit dem ausgewählten Kalendereintrag.
 - Ein Verweilen mit der Maus über einem Eintrag blendet weitere Informationen ein (Fälligkeitsdatum, Beschreibung, zugehörige Akte, verantwortliche Person).
 
 ### Bereich "Nach Etikett" {#nach-etikett}
@@ -175,15 +176,31 @@ Dieser Bereich gibt einen schnellen Überblick über offene [Rechnungen](finanze
 
 | Karte | Bedeutung |
 |-------|-----------|
-| **Noch nicht fällig** (grünes Badge) | Offene Rechnungen, deren Fälligkeitsdatum noch nicht erreicht ist |
-| **Fällig / Überfällig** (rotes Badge) | Offene Rechnungen, deren Fälligkeitsdatum heute oder in der Vergangenheit liegt |
+| **Noch nicht fällig** (grünes Badge) | Offene Rechnungen, die heute oder später fällig werden oder kein Fälligkeitsdatum haben |
+| **Fällig / Überfällig** (rotes Badge) | Offene Rechnungen, deren Fälligkeitsdatum überschritten ist, sowie alle Rechnungen in einer Mahnstufe oder mit dem Status „nicht vollstreckbar" |
 
-Unter jeder Karte wird die Bruttosumme der zugehörigen Rechnungen in Euro ausgewiesen.
+Unter jeder Karte wird die Bruttosumme der zugehörigen Rechnungen in Euro ausgewiesen. Teilzahlungen werden dabei nicht abgezogen; den tatsächlich noch offenen Betrag zeigt der Bereich [Ausstehende Rechnungsbeträge](#ausstehende-rechnungsbetraege).
 
 Über die Schaltfläche **Aktualisieren** in der Kopfleiste lässt sich die Anzeige jederzeit neu laden. Die Werte werden zusätzlich regelmäßig im Hintergrund aktualisiert.
 
 !!! tip "Aktivierung"
     Der Bereich „Offene Rechnungen" ist standardmäßig nicht sichtbar. Zum Aktivieren auf den Layout-Button klicken und „Layout anpassen…" wählen — in der Grid-Zuweisung steht der Bereich zur Auswahl. Alternativ lässt er sich über das Kontextmenü unter „Bereiche anzeigen" ein- und ausblenden.
+
+### Bereich "Ausstehende Rechnungsbeträge" {#ausstehende-rechnungsbetraege}
+
+Dieser Bereich zeigt, wie viel Geld tatsächlich noch aussteht. Er ist aufgebaut wie der Bereich [Offene Rechnungen](#offene-rechnungen) und verwendet dieselben beiden Karten, berücksichtigt aber bereits eingegangene Zahlungen:
+
+| Bereich | Angezeigter Betrag | Beispiel: Rechnung über 1.000 EUR, davon 600 EUR bezahlt |
+|---------|--------------------|-----------------------------------------------------------|
+| **Offene Rechnungen** | Bruttosumme der Rechnungen | 1.000 EUR |
+| **Ausstehende Rechnungsbeträge** | Bruttosumme abzüglich der Zahlungen | 400 EUR |
+
+Als Zahlung zählen die Buchungen im Aktenkonto, die mit der Rechnung verknüpft sind. Ist eine Rechnung vollständig bezahlt, ihr Status aber noch offen, wird sie hier weder gezählt noch summiert.
+
+In beiden Bereichen werden nur Rechnungen aus Akten berücksichtigt, auf die der Nutzer Zugriff hat, und nur Belegarten, die in den Einstellungen mit „zur Offene Posten-Liste" gekennzeichnet sind.
+
+!!! tip "Aktivierung"
+    Der Bereich „Ausstehende Rechnungsbeträge" ist standardmäßig nicht sichtbar. Er wird auf dieselbe Weise aktiviert wie der Bereich „Offene Rechnungen": über „Layout anpassen…" oder über das Kontextmenü unter „Bereiche anzeigen". Beide Bereiche können gleichzeitig angezeigt werden.
 
 ### Dateien per Drag & Drop zu einer Akte hinzufügen {#drag-drop}
 

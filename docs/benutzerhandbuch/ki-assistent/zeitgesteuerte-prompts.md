@@ -136,6 +136,7 @@ Folgende Werkzeuge stehen zeitgesteuerten Prompts **nie** zur Verfügung:
 - Versand von E-Mails (`send_email`)
 - Löschen von Dokumenten und Verschieben in andere Akten (`delete_document`, `move_document_to_case`)
 - Anlegen von Rechnungen, Rechnungspositionen und Zeiteinträgen
+- Anlegen und Befüllen von [Forderungskonten](agenten.md#tools-forderungskonten) sowie Verbuchen von Zahlungen; das Auslesen ist möglich
 - Websuche und Abruf von Webseiten
 
 Nur in zeitgesteuerten Prompts gibt es dagegen `save_email_draft_to_case`: Es legt eine E-Mail als Entwurf (.eml mit dem Etikett **Entwurf**) in der Akte ab, ohne sie zu versenden – wie der [Entwurfsmodus von `send_email`](agenten.md#tools-email-entwurf). Den Entwurf prüft und versendet anschließend ein Mensch.

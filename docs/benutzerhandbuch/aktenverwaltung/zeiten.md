@@ -80,7 +80,44 @@ Abgeschlossene Projekte können nicht mehr bearbeitet werden. Der Status kann ü
 
 ## Zeiten erfassen
 
-### Neue Zeit buchen
+### Zeit mit einem Klick starten und stoppen {#schnellstart}
+
+Der Start-Button (Play-Symbol) im Aktenkopf startet die Zeiterfassung für die geöffnete Akte ohne weiteren Dialog. Er befindet sich links neben dem Stoppuhrsymbol, das den Dialog [Zeit erfassen](#zeit-buchen) öffnet. In archivierten und schreibgeschützten Akten ist er deaktiviert.
+
+**Voraussetzung:** Im [Nutzerprofil](../nutzerprofil.md#zeiterfassung) sollten im Tab **Zeiterfassung** ein Standard-Stundensatz und eine Standardtaktung hinterlegt sein.
+
+#### Starten
+
+Beim Klick auf den Start-Button werden Projekt, Stundensatz und Tätigkeit automatisch gewählt:
+
+| Situation | Projekt | Stundensatz und Tätigkeit |
+|-----------|---------|---------------------------|
+| In einem offenen Projekt der Akte wurden bereits eigene Zeiten gebucht | Projekt der letzten eigenen Buchung | wie bei der letzten eigenen Buchung |
+| Es gibt offene Projekte, aber noch keine eigenen Zeiten | erstes offenes Projekt | Standardwerte aus dem Nutzerprofil |
+| Es gibt kein offenes Projekt | wird mit der Standardtaktung angelegt, Name: Aktenzeichen und Kurzrubrum | Standardwerte aus dem Nutzerprofil |
+
+In folgenden Fällen erscheint ein Hinweis und es wird keine Zeit gestartet:
+
+- Die benötigten Standardwerte fehlen im Nutzerprofil.
+- Der Stundensatz ist im Projekt [nicht zugelassen](../zeiterfassung.md).
+
+Ist die Warnung bei parallelen Erfassungen aktiviert und läuft bereits eine Zeit in einer anderen Akte, wird gefragt, ob diese gestoppt werden soll.
+
+#### Laufende Zeit
+
+Solange eine eigene Zeit läuft, wird der Start-Button zum blinkenden Stopp-Button mit Anzeige der Laufzeit. Das gilt auch für Zeiten, die im Dialog „Zeit erfassen" oder vor einem Neustart des Clients gestartet wurden.
+
+#### Stoppen
+
+Ein Klick auf den Stopp-Button beendet die Zeit sofort und öffnet das Fenster **Zeiterfassung gestoppt**. Dort können Stundensatz, Tätigkeit sowie Beginn und Ende angepasst werden.
+
+| Aktion | Wirkung |
+|--------|---------|
+| **Speichern** | Übernimmt die Angaben |
+| **Verwerfen** | Löscht die Zeit nach einer Rückfrage |
+| Fenster schließen | Die gestoppte Zeit bleibt unverändert erhalten |
+
+### Neue Zeit buchen {#zeit-buchen}
 
 Das Erfassen von Zeiten ist über das Stoppuhrsymbol innerhalb des Aktenkopfes oder über die Fußzeile der Anwendung möglich. Es öffnet sich der Dialog "Zeit erfassen".
 

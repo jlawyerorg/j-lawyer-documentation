@@ -48,6 +48,16 @@ Im Tab **Neue Akten** lassen sich Standardwerte festlegen, die beim Anlegen neue
 
 Die Einstellungen stehen im Desktop-Client und in der Weboberfläche zur Verfügung. Weitere Informationen zur Verwendung dieser Einstellungen finden sich unter [Standardberechtigungen für neue Akten](aktenverwaltung/allgemeine-daten.md#standardberechtigungen).
 
+## Zeiterfassung {#zeiterfassung}
+
+Im Tab **Zeiterfassung** werden persönliche Standardwerte für die [Zeiterfassung per Start-Button im Aktenkopf](aktenverwaltung/zeiten.md#schnellstart) festgelegt:
+
+- **Standard-Stundensatz**: Auswahl aus den [konfigurierten Stundensätzen](zeiterfassung.md)
+- **Standardtaktung**: Taktung in Minuten für automatisch angelegte Zeiterfassungsprojekte. Neben den Werten der Auswahlliste kann eine eigene ganze Zahl größer 0 eingegeben werden.
+- **Standard-Tätigkeit** (optional): Beschreibung, mit der eine neue Zeit vorbelegt wird. Über den Button neben dem Textfeld oder per Rechtsklick lässt sich eine vordefinierte [Tätigkeit](aktenverwaltung/zeiten.md#taetigkeiten) einfügen.
+
+Stundensatz und Taktung werden benötigt, wenn beim Start automatisch ein Zeiterfassungsprojekt angelegt werden soll.
+
 ## Formatierungen {#formatierungen}
 
 Im Tab **Formatierungen** wird die Standardschriftart für formatierte E-Mails und Notizen festgelegt:

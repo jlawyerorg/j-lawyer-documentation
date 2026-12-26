@@ -86,6 +86,9 @@ Das nächste Verjährungsdatum erscheint in der Statuszeile der Karte in der Akt
 !!! warning "Wiederkehrende Leistungen"
     Für künftig fällig werdende, regelmäßig wiederkehrende Leistungen gilt statt 30 Jahren die regelmäßige Verjährung von drei Jahren (§ 197 Abs. 2 i. V. m. §§ 195, 199 BGB). Erfasst der Titel eine *laufende monatliche Hauptforderung*, weist der Dialog darauf hin. Diese Fristen werden nicht automatisch berechnet; die Wiedervorlage sollte geprüft und ggf. angepasst werden.
 
+!!! tip "Titel aller Akten"
+    Titel, aus denen länger nicht vollstreckt wurde oder die bald verjähren, zeigt die [Titelübersicht über alle Akten](alle-akten.md#titel).
+
 ## Titel bearbeiten und entfernen {#bearbeiten}
 
 - **Bearbeiten** öffnet den markierten Titel, bspw. um das Datum der Zustellung nachzutragen.

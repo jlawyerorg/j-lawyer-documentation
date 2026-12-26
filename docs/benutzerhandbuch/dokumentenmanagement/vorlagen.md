@@ -254,8 +254,9 @@ Die bestehenden Platzhalter `{{BEL_TOTAL}}` und `{{BEL_WHRG}}` können in festen
     - Spaltenbreiten werden nach der Ersetzung automatisch angepasst
     - Funktioniert in LibreOffice- und Microsoft-Word-Vorlagen
     - `{{BEL_TABELLE}}` bleibt unverändert als einfache Variante nutzbar
+    - [Skripte](#skripte-tabellenzeilen) in einer `{{BELP_*}}`-Zeile werden je Position ausgewertet
 
-### Platzhalter für Zeiterfassung
+### Platzhalter für Zeiterfassung {#platzhalter-zeiterfassung}
 
 Zum Übernehmen gebuchter Zeiten eines Zeiterfassungsprojektes in Form einer Tabelle (=Leistungsnachweis, Spalten: Person, Datum, Dauer, Stundensatz, Total, Beschreibung) wird eine Tabelle mit exakt einer Zelle erstellt und ein Platzhalter wie folgt eingefügt:
 
@@ -265,7 +266,76 @@ Wird eine pro Person aufsummierte Aufstellung der geleisteten Zeiten benötigt (
 
 <table><tr><td>{{ZE_SUMMEN}}</td></tr></table>
 
-Geldbeträge und Datumsangaben werden dabei entsprechend der Spracheinstellungen des Belegs formatiert.
+Geldbeträge und Datumsangaben werden dabei entsprechend der Spracheinstellungen des Belegs formatiert. Für eigene Spalten, Reihenfolge und Formatierung steht alternativ die [flexible Zeiterfassungstabelle](#flexible-zeiterfassungstabelle) zur Verfügung.
+
+#### Flexible Zeiterfassungstabelle {#flexible-zeiterfassungstabelle}
+
+Alternativ zu `{{ZE_TABELLE}}` und `{{ZE_SUMMEN}}` kann der Leistungsnachweis ab Version 4.0 direkt in der Vorlage gestaltet werden, nach demselben Prinzip wie die [flexible Belegtabelle](#flexible-belegtabelle): Die Tabelle enthält eine Vorlagenzeile mit Platzhaltern, die beim Erstellen des Dokuments automatisch vervielfältigt wird. Grundlage sind die in den Beleg übernommenen Zeiten.
+
+**Platzhalter für einzelne Zeiten** (Zeile wird pro Zeit dupliziert):
+
+| Platzhalter | Beschreibung |
+|-------------|--------------|
+| `{{ZEP_NR}}` | Laufende Nummer (1, 2, 3, …) |
+| `{{ZEP_PERSON}}` | Person, die die Zeit erfasst hat (Anzeigename, ersatzweise Nutzername) |
+| `{{ZEP_DATUM}}` | Datum |
+| `{{ZEP_VON}}` | Beginn (Uhrzeit) |
+| `{{ZEP_BIS}}` | Ende (Uhrzeit) |
+| `{{ZEP_DAUER}}` | Dauer in Stunden und Minuten (z.B. „01:15"), aufgerundet auf die Taktung des Zeiterfassungsprojektes |
+| `{{ZEP_SATZ}}` | Stundensatz |
+| `{{ZEP_NETTO}}` | Nettobetrag |
+| `{{ZEP_UST}}` | Umsatzsteuersatz mit Prozentzeichen |
+| `{{ZEP_NAME}}` | Bezeichnung |
+| `{{ZEP_BESCHR}}` | Beschreibung |
+| `{{ZEP_PROJEKT}}` | Name des Zeiterfassungsprojektes |
+
+**Platzhalter für Summen je Person** (Zeile wird pro Person dupliziert, sortiert nach Name):
+
+| Platzhalter | Beschreibung |
+|-------------|--------------|
+| `{{ZES_PERSON}}` | Person |
+| `{{ZES_DAUER}}` | Summe der aufgerundeten Dauern dieser Person |
+| `{{ZES_NETTO}}` | Summe der Nettobeträge dieser Person |
+
+**Platzhalter für Gesamtsummen** (in einer festen Zeile, bspw. der Fußzeile der Tabelle, oder im Fließtext):
+
+| Platzhalter | Beschreibung |
+|-------------|--------------|
+| `{{ZE_SUM_DAUER}}` | Summe aller aufgerundeten Dauern |
+| `{{ZE_SUM_NETTO}}` | Summe aller Nettobeträge |
+
+**Beispiel – Vorlage für einen Einzelnachweis:**
+
+| Datum | Person | Tätigkeit | Dauer | Netto |
+|-------|--------|-----------|-------|-------|
+| `{{ZEP_DATUM}}` | `{{ZEP_PERSON}}` | `{{ZEP_NAME}}: {{ZEP_BESCHR}}` | `{{ZEP_DAUER}}` | `{{ZEP_NETTO}}` |
+| | | Summe | `{{ZE_SUM_DAUER}}` | `{{ZE_SUM_NETTO}}` |
+
+**Ergebnis:**
+
+| Datum | Person | Tätigkeit | Dauer | Netto |
+|-------|--------|-----------|-------|-------|
+| 03.06.2026 | Erika Beispiel | Beratung: Telefonat mit Mandant | 00:30 | 100,00 |
+| 05.06.2026 | Max Muster | Schriftsatz: Entwurf Klageschrift | 01:15 | 250,00 |
+| | | Summe | 01:45 | 350,00 |
+
+**Beispiel – Vorlage für Summen je Person:**
+
+| Person | Dauer | Netto |
+|--------|-------|-------|
+| `{{ZES_PERSON}}` | `{{ZES_DAUER}}` | `{{ZES_NETTO}}` |
+
+!!! info "Hinweise"
+    - Mehrere Platzhalter können in einer Zelle kombiniert werden, Kopf- und Summenzeile sind frei gestaltbar
+    - `{{ZEP_*}}`- und `{{ZES_*}}`-Platzhalter gehören in getrennte Zeilen
+    - Die Tabelle muss im Haupttext des Dokuments stehen, nicht in Kopf- oder Fußzeile und nicht innerhalb einer anderen Tabelle
+    - Beträge werden ohne Währung ausgegeben; sie lässt sich bspw. mit `{{BEL_WHRG}}` ergänzen
+    - Enthält der Beleg keine übernommenen Zeiten, werden Zeilen mit `{{ZEP_*}}` und `{{ZES_*}}` aus dem Dokument entfernt, die Gesamtsummen bleiben leer. Kopf- und Summenzeile bleiben stehen.
+    - Formatierung (Schriftart, Rahmen, Farben) wird aus der Vorlage übernommen, nicht aus den Tabelleneinstellungen; Spaltenbreiten werden nach der Ersetzung automatisch angepasst
+    - Funktioniert in LibreOffice- und Microsoft-Word-Vorlagen
+    - `{{ZE_TABELLE}}` und `{{ZE_SUMMEN}}` bleiben unverändert als einfache Variante nutzbar
+
+Mit [Skripten](#skripte-tabellenzeilen) lassen sich die Werte jeder Zeile zusätzlich aufbereiten.
 
 ### Platzhalter für Texte aus KI-Assistenzfunktionen („Assistent Ingo")
 
@@ -385,6 +455,19 @@ und das folgende Wort ist eingerückt:	eingerückt"
 ```
 
 Ist ein Skriptausdruck der einzige Inhalt einer Zeile, und ergibt einen leeren Wert, so wird die Zeile aus dem Dokument entfernt.
+
+### Skripte in Tabellenzeilen {#skripte-tabellenzeilen}
+
+In den Vorlagenzeilen der [flexiblen Belegtabelle](#flexible-belegtabelle) und der [flexiblen Zeiterfassungstabelle](#flexible-zeiterfassungstabelle) werden Skripte ab Version 4.0 für jede erzeugte Zeile einzeln ausgewertet. Sie können die Werte dieser Zeile verwenden, also die Platzhalter `BELP_…`, `ZEP_…` bzw. `ZES_…`, sowie alle anderen Platzhalter, die auch außerhalb der Tabelle in Skripten zur Verfügung stehen.
+
+Beispiel: Bezeichnung einer Zeit ausgeben und die Beschreibung nur dann mit Doppelpunkt anhängen, wenn sie ausgefüllt ist:
+
+```
+{{ZEP_NAME}}[[SCRIPT:WENNLEER(ZEP_BESCHR, "", ": " + ZEP_BESCHR);]]
+```
+
+!!! info "Mindestens ein Platzhalter in geschweiften Klammern"
+    Eine Zeile wird nur dann vervielfältigt, wenn sie mindestens einen Platzhalter in der normalen Schreibweise enthält, bspw. `{{ZEP_DATUM}}`. Die Verwendung innerhalb eines Skriptes (ohne Klammern) genügt dafür nicht.
 
 ### Prüfung von Skriptausdrücken {#skripte-pruefung}
 

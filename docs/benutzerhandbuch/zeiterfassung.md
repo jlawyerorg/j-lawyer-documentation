@@ -45,6 +45,8 @@ Wird ein Limit erreicht oder überschritten, so wird der „Finanzen"-Tab der Ak
 
 Eine detaillierte Beschreibung des Dialogs zur Zeiterfassung finden Sie unter [Zeiten erfassen](aktenverwaltung/zeiten.md#zeiten-erfassen).
 
+Am schnellsten lässt sich eine Zeit über den Start-Button im Aktenkopf erfassen, siehe [Zeit mit einem Klick starten und stoppen](aktenverwaltung/zeiten.md#schnellstart).
+
 Zeiten können erfasst werden, indem in der Akte oben rechts auf die Stoppuhr oder – unabhängig von der aktuellen Ansicht – in der Fußzeile der Anwendung auf das Stoppuhrsymbol geklickt wird. Danach im Popup links das zu verwendende Zeiterfassungsprojekt durch Klick auf das Playzeichen in die rechte Spalte zur Bearbeitung hinzufügen. Dort kann etwa durch Klick auf das große grüne Playzeichen die Zeit gestartet, später gestoppt und anschließend über Beginn und Ende korrigiert werden (siehe [Beginn und Ende bearbeiten](aktenverwaltung/zeiten.md#beginn-ende-bearbeiten)). Der korrekte Stundensatz kann ausgewählt werden und darunter eine Beschreibung hinzugefügt werden – frei oder aus der Liste der [Tätigkeiten](aktenverwaltung/zeiten.md#taetigkeiten) –, die in das Rechnungsdokument übernommen werden kann (der Mandant also ggf. sieht). Mit einem Klick auf die Diskette rechts vom Eintrag speichert man diesen.
 
 Soll keine Erfassung durch Stoppuhr genutzt, sondern die Zeit manuell angegeben werden, so gibt es die Möglichkeit, oberhalb der Beschreibung einer zu erfassenden Zeit eine Eingabe in der Form 2h45m (Beispiel für 2 Stunden und 45 Minuten) zu tätigen und mit Enter zu bestätigen.

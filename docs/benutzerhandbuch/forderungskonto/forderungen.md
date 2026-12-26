@@ -91,11 +91,19 @@ Zinsregeln werden im Dialog der Position im Bereich **Zinsregeln** gepflegt:
     - **Basiszinssatz + Aufschlag:** der jeweils gültige Basiszinssatz zuzüglich eines Aufschlags in Prozentpunkten
 3. Mit **Hinzufügen** die Regel übernehmen.
 
-**Verzugszins vorschlagen** ermittelt den Verzugszins nach § 288 BGB anhand der Beteiligten (Verbraucher oder nicht) und des Verzugsbeginns aus dem [Mahnwesen](mahnungen.md) und übernimmt beides in die Eingabefelder. Angelegt wird die Regel erst mit **Hinzufügen**. Ist kein Verzugsbeginn bekannt, wird „gültig ab“ von Hand eingetragen. Ist der Schuldner kein Verbraucher, weist j-lawyer.org zusätzlich auf die Verzugspauschale von 40 EUR (§ 288 Abs. 5 BGB) hin, die als eigene Position erfasst werden kann.
+**Verzugszins vorschlagen** ermittelt den Verzugszins nach § 288 BGB anhand der Beteiligten (Verbraucher oder nicht) und übernimmt Zinssatz, Beginn und die passende [Vorlage](#zinsvorlagen) in die Eingabefelder. Angelegt wird die Regel erst mit **Hinzufügen**. Für den Beginn gilt:
+
+- Ist bei **gültig ab** bereits ein Datum eingetragen, wird es beibehalten.
+- Ist das Feld leer, wird der Verzugsbeginn aus dem [Mahnwesen](mahnungen.md) verwendet.
+- Ist auch dort kein Verzugsbeginn bekannt, wird „gültig ab“ von Hand eingetragen.
+
+Ist der Schuldner kein Verbraucher, weist j-lawyer.org zusätzlich auf die Verzugspauschale von 40 EUR (§ 288 Abs. 5 BGB) hin, die als eigene Position erfasst werden kann.
 
 Mit **erst ab Zustellung des Mahnbescheids** laufen die Zinsen erst ab Zustellung des Mahnbescheids, bspw. Prozesszinsen nach § 291 BGB. Sobald im [Mahnverfahren](mahnverfahren.md) die Zustellung erfasst wird, setzt j-lawyer.org das Datum „gültig ab“ der Zinsregeln auf das Zustellungsdatum.
 
 Für Positionen vom Typ *Kosten (unverzinslich)* und *Zinsrückstand* sind Zinsregeln gesperrt.
+
+#### Vorlagen für gesetzliche Zinsen {#zinsvorlagen}
 
 Für die gesetzlichen Verzugszinsen stehen Vorlagen zur Verfügung:
 

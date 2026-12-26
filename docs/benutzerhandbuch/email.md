@@ -26,6 +26,7 @@ Klicken Sie auf **+**, um ein neues Postfach anzulegen. Wechseln Sie anschließe
 | Postfachname | Anzeigename des Postfachs in der Postfachliste |
 | E-Mail-Adresse | Die E-Mail-Adresse des Postfachs (Pflichtfeld) |
 | Absendername | Name, der beim Empfänger als Absender angezeigt wird |
+| Antwort an (Reply-To) | Optional: feste Antwortadresse für alle E-Mails aus diesem Postfach, siehe [Feste Antwortadresse](#reply-to) |
 
 #### Schritt 2: Verbindungsdaten konfigurieren
 
@@ -96,7 +97,7 @@ Eine separate Aktivierung von IMAP oder SMTP im Microsoft 365 Admin Center ist *
     Ist die App-Registrierung aus der Vorversion bereits vorhanden, muss sie nicht neu angelegt werden. Es genügt:
 
     1. In der bestehenden App-Registrierung in Azure unter **API-Berechtigungen** → **Berechtigung hinzufügen** → **Microsoft Graph** → **Anwendungsberechtigungen** die beiden Berechtigungen **Mail.ReadWrite** und **Mail.Send** hinzufügen und anschließend **Administratorzustimmung erteilen** (vgl. Schritt 2).
-    2. Im j-lawyer.org Client im Tab **Postfach** neben dem Feld **Client-ID** den Button **Authentifizierung zurücksetzen** klicken, damit das zwischengespeicherte Token aus der alten Anbindung verworfen und beim nächsten Zugriff per Client Credentials Flow neu geholt wird.
+    2. Im j-lawyer.org Client im Tab **Verbindung** neben dem Feld **Client-ID** den Button **Authentifizierung zurücksetzen** klicken, damit das zwischengespeicherte Token aus der alten Anbindung verworfen und beim nächsten Zugriff per Client Credentials Flow neu geholt wird.
 
     Tenant-ID, Client-ID und Client-Secret bleiben unverändert. Die in der Vorversion konfigurierten delegierten Berechtigungen (IMAP, SMTP.Send, openid …) können in der App-Registrierung verbleiben, werden aber nicht mehr verwendet.
 
@@ -159,14 +160,17 @@ Auf der Übersicht der App-Registrierung finden sich die benötigten Werte:
 
 #### Schritt 5: In j-lawyer.org eintragen
 
-Im Client unter **Einstellungen** → **E-Mail – Postfächer** wird über den **+**-Knopf ein neues Postfach angelegt. Im Tab **Postfach** folgende Felder ausfüllen:
+Im Client unter **Einstellungen** → **E-Mail – Postfächer** wird über den **+**-Knopf ein neues Postfach angelegt. Im Tab **Postfach** die **E-Mail-Adresse** eintragen, d. h. die vollständige Adresse des Office 365-Postfachs (z. B. `anwalt@kanzlei.de`).
 
-- **E-Mail-Adresse**: die vollständige Adresse des Office 365-Postfachs (z. B. `anwalt@kanzlei.de`)
+Anschließend im Tab **Verbindung** folgende Felder ausfüllen:
+
 - Checkbox **Office 365** aktivieren
 - **Mandanten-ID**: Verzeichnis-ID (Mandanten-ID) aus Azure
 - **Client-ID**: Anwendungs-ID (Client-ID) aus Azure
 - **Client-Secret**: der geheime Clientschlüssel (Wert) aus Schritt 3
 - **Ablaufdatum**: das in Schritt 3 gewählte Ablaufdatum des Client Secrets
+
+Optional kann im Tab **Postfach** unter **Antwort an (Reply-To)** eine [feste Antwortadresse](#reply-to) hinterlegt werden.
 
 ![Postfachkonfiguration in j-lawyer.org mit aktiviertem Office 365](../images/jlawyer-postfach-office365.png)
 
@@ -311,6 +315,42 @@ Standardmäßig werden die Postfächer alphabetisch nach E-Mail-Adresse aufgelis
 Die Reihenfolge wird pro Nutzer gespeichert und gilt an jedem Arbeitsplatz sowie in der Web-Oberfläche (dort per Drag & Drop an den Postfach-Kopfzeilen änderbar). Sie wirkt überall, wo Postfächer aufgelistet werden – auch in der Absender-Auswahl beim E-Mail-Versand. Neu hinzukommende Postfächer werden am Ende angefügt.
 
 Die Reihenfolge der [beA-Postfächer](addon-bea.md#ordnerverwaltung) wird auf dieselbe Weise festgelegt.
+
+## Feste Antwortadresse (Reply-To) {#reply-to}
+
+Für jedes Postfach kann eine feste Antwortadresse hinterlegt werden. Antwortet ein Empfänger auf eine E-Mail aus diesem Postfach, adressiert sein E-Mail-Programm die Antwort an die hinterlegte Adresse statt an die Absenderadresse. So gehen Antworten bspw. immer an das zentrale Kanzleipostfach, auch wenn die E-Mail aus einem persönlichen Postfach versendet wurde.
+
+1. **Einstellungen** → **E-Mail – Postfächer** öffnen und das Postfach auswählen
+2. Im Tab **Postfach** die Adresse in das Feld **Antwort an (Reply-To)** eintragen
+3. Mit **Übernehmen** speichern
+
+| Eingabe | Beispiel |
+|---------|----------|
+| Eine Adresse | `info@kanzlei.de` |
+| Adresse mit Anzeigename | `"Kanzlei Muster" <info@kanzlei.de>` |
+| Mehrere Adressen, durch Komma getrennt | `info@kanzlei.de, sekretariat@kanzlei.de` |
+| Leer | Keine feste Antwortadresse, Antworten gehen an die Absenderadresse |
+
+Ungültige Adressen werden beim Speichern mit einer Meldung abgewiesen.
+
+Die Antwortadresse gilt für alle Nutzer des Postfachs und für jede daraus versendete E-Mail, auch beim verschlüsselten Versand sowie beim Versand über die Web-Oberfläche, die REST-API oder [Assistent Ingo](ki-assistent/agenten.md#tools-email-senden). Sie wird bei IMAP/SMTP-Postfächern und bei [Office-365-Postfächern](#azure-ad) unterstützt und ist auch in der zur Akte gespeicherten E-Mail enthalten. Im Dialog **E-Mail senden** wird sie nicht angezeigt und kann dort nicht für einzelne E-Mails geändert werden.
+
+!!! note "Empfänger entscheidet"
+    Die Antwortadresse ist eine Vorgabe für das E-Mail-Programm des Empfängers. Gängige Programme übernehmen sie automatisch, der Empfänger kann die Adresse vor dem Absenden seiner Antwort aber ändern.
+
+## Anhänge vor dem Versand in PDF konvertieren {#anhaenge-pdf}
+
+Anhänge lassen sich noch im Dialog **E-Mail senden** in PDF umwandeln, bspw. wenn ein Schriftsatz als Word-Dokument angehängt wurde. Der bereits geschriebene Text bleibt dabei erhalten.
+
+1. In der Liste der Anhänge einen oder mehrere Einträge markieren
+2. Per Rechtsklick **in PDF konvertieren** wählen
+
+Das PDF ersetzt den ursprünglichen Anhang. Das Dokument in der Akte bleibt unverändert. Bei mehreren Anhängen kann der Vorgang abgebrochen werden; bereits konvertierte Anhänge bleiben dann als PDF in der Liste.
+
+- **Nicht konvertierbare Anhänge**: Der Menüpunkt ist deaktiviert, wenn alle markierten Anhänge bereits PDFs sind oder ihr Format nicht unterstützt wird.
+- **Fehler**: Schlägt eine Konvertierung fehl oder gibt es bereits einen Anhang mit dem Namen des PDFs, bleibt der ursprüngliche Anhang erhalten und es erscheint eine Meldung.
+- **Rechnungen**: Ist ein Dokument aus der Akte mit einem Beleg verknüpft, entsteht wie bei „als PDF senden" eine [E-Rechnung](finanzen-rechnungen.md#e-rechnung).
+- **Verschlüsselung**: Der [verschlüsselte Versand](dokumentenmanagement/verschluesselung.md) setzt voraus, dass alle Anhänge PDFs sind. Ist das nach der Konvertierung der Fall, steht er zur Verfügung.
 
 ## Lese- und Übermittlungsbestätigung {#bestaetigungen}
 

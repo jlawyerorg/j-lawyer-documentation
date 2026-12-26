@@ -27,7 +27,7 @@ In einem nächsten Schritt ist der Beleg mit Positionen zu befüllen. Es gibt fo
 #### Position hinzufügen: erfasste Zeiten abrechnen
 
 Bevor eine Rechnung erstellt wird, erstellt man zunächst ein Zeiterfassungsprojekt und erfasst Zeiten (siehe Kapitel „Zeiterfassung").
-- Im Reiter „Positionen" fügt man eine Rechnungsposition hinzu, indem man über das den Stoppuhr-Buton die zu übernehmenden Zeiten auswählt und auf „in Rechnung übernehmen" klickt. Pro Stundensatz werden Zeiten zu einer gemeinsamen Rechnungsposition zusammengefasst. Im Leistungsnachweis (der automatisch in das Rechnungsdokument aufgenommen werden kann) wird trotzdem ein detaillierter Nachweis der einzelnen Zeiten ersichtlich.
+- Im Reiter „Positionen" fügt man eine Rechnungsposition hinzu, indem man über das den Stoppuhr-Buton die zu übernehmenden Zeiten auswählt und auf „in Rechnung übernehmen" klickt. Pro Stundensatz werden Zeiten zu einer gemeinsamen Rechnungsposition zusammengefasst. Im Leistungsnachweis (der automatisch in das Rechnungsdokument aufgenommen werden kann) wird trotzdem ein detaillierter Nachweis der einzelnen Zeiten ersichtlich. Seine Darstellung wird in der Vorlage festgelegt, siehe [Platzhalter für Zeiterfassung](dokumentenmanagement/vorlagen.md#platzhalter-zeiterfassung).
 - Nach der Übernahme fragt j-lawyer.org, ob der **Leistungszeitraum** des Belegs (Felder „Zeitraum") automatisch auf den frühesten und den spätesten Zeiterfassungseintrag gesetzt werden soll – bspw. „Soll der Leistungszeitraum auf 03.06.2026 - 20.06.2026 (frühester und spätester Zeiterfassungseintrag) gesetzt werden?". Berücksichtigt werden dabei alle mit dem Beleg verknüpften Zeiten, auch aus früheren Übernahmen. Bei Bestätigung werden vorhandene Werte überschrieben; übernommen wird der Zeitraum mit dem Speichern des Belegs. Stimmt der eingetragene Zeitraum bereits, entfällt die Abfrage.
 
 #### Position hinzufügen: aus Gebührenrechner / Plugin
@@ -42,6 +42,8 @@ Bevor eine Rechnung erstellt wird, erstellt man zunächst ein Zeiterfassungsproj
 Die verfügbaren Platzhalter für Belegvorlagen sind unter [Platzhalter für Belege / Rechnungen](dokumentenmanagement/vorlagen.md#platzhalter-fur-belege-rechnungen) dokumentiert.
 
 - Im Reiter "Dokumente" eines Belegs klickt man auf „erstellen", wählt das gewünschte E-Rechnungs-Format und anschließend die gewünschte Rechnungsvorlage aus und geht auf „erstellen und öffnen". Hinweis: Bei der Auswahl des E-Rechnungs-Formates sollte „Elektronische Rechnung (an Unternehmen)" ausgewählt werden, wenn die Rechnung an Unternehmen oder Verbraucher gestellt wird.
+
+- Soll der Leistungsnachweis über erfasste Zeiten nicht Teil der Rechnung sein, sondern ein eigenes Dokument, wird er im Reiter „Dokumente" neben „Leistungsnachweis" über „Erstellen" mit einer eigenen Vorlage erzeugt.
 
 - Im nun geöffneten Rechnungsdokument kann jetzt das Layout angepasst werden. Inhaltliche Angaben, die auch im maschinenlesbaren Format enthalten sind (wie Rechnungssumme oder Rechnungsempfänger), sollten nicht mehr verändert werden.
 

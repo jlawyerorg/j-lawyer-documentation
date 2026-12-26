@@ -97,6 +97,8 @@ Im Tab **Berechtigungen** werden die Zugriffsrechte des Nutzers konfiguriert.
 | allgemeine | Zugriff auf allgemeine Auswertungen |
 | vertrauliche | Zugriff auf vertrauliche Auswertungen |
 
+Welche Auswertungen vertraulich sind, lässt sich [je Auswertung festlegen](auswertungen.md#berechtigung-je-auswertung).
+
 ### Integrationen {#berechtigungen-integrationen}
 
 | Berechtigung | Beschreibung |
