@@ -26,7 +26,7 @@ Nach einem Klick auf „+" wird ein neuer Prompt angelegt. Folgende Felder stehe
     - **Agentenfähigkeit**: Ob das Modell als Agent eingesetzt werden kann
     - **Modellbeschreibung**: Detailinformationen zum ausgewählten Modell
 
-- **Prompt**: Die Anfrage an das KI-Modell. Auch wenn beliebige Formulierungen oftmals zu guten Ergebnissen führen, so ist es doch ratsam, sich mit den Grundlagen für das Prompting vertraut zu machen. Dazu gibt es eine Vielzahl guter Ressourcen, eine davon ist bspw. <https://www.promptingguide.ai/de>
+- **Prompt**: Die Anfrage an das KI-Modell. Auch wenn beliebige Formulierungen oftmals zu guten Ergebnissen führen, so ist es doch ratsam, sich mit den Grundlagen für das Prompting vertraut zu machen. Dazu gibt es eine Vielzahl guter Ressourcen, eine davon ist bspw. <https://www.promptingguide.ai/de>. Lösungen für typische Probleme mit Assistent Ingo finden Sie unter [Prompting-Tipps](prompting-tipps.md).
 
 - **System Prompt**: Optionaler System Prompt, der als übergeordnete Instruktion an das Modell gesendet wird (z.B. Rollendefinition oder Verhaltensregeln). Wird nur übertragen, wenn ein Wert eingetragen ist.
 

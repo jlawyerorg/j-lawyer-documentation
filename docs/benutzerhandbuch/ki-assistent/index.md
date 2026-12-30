@@ -28,7 +28,7 @@ Der grundsätzliche Aufbau der Dialoge ist dabei immer ähnlich:
 
 - Direkt unter dem Kopfbereich gibt es eine Fortschrittsanzeige, die anzeigt ob gerade noch eine Anfrage bearbeitet wird
 
-- Unterhalb der Fortschrittsanzeige befindet sich der sogenannte „Prompt", also eine Anfrage oder Beschreibung der Aufgabe an ein KI-Modell. Der Prompt ist in der Regel bearbeitbar und kann frei verändert werden. Ausnahmen sind bspw. Transkriptionen (Sprache zu Text), welche nicht über ein Promptmöglichkeit verfügen.
+- Unterhalb der Fortschrittsanzeige befindet sich der sogenannte „Prompt", also eine Anfrage oder Beschreibung der Aufgabe an ein KI-Modell. Der Prompt ist in der Regel bearbeitbar und kann frei verändert werden. Ausnahmen sind bspw. Transkriptionen (Sprache zu Text), welche nicht über ein Promptmöglichkeit verfügen. Hinweise zur Formulierung finden Sie unter [Prompting-Tipps](prompting-tipps.md).
 
 - Unter dem Prompt auf der linken Seite gibt es die Eingangsdatenmenge. Das ist in der Regel ein aus Dokumenten oder E-Mails extrahierter Text oder eine Datei. Für Transkriptionen werden Sounddateien als Eingabe verwendet.
 
